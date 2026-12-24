@@ -41,8 +41,67 @@ luzia:{nome:'Luzia',cargo:'Atendente de padaria',cor:'#8a5a86',ap:{pele:'#4f3021
 ,fig1:{nome:'Vizinha',cargo:'',cor:'#666',ap:{pele:'#d9a27a',cab:'longo',corCab:'#7a4a28',camisa:'#c9a15a',calca:'#4a5668'}}
 ,fig2:{nome:'Vizinho',cargo:'',cor:'#666',ap:{pele:'#8a5638',cab:'curto',corCab:'#1c1412',camisa:'#8aa0b0',calca:'#5a4f42'}}
 ,fig3:{nome:'Passante',cargo:'',cor:'#666',ap:{pele:'#f0c9ab',cab:'cachos',corCab:'#a8432f',camisa:'#7f9a6a',calca:'#38425a'}}
+,marina:{nome:'Marina',cargo:'Pediu uma pizza às três da manhã',cor:'#8a4a6a',ap:{pele:'#c98f68',cab:'longo',corCab:'#2a1a17',camisa:'#c7b3d6',casaco:'#6a5a8a',calca:'#4a4a58',manga:1}}
+,tereza:{nome:'Tereza',cargo:'Moradora',cor:'#3f7a5a',ap:{pele:'#5d3a28',cab:'cachos',corCab:'#1b1413',camisa:'#8fc0a0',calca:'#3f4f5f',brinco:'#e2a84b'}}
+,joana:{nome:'Joana',cargo:'Feirante',cor:'#a8691c',ap:{pele:'#e6b792',cab:'coque',corCab:'#6b3a22',camisa:'#e0b070',calca:'#5a4f42'}}
+,arnaldo:{nome:'Arnaldo',cargo:'Dono da loja de cortinas',cor:'#6a5a3a',ap:{pele:'#e0ad86',cab:'curto',corCab:'#8a8078',camisa:'#d9d2bf',casaco:'#7a6a4a',calca:'#3f3a36',barriga:1.12}}
+,dalva:{nome:'Dalva',cargo:'Irmã de Edson',cor:'#5a4a7a',ap:{pele:'#8a5638',cab:'trancas',corCab:'#1b1413',camisa:'#a8a0c0',calca:'#3a3a4a',alt:.96}}
+,cicero:{nome:'Cícero',cargo:'Investigado',cor:'#6a5f55',ap:{pele:'#d49a70',cab:'curto',corCab:'#3a2a20',camisa:'#b0b8c0',calca:'#3f454d'}}
+,zeca:{nome:'Zeca',cargo:'Joga dominó',cor:'#4f7a8a',ap:{pele:'#a56b47',cab:'calvo',corCab:'#b9b3a8',camisa:'#8fc0c9',calca:'#5a5548',barriga:1.15}}
+,bira:{nome:'Bira',cargo:'Também joga dominó',cor:'#8a5a2b',ap:{pele:'#6f4630',cab:'curto',corCab:'#cfcac0',camisa:'#e0a15e',calca:'#4a4338',alt:1.04}}
+,vando:{nome:'Vando',cargo:'Desistiu no quintal',cor:'#55606a',ap:{pele:'#d9a27a',cab:'raspado',corCab:'#3a2a20',camisa:'#7f8a94',calca:'#33383f',larg:.94}}
+,deco:{nome:'Deco',cargo:'Preso por outra unidade',cor:'#7a5a4a',ap:{pele:'#5d3a28',cab:'curto',corCab:'#15100e',camisa:'#c9a890',calca:'#3a4048',larg:.95}}
+,correg:{nome:'Doutora Helena',cargo:'Corregedoria',cor:'#3a4a5a',ap:{pele:'#f0c9ab',cab:'curto',corCab:'#a39a90',camisa:'#f4f1e8',casaco:'#3a4a5a',calca:'#2f3640',oculos:'#22313a',manga:1}}
+,amaro:{nome:'Amaro',cargo:'Vigia do galpão',cor:'#4a6a4a',ap:{pele:'#8a5638',cab:'curto',corCab:'#8a8580',camisa:'#8fb08a',calca:'#4a4a40',alt:1.02}}
+,caio:{nome:'Caio',cargo:'Trazido com trinta gramas',cor:'#6a7a3a',ap:{pele:'#f0c9ab',cab:'longo',corCab:'#8a5a2b',camisa:'#a8b878',calca:'#4a5a6a',larg:.93}}
+,livia:{nome:'Lívia',cargo:'Defensora pública',cor:'#2f6a5a',ap:{pele:'#a56b47',cab:'black',corCab:'#2a1a17',camisa:'#f4ead4',casaco:'#3f7a6a',calca:'#2f3a3a',oculos:'#2b2320',manga:1}}
+,baltazar:{nome:'Baltazar',cargo:'Aluga o galpão',cor:'#5a3a3a',ap:{pele:'#e6b792',cab:'calvo',corCab:'#6a5a50',barba:'#8a7a6a',camisa:'#8a5a5a',calca:'#2f2f36',larg:1.1}}
+,selma:{nome:'Selma',cargo:'Trazida pela ronda',cor:'#8a6a3a',ap:{pele:'#c98f68',cab:'cachos',corCab:'#4a2a1a',camisa:'#d9b98a',calca:'#5a4a5a'}}
+,nando:{nome:'Nando',cargo:'16 anos',cor:'#4a7a8a',ap:{pele:'#6f4630',cab:'black',corCab:'#15100e',camisa:'#7fb0c9',calca:'#4a4a50',larg:.9,alt:.96}}
+,bel:{nome:'Bel',cargo:'13 anos',cor:'#a85a6a',ap:{pele:'#8a5638',cab:'trancas',corCab:'#1b1413',camisa:'#e0a0a8',calca:'#4a5668',larg:.86,alt:.86}}
+,otto:{nome:'Otto',cargo:'Motorista',cor:'#5a5a6a',ap:{pele:'#f0c9ab',cab:'curto',corCab:'#9a7a4a',camisa:'#d0d4da',calca:'#33383f',larg:1.05}}
+,artur:{nome:'Seu Artur',cargo:'Atingido pelo carro',cor:'#5a6a4a',ap:{pele:'#d9a27a',cab:'curto',corCab:'#cfcac0',camisa:'#a8b89a',calca:'#5a5548'}}
 };
+window.FL={mp138: "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=483963", prazo: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2024/14112024-Medidas-protetivas-da-Lei-Maria-da-Penha-devem-ser-aplicadas-sem-prazo-determinado.aspx", fora: "https://noticias.stf.jus.br/postsnoticias/lei-maria-da-penha-medidas-protetivas-se-aplicam-fora-do-contexto-domestico-decide-stf/", honra: "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=511556", corr: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias-antigas/2018/2018-10-04_08-01_Corrupcao-passiva-e-consumada-mesmo-que-o-ato-seja-estranho-as-atribuicoes-do-servidor.aspx", confis: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2024/28082024-Terceira-Secao-fixa-teses-sobre-admissao-de-confissoes-feitas-a-policia-no-momento-da-prisao.aspx", estat: "https://www.stf.jus.br/arquivo/informativo/documento/informativo1090.htm", infil: "https://noticias.stf.jus.br/postsnoticias/2a-turma-anula-provas-decorrentes-de-infiltracao-policial-realizada-sem-autorizacao-da-justica/", escuta: "https://www.stf.jus.br/arquivo/informativo/documento/informativo1047.htm", maconha: "https://noticias.stf.jus.br/postsnoticias/stf-define-40-gramas-de-maconha-como-criterio-para-diferenciar-usuario-de-traficante/", temp: "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=481715", eca: "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=419324", fuga: "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=453269"};
 window.GLOSSARIO={
+'facção':'Grupo criminoso que usa violência ou ameaça para mandar em um lugar ou em uma população.',
+'violência vicária':'Ferir alguém próximo da mulher, como filho, mãe ou parente, para atingir a mulher.',
+'coabitação':'Morar na mesma casa.',
+'sede de comarca':'Cidade que tem fórum e juiz.',
+'medida protetiva':'Ordem do juiz para proteger a mulher, como proibir o agressor de chegar perto.',
+'fiança':'Dinheiro dado como garantia para a pessoa responder ao processo solta.',
+'feminicídio':'Matar mulher por razões da condição do sexo feminino. É crime próprio, no art. 121-A do Código Penal.',
+'legítima defesa':'Reagir, sem exagero, a uma agressão injusta que está acontecendo ou prestes a acontecer.',
+'iminente':'Que está prestes a acontecer, agora mesmo.',
+'excesso':'Passar do ponto: continuar reagindo quando já não era preciso, ou usar força demais.',
+'estado de necessidade':'Sacrificar um bem para salvar outro de um perigo atual, quando não havia outra saída.',
+'dolo eventual':'A pessoa prevê o resultado e aceita o risco: “se acontecer, aconteceu”.',
+'culpa consciente':'A pessoa prevê o resultado, mas confia de verdade que não vai acontecer.',
+'desistência voluntária':'Parar no meio do crime porque quis, quando ainda podia continuar.',
+'privilegiado':'Homicídio com pena menor, por um motivo que a lei considera menos grave.',
+'concussão':'Crime do funcionário público que exige vantagem indevida.',
+'corrupção passiva':'Crime do funcionário público que pede, recebe ou aceita promessa de vantagem indevida.',
+'prevaricação':'Crime do funcionário que deixa de fazer o dever, ou faz errado, por interesse ou sentimento pessoal.',
+'peculato':'Crime do funcionário que fica com bem que o cargo pôs ao seu alcance.',
+'extingue a punibilidade':'Acaba com a possibilidade de punir a pessoa por aquele fato.',
+'violação de sigilo funcional':'Crime de quem revela segredo que conhece por causa do cargo.',
+'tortura':'Causar sofrimento intenso para obter confissão, castigar ou por discriminação, entre outros casos da lei.',
+'organização criminosa':'Quatro pessoas ou mais, com tarefas divididas, para obter vantagem por meio de crimes graves.',
+'associação criminosa':'Três pessoas ou mais que se juntam para cometer crimes.',
+'infiltração':'Policial que entra no grupo escondendo quem é, para obter provas. Só com ordem do juiz.',
+'ação controlada':'Esperar de propósito o melhor momento para agir, acompanhando tudo, com aviso prévio ao juiz.',
+'colaboração premiada':'Acordo em que a pessoa investigada conta o que sabe, com provas, e pode receber benefício.',
+'homologar':'O juiz conferir se o acordo é legal e voluntário, e aprovar.',
+'prisão temporária':'Prisão curta, só durante a investigação, decidida pelo juiz.',
+'prisão preventiva':'Prisão antes da condenação, sem prazo fixo, quando a lei mostra que ela é necessária.',
+'medidas cautelares':'Obrigações no lugar da prisão, como tornozeleira ou não sair da cidade.',
+'hediondo':'Crime que está numa lista da lei por ser considerado muito grave.',
+'gravidade abstrata':'Dizer só que o tipo de crime é grave, sem apontar nada do caso concreto.',
+'ato infracional':'Conduta de criança ou adolescente que, para um adulto, seria crime ou contravenção.',
+'internação':'Medida mais séria do ECA: o adolescente fica em unidade fechada.',
+'Conselho Tutelar':'Órgão da cidade que cuida dos direitos de crianças e adolescentes.',
+'menor potencial ofensivo':'Contravenção ou crime com pena máxima de até dois anos.',
+'termo circunstanciado':'Registro simples de um fato de menor potencial ofensivo, no lugar do inquérito.',
 'repouso noturno':'Horário da noite em que as pessoas do lugar costumam estar dormindo.',
 'fraude eletrônica':'Golpe feito por rede social, telefone, e-mail, aplicativo ou algo parecido.',
 'despacho':'Decisão escrita de uma autoridade.',
