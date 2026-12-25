@@ -1,0 +1,7 @@
+/* Toda pergunta do jogo tem de estar em pelo menos um capítulo, e todo capítulo tem de existir no app */
+global.window=global;const fs=require('fs'),P=__dirname+'/jogo/';for(const f of ['elenco.js',...fs.readdirSync(P).filter(f=>/^questoes/.test(f)),'contas.js','capitulos.js'])(0,eval)(fs.readFileSync(P+f,'utf8'));
+const A=__dirname+'/../../app-pcpe/fonte/cronograma-pcpe.html';let ids=null,D={};if(fs.existsSync(A)){const W=JSON.parse(fs.readFileSync(A,'utf8').split('\n').find(x=>x.startsWith('const WEEKS=')).slice(12).replace(/;\s*$/,''));for(const w in W)W[w].forEach(x=>{if(x.d)D[x.id]=x;});ids=Object.keys(D);}
+const u=new Set(Object.values(CAPQ).flat());console.log('perguntas inexistentes:',[...u].filter(i=>!QUESTOES[i]),'sem capítulo:',Object.keys(QUESTOES).filter(i=>!u.has(i)));
+if(ids){console.log('capítulos inexistentes:',Object.keys(CAPQ).filter(c=>!ids.includes(c)),'| com perguntas:',Object.keys(CAPQ).length,'de',ids.length,'\nsem perguntas:',ids.filter(c=>!CAPQ[c]).map(c=>D[c].d+': '+D[c].c));
+const M={'Contabilidade Geral':['Contabilidade'],'Direito Processual Penal':['Processo Penal','Legislação Especial','Direito Constitucional'],'Direito Penal':['Direito Penal','Legislação Especial'],'Direito Constitucional':['Direito Constitucional','Processo Penal']};
+for(const c in CAPQ)for(const i of CAPQ[c])if(D[c]&&!(M[D[c].d]||[D[c].d]).includes(QUESTOES[i].mat))console.log('conferir matéria',c,D[c].c,i,QUESTOES[i].mat,QUESTOES[i].tema);}
