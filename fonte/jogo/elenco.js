@@ -47,6 +47,8 @@ luzia:{nome:'Luzia',cargo:'Atendente de padaria',cor:'#8a5a86',ap:{pele:'#4f3021
 ,arnaldo:{nome:'Arnaldo',cargo:'Dono da loja de cortinas',cor:'#6a5a3a',ap:{pele:'#e0ad86',cab:'curto',corCab:'#8a8078',camisa:'#d9d2bf',casaco:'#7a6a4a',calca:'#3f3a36',barriga:1.12}}
 ,dalva:{nome:'Dalva',cargo:'Irmã de Edson',cor:'#5a4a7a',ap:{pele:'#8a5638',cab:'trancas',corCab:'#1b1413',camisa:'#a8a0c0',calca:'#3a3a4a',alt:.96}}
 ,cicero:{nome:'Cícero',cargo:'Investigado',cor:'#6a5f55',ap:{pele:'#d49a70',cab:'curto',corCab:'#3a2a20',camisa:'#b0b8c0',calca:'#3f454d'}}
+,valdo:{nome:'Valdo',cargo:'Levado à delegacia',cor:'#55606a',ap:{pele:'#d9a27a',cab:'raspado',corCab:'#3a2a20',camisa:'#b98a5a',calca:'#33383f',larg:.94}}
+,nilza:{nome:'Nilza',cargo:'Quer corrigir um registro',cor:'#8a6a3a',ap:{pele:'#c98f68',cab:'cachos',corCab:'#4a2a1a',camisa:'#9ab8c9',calca:'#5a4a5a',oculos:'#6e4a30'}}
 ,zeca:{nome:'Zeca',cargo:'Joga dominó',cor:'#4f7a8a',ap:{pele:'#a56b47',cab:'calvo',corCab:'#b9b3a8',camisa:'#8fc0c9',calca:'#5a5548',barriga:1.15}}
 ,bira:{nome:'Bira',cargo:'Também joga dominó',cor:'#8a5a2b',ap:{pele:'#6f4630',cab:'curto',corCab:'#cfcac0',camisa:'#e0a15e',calca:'#4a4338',alt:1.04}}
 ,vando:{nome:'Vando',cargo:'Desistiu no quintal',cor:'#55606a',ap:{pele:'#d9a27a',cab:'raspado',corCab:'#3a2a20',camisa:'#7f8a94',calca:'#33383f',larg:.94}}
