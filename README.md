@@ -2,7 +2,7 @@
 
 Jogo de estudo em 3D para Agente da PC-PE. Jogue em https://letslytherin.github.io/plantao-24h/ ou baixe `plantao-24h.html`, que funciona sem internet.
 
-- Prontos: os 12 plantões, seis plantões extras, os quatro finais, Casos em Aberto, Modo Treino, Modo Prova e Painel.
+- Prontos: os 12 plantões, oito plantões extras, os quatro finais, Casos em Aberto, Modo Treino, Modo Prova e Painel.
 - Pelo site, dá para instalar como aplicativo e jogar sem internet. O ícone sai de `fonte/icone/gera.py`.
 - Fontes em `fonte/jogo`. Para montar: `python -X utf8 monta.py` dentro dessa pasta.
 - Para conferir gabaritos: `node fonte/confere.js`.

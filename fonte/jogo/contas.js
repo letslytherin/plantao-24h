@@ -1,9 +1,9 @@
-/* Contas do plantão: 24 aulas curtas de Raciocínio Lógico, Estatística e Contabilidade, duas por plantão.
+/* Contas do plantão: 30 aulas curtas de Raciocínio Lógico, Estatística e Contabilidade, duas por plantão nos doze, e seis no extra 8.
  c(id, cena depois da qual aparece, quem pede, matéria, assunto, fala, situação, desenho, passos, regra, questão)
  passo: [pergunta, resposta, dica, por quê]; resposta = número ou lista de opções com a posição da certa. No desenho, #1 vira a resposta do passo 1.
  As questões são criadas para treino. Conferência: node ../confere_contas.js */
 window.CONTAS={};
-(()=>{const RL='Raciocínio Lógico',ES='Estatística',CT='Contabilidade';
+(()=>{const RL='Raciocínio Lógico',ES='Estatística',CT='Contabilidade',GR='Gráficos e formato dos dados',AM='Amostragem',PB='Probabilidade';
 const c=(id,cena,de,mat,tema,fala,sit,des,passos,mem,q)=>{const pl=+id.slice(1).split('q')[0];CONTAS[id]={pl,cena,de,mat,tema,fala,sit,des,passos,mem};QUESTOES[id]={mat,tema,conta:1,selo:'treino',art:'',link:'',f:mem,...q};};
 
 /* ---------- Plantão 1 ---------- */
@@ -292,4 +292,75 @@ c('p12q92',2,'caique',ES,'Amostra por grupos','Quero ler só uma parte das ocorr
 {e:'Um órgão tem 500 servidores: 300 agentes, 150 escrivães e 50 peritos. Será feita uma amostra de 40 servidores, dividida por cargo, na mesma proporção. O número de escrivães na amostra será',o:['4.','12.','13.','15.','24.'],g:1,
 p:['É o número de peritos: 10% de 40.','Os escrivães são 150 de 500, ou seja, 30%. E 30% de 40 é 12.','Aqui os 40 foram repartidos quase por igual entre os três cargos. Os cargos não têm o mesmo tamanho.','Aqui se tirou 10% dos 150 escrivães. Mas a amostra é de 40 em 500, que é 8%.','É o número de agentes: 60% de 40.'],
 pg:'Dividir a amostra igualmente entre os grupos parece justo, mas não respeita a proporção.',dica:'Que parte dos 500 são escrivães? Tire essa parte de 40.'});
+
+/* ---------- Plantão extra 8 ---------- */
+c('p20q91',1,'joana',ES,'Amplitude','Um freguês gastou oito reais, outro gastou cinquenta e três. Isso é muito diferente ou pouco? Tem nome para isso?',
+'Cinco idades na feira: 31, 18, 60, 25 e 44. A amplitude é a distância entre a ponta de cima e a ponta de baixo. O que está no meio não entra.',
+{fila:['31','18','60','25','44']},[
+['Qual é a maior idade?',60,'Procure o maior número da fila.','O maior é 60.'],
+['Qual é a menor idade?',18,'Procure o menor número da fila.','O menor é 18.'],
+['Qual é a amplitude?',42,'Maior menos menor.','60 − 18 = 42 anos.']],
+'Amplitude: o maior menos o menor.',
+{ass:GR,e:'Os tempos de espera de cinco pessoas foram 12, 45, 8, 30 e 21 minutos. A amplitude desses tempos, em minutos, é igual a',o:['53.','45.','37.','23,2.','21.'],g:2,
+p:['Aqui se somou o maior com o menor. É diferença, não soma.','É o maior tempo. Falta tirar o menor.','O maior é 45 e o menor é 8. E 45 − 8 = 37.','É a média: 116 ÷ 5 = 23,2.','É a mediana, o tempo do meio com a fila em ordem.'],
+pg:'As outras medidas aparecem entre as opções: média, mediana, maior valor. Leia qual delas foi pedida.',dica:'Só dois números importam: as pontas.'});
+
+c('p20q92',2,'lucia',ES,'De tantos em tantos','Temos uma lista enorme. Dá para sortear só um nome e, a partir dele, ir pulando sempre igual. Quer ver?',
+'Uma lista tem 120 barracas, e queremos ouvir 10. Dividimos a lista em 10 pedaços iguais, sorteamos o começo dentro do primeiro pedaço e pulamos sempre o mesmo tanto. O sorteio deu a barraca 5.',
+{t:[['1ª','2ª','3ª'],['5','#2','#3']]},[
+['De quantas em quantas barracas vamos pular?',12,'Reparta as 120 barracas em 10 pedaços.','120 ÷ 10 = 12. O pulo é de 12.'],
+['A primeira é a 5. Qual é a segunda?',17,'Some o pulo.','5 + 12 = 17.'],
+['E a terceira?',29,'Some o pulo mais uma vez.','17 + 12 = 29. Isso é [b]amostragem sistemática[/b].']],
+'Pulo: população dividida pela amostra. Depois, é só somar o pulo.',
+{ass:AM,e:'De uma lista numerada de 1 a 800, será extraída uma amostra sistemática de 40 pessoas. Se o primeiro número sorteado foi 6, o quarto número selecionado será',o:['24.','46.','66.','80.','86.'],g:2,
+p:['Aqui se fez 6 × 4 = 24. O pulo não é 6.','Esse é o terceiro: 6 + 20 + 20 = 46.','O pulo é 800 ÷ 40 = 20. Do primeiro ao quarto são 3 pulos: 6 + 20 + 20 + 20 = 66.','São 4 pulos de 20, sem o começo em 6.','Esse é o quinto. Do primeiro ao quarto há 3 pulos, e não 4.'],
+pg:'Para chegar ao quarto, são três pulos. É como dedos e espaços: quatro dedos, três espaços.',dica:'Ache o pulo. Depois conte quantos pulos há do 1º ao 4º.'});
+
+c('p20q93',3,'naira',ES,'Erro padrão da média','Ouvimos mais gente, e o resultado ficou mais firme. Quanto mais firme? Venha ver a conta. Ela é mansa.',
+'O desvio padrão dos gastos é 20 reais. O erro padrão diz quanto a média da amostra costuma balançar. A conta é o desvio dividido pela raiz quadrada do número de pessoas ouvidas, em sorteio com reposição ou em população muito grande.',
+{t:[['Pessoas','Raiz','Erro padrão'],['100','#1','#2'],['400','#3','#4']]},[
+['Com 100 pessoas: que número, vezes ele mesmo, dá 100?',10,'Tente 10 vezes 10.','10 × 10 = 100. A raiz de 100 é 10.'],
+['Agora divida o desvio, 20, por essa raiz.',2,'20 dividido por 10.','20 ÷ 10 = 2 reais.'],
+['Com 400 pessoas: que número, vezes ele mesmo, dá 400?',20,'Se 2 × 2 dá 4, então 20 × 20 dá…','20 × 20 = 400. A raiz de 400 é 20.'],
+['E o erro padrão agora?',1,'20 dividido por 20.','20 ÷ 20 = 1 real. Ouvimos 4 vezes mais gente, e o erro caiu pela metade.']],
+'Erro padrão: desvio dividido pela raiz do tamanho. Para cortar pela metade, quatro vezes mais gente.',
+{ass:AM,e:'Em uma amostra aleatória simples, com reposição, o erro padrão da média é igual a 5% do desvio padrão da população. O tamanho dessa amostra é',o:['20.','40.','100.','400.','2.000.'],g:3,
+p:['20 é a raiz do tamanho. Falta multiplicar 20 por 20.','É o dobro da raiz. O certo é a raiz vezes ela mesma.','Com 100, a raiz é 10, e o erro seria 10% do desvio.','5% é uma parte em 20. Então a raiz do tamanho é 20, e 20 × 20 = 400.','Aqui se fez 100 × 20 = 2.000. O tamanho sai da raiz, 20, vezes ela mesma.'],
+pg:'A opção com a raiz (20) fica esperando quem para uma conta antes do fim.',dica:'5% é o mesmo que dividir por quanto? Esse número é a raiz.'});
+
+c('p20q94',3,'igor',ES,'Onde perguntar mais','Tenho 26 fichas para três grupos. Reparto igual? Ou pergunto mais onde as pessoas discordam mais?',
+'Num grupo em que todos pensam igual, poucas perguntas bastam. Num grupo grande e dividido, é preciso perguntar mais. A regra de Neyman multiplica o tamanho do grupo pelo desvio padrão dele. Depois, reparte as fichas nessa proporção.',
+{t:[['Grupo','Pessoas','Desvio','Peso'],['Manhã','300','1','#1'],['Tarde','100','4','#2'],['Noite','200','3','#3'],['Soma','','','#4']]},[
+['Manhã: 300 pessoas, desvio 1. Qual é o peso?',300,'Tamanho vezes desvio.','300 × 1 = 300.'],
+['Tarde: 100 pessoas, desvio 4. Qual é o peso?',400,'Tamanho vezes desvio.','100 × 4 = 400.'],
+['Noite: 200 pessoas, desvio 3. Qual é o peso?',600,'Tamanho vezes desvio.','200 × 3 = 600. É o grupo que mais precisa ser ouvido.'],
+['Quanto somam os três pesos?',1300,'300 mais 400 mais 600.','300 + 400 + 600 = 1.300.'],
+['São 26 fichas para 1.300 de peso. Quanto de peso vale 1 ficha?',50,'Divida 1.300 por 26. Tente 26 vezes 50.','1.300 ÷ 26 = 50. Cada 50 de peso ganha 1 ficha.'],
+['Quantas fichas vão para a noite?',12,'O peso da noite é 600. Quantos 50 cabem nele?','600 ÷ 50 = 12 fichas. A manhã, que tem mais gente, fica com 6.']],
+'Neyman: tamanho vezes desvio. Mais perguntas onde há muita gente e muita diferença.',
+{ass:AM,e:'Uma população foi dividida em três estratos. O estrato I tem 100 pessoas e desvio padrão 6. O II tem 400 pessoas e desvio padrão 1. O III tem 200 pessoas e desvio padrão 5. Em uma amostra de 40 pessoas, pela alocação ótima de Neyman, com custos iguais, caberão ao estrato III',o:['8 pessoas.','11 pessoas.','12 pessoas.','13 pessoas.','20 pessoas.'],g:4,
+p:['É a parte do estrato II, o maior em gente. Ele varia pouco.','Aqui só se olhou o tamanho: 200 de 700. Neyman também usa o desvio.','É a parte do estrato I.','É repartir igual entre os três. Não é essa a regra.','Os pesos são 600, 400 e 1.000, e a soma é 2.000. O III tem metade do peso: 40 ÷ 2 = 20.'],
+pg:'O grupo com mais gente e o grupo com maior desvio são as iscas. Vale a multiplicação dos dois.',dica:'Multiplique tamanho por desvio em cada estrato antes de repartir.'});
+
+c('p20q95',4,'lucia',ES,'Um ou outro','Uns reclamam do escuro, outros reclamam das motos, e tem quem reclame dos dois. Quantos reclamam de alguma coisa? Cuidado para não contar gente duas vezes.',
+'De 100 pessoas, 60 reclamam do escuro e 50 reclamam das motos. Dessas, 30 reclamam das duas coisas.',
+{venn:['Escuro','Motos','30','30','20']},[
+['Some os dois grupos: 60 mais 50.',110,'60 + 50.','60 + 50 = 110. Passou de 100 pessoas! Alguém foi contado duas vezes.'],
+['Quem reclama das duas coisas entrou duas vezes. Tire esses uma vez.',80,'São 30 pessoas repetidas: 110 menos 30.','110 − 30 = 80 pessoas reclamam de alguma coisa.'],
+['São 80 de 100. Quanto é isso em porcentagem?',80,'De 100 em 100, o número já é a porcentagem.','80 de 100 é 80%. Isso é a [b]probabilidade da união[/b].']],
+'Um ou outro: soma os dois e tira uma vez o que está nos dois.',
+{ass:PB,e:'Os eventos A e B têm probabilidades 0,5 e 0,4, respectivamente. A probabilidade de ocorrerem os dois ao mesmo tempo é 0,2. A probabilidade de ocorrer pelo menos um deles é',o:['0,9.','0,7.','0,5.','0,3.','0,2.'],g:1,
+p:['Só somou. Quem está nos dois foi contado duas vezes.','0,5 + 0,4 = 0,9. Tirando uma vez a parte repetida: 0,9 − 0,2 = 0,7.','É só a probabilidade de A.','É a chance de ocorrer A sem B: 0,5 − 0,2 = 0,3.','É a chance de ocorrerem os dois juntos.'],
+pg:'“Ou” e “pelo menos um” pedem a união. A soma pura está sempre entre as opções.',dica:'Some as duas e tire o pedaço que foi contado em dobro.'});
+
+c('p20q96',4,'naira',ES,'Juntando “sabendo que” com “ou”','Agora as duas ideias na mesma conta. É assim que a banca gosta. Vá por partes e não corra.',
+'De 100 pessoas, 40 vão à feira à noite. Entre as que vão à noite, metade tem medo. Ao todo, 30 pessoas têm medo. Quantas vão à noite ou têm medo?',
+{t:[['Noite','Medo','Os dois','Um ou outro'],['40','30','#1','#3']]},[
+['Metade das 40 da noite tem medo. Quantas pessoas são?',20,'Metade de 40.','40 ÷ 2 = 20. Essas são as que estão nos dois grupos.'],
+['Some quem vai à noite com quem tem medo.',70,'40 mais 30.','40 + 30 = 70. As 20 pessoas repetidas entraram duas vezes.'],
+['Tire a repetição uma vez. Quantas ficam?',50,'70 menos 20.','70 − 20 = 50 pessoas vão à noite ou têm medo.']],
+'Primeiro ache o pedaço dos dois. Depois some os grupos e tire esse pedaço uma vez.',
+{ass:PB,e:'Considere P(A) = 0,6, P(B) = 0,5 e a probabilidade de B ocorrer, sabendo que A ocorreu, igual a 0,3. A probabilidade de ocorrer A ou B é',o:['0,18.','0,3.','0,8.','0,92.','1,1.'],g:3,
+p:['É a chance de ocorrerem os dois: 0,6 × 0,3 = 0,18. Faltou somar e tirar.','É só o número dado, a chance de B sabendo que A ocorreu.','Aqui se tirou 0,3. Mas 0,3 é a chance dentro de A, e não a dos dois juntos.','Os dois juntos: 0,6 × 0,3 = 0,18. A soma: 0,6 + 0,5 = 1,1. E 1,1 − 0,18 = 0,92.','Probabilidade nunca passa de 1. Falta tirar o que foi contado em dobro.'],
+pg:'“Sabendo que” não é o mesmo que “os dois ao mesmo tempo”. Antes de tirar, multiplique.',dica:'30% de quem? De A. Ache esse pedaço primeiro.'});
 })();

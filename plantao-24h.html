@@ -108,6 +108,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;back
 .chama.tutor{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;background:#dcebe4;border:2px solid #2f7a5a;margin-top:10px}.chama.tutor img,.ltu img{width:52px;height:52px;border-radius:50%}.chama.tutor b{display:block}.chama.dsc{background:#7c2435;color:#fff6e0;margin-top:10px}
 .lct .ltu{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;text-align:left}.ltu.pede{outline:3px solid #b5482a}
 .passos{display:grid;gap:10px;padding-left:1.5rem}.passos li{font-size:1.06rem;line-height:1.45}.exm,.esc{background:var(--papel2);border-radius:12px;padding:12px 16px;margin-top:12px}.esc p{margin:6px 0 0}.esc i{font-style:normal;font-weight:700}.cidade button:disabled{opacity:.5;filter:grayscale(.6)}
+@media(max-width:640px){.dta th,.dta td{padding:6px 7px;font-size:.92rem}}
 </style></head><body>
 <canvas id="cv" aria-label="Cenário em 3D"></canvas><div id="marcas"></div>
 <header id="topo" hidden><div id="hora"></div><div id="med"></div><div id="fitas"></div><button type="button" id="bcad">Caderno <b id="ncad">0</b></button></header>
@@ -2012,12 +2013,262 @@ p:['São os arts. 204 e 208.','O III está errado: toda pessoa pode ser testemun
 f:'Fala de boca, uma por vez. Menor de 14 fala, mas sem compromisso.',pg:'Não prestar compromisso não é o mesmo que não poder depor.',dica:'“Toda pessoa poderá ser testemunha.”'}
 });}
 </script>
-<script>/* Contas do plantão: 24 aulas curtas de Raciocínio Lógico, Estatística e Contabilidade, duas por plantão.
+<script>/* Plantões extras 19 (Português) e 20 (Estatística). nq como em questoes13.js: a primeira alternativa é a certa e vai para a posição g. */
+{const MR='https://www.gov.br/pt-br/servicos/consultar-o-manual-de-redacao-da-presidencia-da-republica',LP='Português',ES='Estatística';
+const TX='Texto, sentido e reescrita',RG='Regência e pronomes',VB='Verbos, concordância e escrita',AM='Amostragem',GR='Gráficos e formato dos dados',PB='Probabilidade';
+const nq=(id,mat,tema,ass,art,link,g,e,L,f,pg,dica)=>{const M=L.slice(1);M.splice(g,0,L[0]);QUESTOES[id]={mat,tema,ass,selo:'treino',art,link,e,o:M.map(x=>x[0]),p:M.map(x=>x[1]),g,f,pg,dica};};
+const lp=(n,tema,ass,art,g,...r)=>nq('p19q'+n,LP,tema,ass,'Norma-padrão: '+art,'',g,...r),es=(n,tema,ass,art,g,...r)=>nq('p20q'+n,ES,tema,ass,art,'',g,...r);
+
+/* ---------- 19: Português ---------- */
+lp(1,'Que tipo de texto é este',TX,'tipos textuais',2,
+'“Naquela manhã, pus o vestido azul, peguei o ônibus das seis e desci na travessa. Bati três vezes. Ninguém abriu.” Nesse trecho, predomina o tipo textual',
+[['narrativo, porque há uma sequência de ações no tempo.','Pus, peguei, desci, bati: uma ação depois da outra. Isso é narrar.'],
+['descritivo, porque informa a cor do vestido.','Há um detalhe descrito, mas ele não comanda o trecho. O que comanda são as ações.'],
+['argumentativo, porque defende uma opinião.','Ninguém tenta convencer ninguém. Só se conta o que houve.'],
+['injuntivo, porque orienta o leitor a fazer algo.','Injuntivo é o texto que manda ou ensina, como receita e manual.'],
+['expositivo, porque explica um conceito.','Expor é explicar um assunto. Aqui se conta um acontecimento.']],
+'Ações em sequência: narração. Como é: descrição. Opinião com razões: argumentação. Faça assim: injunção.','Um detalhe descritivo não muda o tipo do trecho. A questão pede o que predomina.','O trecho mostra como algo é ou conta o que aconteceu?');
+lp(2,'Esta e aquela',TX,'coesão, retomada de termos',0,
+'“Guardei a sua carta e a chave da casa. Esta eu devolvo; aquela fica comigo.” Conforme a norma-padrão, quem escreveu vai devolver',
+[['a chave da casa.','“Esta” retoma o que foi dito por último: a chave. “Aquela” retoma o que veio primeiro: a carta.'],
+['a carta.','A carta foi citada primeiro. Quem a retoma é “aquela”, e “aquela” fica.'],
+['a carta e a chave.','As duas palavras separam uma coisa da outra. Uma volta, a outra fica.'],
+['a casa.','A casa só diz de quem é a chave. Não foi guardada.'],
+['uma nova carta.','O texto não fala de nenhuma outra carta.']],
+'“Este” retoma o mais próximo. “Aquele” retoma o mais distante.','A ordem natural engana: a primeira palavra (“esta”) não retoma a primeira coisa citada.','Qual das duas foi citada por último, bem perto de “esta”?');
+lp(3,'O “que” que retoma',RG,'pronome relativo e conjunção integrante',4,
+'Assinale a opção em que a palavra “que” retoma um termo anterior e funciona como pronome relativo.',
+[['O livro que Moacir comprou tinha uma carta.','Que livro? O que Moacir comprou. O “que” vale por “o qual” e retoma “livro”.'],
+['Moacir disse que comprou o livro na feira.','O “que” só liga “disse” ao que foi dito. É conjunção.'],
+['É preciso que alguém leia a carta.','Dá para trocar tudo por “isso”: é preciso isso. É conjunção.'],
+['Espero que a dona da carta apareça.','Espero isso. O “que” não retoma nada.'],
+['Todos sabem que a letra é de mulher.','Todos sabem isso. É conjunção.']],
+'Troque por “o qual” ou “a qual”. Coube? É pronome relativo. Se a parte toda vira “isso”, é conjunção.','A banca mistura os dois “que” na mesma questão. A palavra é igual, a função não.','Em qual frase cabe “o qual” no lugar de “que”?');
+lp(4,'O jeito certo de usar “cujo”',RG,'pronome relativo “cujo”',1,
+'Assinale a opção em que o pronome “cuja” foi empregado de acordo com a norma-padrão.',
+[['A mulher cuja filha recebeu o livro mora na travessa.','A filha é da mulher. “Cuja” mostra essa posse, e não há artigo depois dele.'],
+['A mulher cuja a filha recebeu o livro mora na travessa.','Depois de “cujo” e “cuja” não entra artigo. “Cuja a” está errado.'],
+['A carta cuja eu li estava molhada.','Aqui não há posse. O certo é “a carta que eu li”.'],
+['A mulher cuja a carta foi escrita mora na travessa.','Além do artigo proibido, a ideia era outra: a mulher para quem a carta foi escrita.'],
+['A travessa cuja mora Celeste é estreita.','Lugar pede “onde” ou “em que”: a travessa onde mora Celeste.']],
+'“Cujo” liga o dono à coisa possuída, concorda com a coisa e não aceita artigo depois.','“Cuja a” aparece muito na fala e soa bem. Na prova, está sempre errado.','Procure posse entre as duas palavras e veja se há um “a” sobrando.');
+lp(5,'O verbo e a preposição que ele pede',RG,'regência verbal',3,
+'Quanto à regência verbal, assinale a opção correta conforme a norma-padrão.',
+[['Caíque preferiu o caderno ao computador.','Preferir uma coisa a outra, sem “mais” e sem “do que”.'],
+['Caíque preferiu mais o caderno do que o computador.','“Preferir” já traz a ideia de “mais”. E o certo é “preferir isto àquilo”.'],
+['Os agentes obedeceram o regulamento.','Quem obedece, obedece a: obedeceram ao regulamento.'],
+['Moacir aspira o cargo de gerente.','No sentido de desejar, é “aspira ao cargo”. Sem preposição, aspirar é puxar o ar.'],
+['Celeste chegou na delegacia às nove.','Na norma-padrão, quem chega, chega a: chegou à delegacia.']],
+'Preferir X a Y. Obedecer a. Aspirar a (desejar). Chegar a.','As opções erradas são o jeito como todo mundo fala. A prova cobra o jeito escrito.','Quem prefere, prefere uma coisa… a outra.');
+lp(6,'Esqueci e me esqueci',RG,'regência de “esquecer” e “lembrar”',2,
+'“Esqueci-me do endereço.” Assinale a opção que reescreve essa frase com correção gramatical e o mesmo sentido.',
+[['Esqueci o endereço.','Sem o pronome, sai também o “de”. Os dois andam juntos.'],
+['Esqueci do endereço.','Tirou o pronome e deixou o “de”. Na norma-padrão, ou ficam os dois, ou nenhum.'],
+['Esqueci-me o endereço.','Ficou o pronome e saiu o “de”. Também quebra o par.'],
+['Esqueceu-me do endereço.','O verbo mudou de pessoa, e a frase não se sustenta.'],
+['Esqueci ao endereço.','“Esquecer” não pede a preposição “a”.']],
+'Esqueci-me de algo ou esqueci algo. O mesmo vale para lembrar.','“Esqueci do” é tão comum que nem parece erro.','O pronome e o “de” são uma dupla. O que acontece quando um sai?');
+lp(7,'Quem puxa o pronome',RG,'colocação dos pronomes átonos',0,
+'Quanto à colocação dos pronomes, assinale a opção correta conforme a norma-padrão escrita.',
+[['Ninguém me disse quem escreveu a carta.','“Ninguém” é palavra negativa. Ela puxa o pronome para antes do verbo.'],
+['Ninguém disse-me quem escreveu a carta.','A palavra negativa atrai o pronome. Ele não pode ficar depois.'],
+['Me disseram quem escreveu a carta.','Na escrita formal, não se começa frase com pronome átono: “Disseram-me”.'],
+['Quando entregaram-lhe a carta, ela sorriu.','“Quando” liga orações e atrai o pronome: quando lhe entregaram.'],
+['A carta que enviaram-me estava molhada.','O “que” também atrai: que me enviaram.']],
+'Negação, “que”, “quando”, “se” e “porque” puxam o pronome para antes do verbo.','A frase que começa com “Me” é a mais natural na fala. Por isso ela aparece entre as opções.','Olhe a palavra que vem antes do verbo. Ela puxa?');
+lp(8,'O pronome no meio do verbo',RG,'colocação dos pronomes átonos com verbo no futuro',4,
+'“Entregaremos a carta a Celeste amanhã.” Trocando “a Celeste” por um pronome, a redação adequada à norma-padrão é',
+[['Entregar-lhe-emos a carta amanhã.','Verbo no futuro abrindo a frase: o pronome entra no meio. E “a Celeste” vira “lhe”.'],
+['Entregaremos-lhe a carta amanhã.','Não se põe pronome depois de verbo no futuro.'],
+['Lhe entregaremos a carta amanhã.','Na escrita formal, a frase não começa com pronome átono.'],
+['Entregaremos-na a carta amanhã.','Além da posição errada, “na” não substitui “a Celeste”.'],
+['Entregaremos ela a carta amanhã.','“Ela” não ocupa esse lugar na norma-padrão. Seria “a ela” ou “lhe”.']],
+'Futuro no começo da frase: pronome no meio. Com palavra que puxa, volta para antes: não lhe entregaremos.','“Entregaremos-lhe” parece elegante, mas futuro nunca recebe pronome depois.','O verbo está no futuro e começa a frase. Sobrou só um lugar para o pronome.');
+lp(9,'O passado do passado',VB,'emprego dos tempos verbais',1,
+'“Quando o livro foi vendido, a avó já escrevera a carta.” Sem mudar o sentido, a forma “escrevera” pode ser trocada por',
+[['tinha escrito.','Os dois contam um fato que veio antes de outro fato passado. Primeiro a carta, depois a venda.'],
+['escreveu várias vezes.','A forma não diz que a ação se repetiu.'],
+['escreveria.','“Escreveria” fala de algo que dependia de uma condição.'],
+['escreverá.','O acento muda tudo: “escreverá” é futuro. “Escrevera”, sem acento, é passado.'],
+['estava escrevendo.','Seria uma ação ainda em andamento. Aqui, a carta já estava pronta.']],
+'Escrevera = tinha escrito. É o passado que vem antes de outro passado.','Escrevera e escreverá só diferem no acento, e uma está no passado e a outra no futuro.','O que aconteceu primeiro: a carta ou a venda?');
+lp(10,'Quando ela vir',VB,'futuro do subjuntivo',3,
+'Quanto à flexão verbal, assinale a opção correta conforme a norma-padrão.',
+[['Quando Celeste vir o envelope, vai reconhecer a letra.','“Vir” é o futuro do subjuntivo de “ver”: quando eu vir, quando ela vir.'],
+['Quando Celeste ver o envelope, vai reconhecer a letra.','É o erro mais comum. O certo é “quando ela vir”.'],
+['Se Celeste manter o endereço, a carta chega.','Manter segue o verbo ter: se ela mantiver.'],
+['Quando Moacir pôr o livro na mesa, tire uma foto.','O certo é “quando Moacir puser”.'],
+['Se o agente intervir, a conversa acaba.','Intervir segue o verbo vir: se ele intervier.']],
+'Ver: quando eu vir. Vir: quando eu vier. Ter: tiver. Pôr: puser.','“Vir” parece ser do verbo “vir”, de chegar. Aqui é do verbo “ver”.','Pense em “quando eu tiver”, “quando eu puser”. Como fica o verbo “ver”?');
+lp(11,'O verbo e quem comanda',VB,'concordância verbal',2,
+'Quanto à concordância verbal, assinale a opção correta conforme a norma-padrão.',
+[['A data e o endereço da carta estavam apagados.','São duas coisas: a data e o endereço. O verbo vai para o plural.'],
+['A data e o endereço da carta estava apagado.','São dois núcleos antes do verbo. O singular não cabe.'],
+['A lista de nomes antigos estavam no livro.','Quem estava no livro? A lista. O verbo fica no singular: estava.'],
+['Chegou ao balcão duas cartas antigas.','O que chegou? Duas cartas. Então, chegaram.'],
+['Sobrou no envelope três selos.','O que sobrou? Três selos. Então, sobraram.']],
+'Ache quem faz a ação, mesmo que venha depois do verbo. Só então escolha singular ou plural.','Quando o sujeito vem depois do verbo, o ouvido aceita o singular. O gabarito, não.','Pergunte ao verbo: quem estava? O que chegou?');
+lp(12,'Vendem-se livros',VB,'concordância com o pronome “se”',0,
+'Quanto à concordância do verbo em frases com “se”, assinale a opção correta conforme a norma-padrão.',
+[['Vendem-se livros usados.','Livros são vendidos. O verbo concorda com “livros”.'],
+['Vende-se livros usados.','Livros são vendidos, no plural. O verbo tem de acompanhar.'],
+['Precisam-se de voluntários.','Há preposição, o “de”. Nesse caso, o verbo fica no singular: precisa-se.'],
+['Tratam-se de cartas antigas.','Também há “de”. O certo é “trata-se de cartas antigas”.'],
+['Conserta-se relógios.','Relógios são consertados. O certo é “consertam-se”.']],
+'Dá para dizer “livros são vendidos”? O verbo concorda. Há preposição depois do “se”? Singular.','A placa da rua diz “vende-se livros”. A placa não corrige a sua prova.','Tente virar a frase: livros são vendidos, relógios são consertados.');
+lp(13,'Anexas, meia e proibida',VB,'concordância nominal',1,
+'Quanto à concordância nominal, assinale a opção correta conforme a norma-padrão.',
+[['Seguem anexas as cópias da carta.','“Anexas” concorda com “cópias”: feminino e plural.'],
+['Seguem anexo as cópias da carta.','“Anexo” é adjetivo e concorda: cópias anexas.'],
+['É proibido a entrada de estranhos.','Com o artigo “a”, o adjetivo concorda: é proibida a entrada. Sem artigo, “é proibido entrada”.'],
+['Celeste ficou meia nervosa.','“Meio”, no sentido de “um pouco”, não varia: meio nervosa.'],
+['Já era meio-dia e meio.','Meio-dia e meia: a metade de uma hora.']],
+'Anexo concorda com a coisa. “Meio” de “um pouco” não muda. É proibida a, é proibido sem artigo.','“Meia nervosa” parece concordar bem. Mas meia é metade, e ninguém fica metade nervosa.','Em cada frase, ache a palavra com que o adjetivo tem de combinar.');
+lp(14,'Os quatro porquês',VB,'ortografia, uso dos porquês',3,
+'Assinale a opção em que a grafia da expressão está correta.',
+[['Ninguém sabe por que a carta não foi enviada.','Por qual motivo a carta não foi enviada. Quando cabe “por qual motivo”, é separado e sem acento.'],
+['Porque a carta não foi enviada?','Em pergunta, no começo, é separado: por que.'],
+['A carta não foi enviada por que chovia.','Aqui é a resposta, a causa. Fica junto: porque chovia.'],
+['Celeste quis saber o porque da demora.','Com “o” antes, vira nome e ganha acento: o porquê.'],
+['A carta não foi enviada, por quê o correio fechou.','É causa: porque o correio fechou. “Por quê” só vai no fim da frase.']],
+'Por que: pergunta, por qual motivo. Por quê: no fim da frase. Porque: resposta. O porquê: o motivo.','“Ninguém sabe por que” não tem ponto de interrogação, mas é uma pergunta escondida.','Troque por “por qual motivo”. Onde couber, é separado.');
+lp(15,'Há, a, mal e mau',VB,'ortografia, palavras parecidas',2,
+'“A carta foi escrita ___ quase quarenta anos, está ___ conservada e será entregue daqui ___ uma hora.” As lacunas são preenchidas corretamente, nessa ordem, por',
+[['há, mal e a.','Tempo que passou: há. Contrário de bem conservada: mal. Tempo que vem: a.'],
+['a, mal e há.','Os dois tempos estão trocados. Passado é com “há”. Futuro é com “a”.'],
+['há, mau e a.','“Mau” é o contrário de “bom”. O contrário de “bem conservada” é “mal conservada”.'],
+['há, mal e há.','“Daqui a uma hora” ainda vai acontecer. É só “a”.'],
+['a, mau e a.','Erra o tempo passado e a palavra “mal”.']],
+'Há: já passou. A: ainda vem. Mal, contrário de bem. Mau, contrário de bom.','As opções trocam uma lacuna de cada vez. Resolva uma, corte opções e vá à seguinte.','Troque “há” por “faz” e “mal” por “bem”. Onde couber, está certo.');
+lp(16,'A mesma ideia com outras palavras',TX,'reescrita de frases',1,
+'“A carta, que a avó escreveu em 1987, nunca foi enviada.” Assinale a opção que mantém a correção gramatical e o sentido original.',
+[['A carta, escrita pela avó em 1987, nunca foi enviada.','A mesma pessoa, a mesma data, a mesma carta e o mesmo final. Só mudou a forma.'],
+['A carta, escrita pela avó, nunca foi enviada em 1987.','A data mudou de lugar. Agora parece que pode ter sido enviada em outro ano.'],
+['A avó nunca escreveu a carta enviada em 1987.','O “nunca” foi parar no verbo errado.'],
+['A avó, que nunca foi enviada, escreveu a carta em 1987.','Agora quem não foi enviada é a avó.'],
+['A carta, que foi escrita pela avó, foi enviada em 1987.','Sumiu o “nunca”, e a data foi para o envio.']],
+'Na reescrita, confira três coisas: quem fez, quando fez e onde está o “não” ou o “nunca”.','A opção errada quase sempre usa as mesmas palavras em outro lugar.','Siga a data: ela fala de quando escreveu ou de quando enviou?');
+nq('p19q17',LP,'O e-mail no serviço público',TX,'Manual de Redação da Presidência da República, 3ª edição, item 6',MR,4,
+'De acordo com o Manual de Redação da Presidência da República, é correto afirmar, a respeito do correio eletrônico, que',
+[['o destinatário pode aceitar um e-mail sem certificação digital.','Pode aceitar. Se houver questionamento, o ato terá de ser refeito em meio reconhecido.'],
+['o e-mail não pode ser usado como documento oficial.','Pode, sim. É um dos meios de comunicação do serviço público.'],
+['a linguagem pode ser informal, porque o meio é rápido e a resposta também.','O meio é rápido, mas a linguagem continua adequada a uma comunicação oficial.'],
+['o endereço pessoal do servidor deve ser o preferido.','O endereço deve ser o oficial, do órgão.'],
+['o campo do assunto deve ficar em branco, por sigilo.','O assunto deve ser claro, para quem recebe saber do que se trata.']],
+'E-mail oficial: endereço do órgão, assunto claro, linguagem adequada.','Desconfie do “não pode” e do “sempre”. O Manual trata o e-mail como meio oficial, com cuidados.','A certificação dá mais segurança. Mas o destinatário é obrigado a recusar sem ela?');
+lp(18,'Portanto, contudo, porquanto',TX,'conectores e coordenação',0,
+'“O endereço estava apagado; a carta, portanto, não chegou.” Sem prejuízo do sentido e da correção, “portanto” pode ser substituído por',
+[['por conseguinte.','As duas expressões anunciam uma conclusão, uma consequência.'],
+['contudo.','“Contudo” indica oposição, como “mas”.'],
+['porquanto.','Parece “portanto”, mas é “porque”: indica causa ou explicação.'],
+['todavia.','Também é oposição.'],
+['ademais.','“Ademais” é “além disso”: só acrescenta uma ideia.']],
+'Conclusão: portanto, logo, por conseguinte. Oposição: contudo, todavia. Explicação: porquanto.','“Porquanto” é a isca: tem quase o mesmo som e o sentido inverso.','A segunda parte é o resultado da primeira ou o contrário dela?');
+
+/* ---------- 20: Estatística ---------- */
+es(1,'O todo e a parte',AM,'População e amostra',1,
+'Uma feira tem 600 frequentadores cadastrados. Para saber quantos se sentem seguros, uma professora entrevistou 60 deles. Nessa situação, os 600 frequentadores e os 60 entrevistados são, respectivamente,',
+[['a população e a amostra.','População é o grupo todo que se quer conhecer. Amostra é a parte que foi ouvida.'],
+['a amostra e a população.','Está invertido. “Respectivamente” cobra a ordem.'],
+['a população e o censo.','Censo é quando se ouve todo mundo. Aqui só se ouviu uma parte.'],
+['o censo e a amostra.','Os 600 são o grupo. Censo é o nome da pesquisa que ouve o grupo inteiro.'],
+['a variável e a amostra.','A variável é o que se pergunta: sentir-se seguro ou não.']],
+'População é o todo. Amostra é a parte. Censo é ouvir o todo.','“Respectivamente” pede a mesma ordem da frase. A opção trocada está lá para isso.','Quem é o grupo inteiro e quem de fato respondeu?');
+es(2,'Perguntei a quem estava perto',AM,'Amostragem não probabilística',3,
+'Um estudante entrevistou apenas os vinte colegas que estavam ao seu lado, sem sorteio, por ser mais fácil. Essa amostragem é',
+[['por conveniência.','Entra quem está à mão. Não há sorteio, e por isso ela não é probabilística.'],
+['aleatória simples.','Exigiria sortear pessoas de uma lista. Não houve sorteio.'],
+['sistemática.','Exigiria sortear um começo e pular de tantos em tantos.'],
+['estratificada.','Exigiria separar grupos e sortear dentro de cada um.'],
+['por conglomerados.','Exigiria sortear grupos inteiros. Os colegas não foram sorteados.']],
+'Sem sorteio e por facilidade: conveniência.','“Entrevistar ao acaso quem passa” parece sorteio, mas não é. Sorteio exige chance conhecida.','Alguém sorteou essas vinte pessoas?');
+es(3,'Sortear a caixa inteira',AM,'Amostragem por conglomerados',0,
+'Um bairro tem 30 quadras com perfis parecidos entre si. Foram sorteadas 4 quadras, e todos os moradores delas foram entrevistados. A técnica utilizada foi a amostragem',
+[['por conglomerados.','O sorteio foi de grupos inteiros, as quadras. Dentro delas, todos responderam.'],
+['estratificada.','Na estratificada, entram pessoas de todos os grupos. Aqui, 26 quadras ficaram de fora.'],
+['sistemática.','Não houve intervalo fixo, como de dez em dez.'],
+['aleatória simples.','Nela, o sorteio é de pessoa por pessoa, na lista toda.'],
+['por cotas.','Cota não tem sorteio: preenche-se um número combinado de cada perfil.']],
+'Conglomerado: sorteia a caixa e ouve todos dela. Estratificada: ouve alguns de cada caixa.','As duas usam grupos. Pergunte o que foi sorteado: o grupo ou a pessoa?','Todas as quadras participaram ou só algumas?');
+es(4,'Um pouco de cada grupo',AM,'Amostragem estratificada',4,
+'Para uma pesquisa, os servidores foram separados por cargo. Em seguida, sortearam-se pessoas dentro de cada um dos cargos. É correto afirmar que essa amostragem é',
+[['estratificada, e funciona melhor quando cada grupo é parecido por dentro.','Todos os grupos entram, com sorteio dentro de cada um. Grupo parecido por dentro dá resultado mais preciso.'],
+['estratificada, e funciona melhor quando os grupos são iguais entre si.','A técnica está certa, mas o ganho vem de grupos diferentes entre si e parecidos por dentro.'],
+['por conglomerados, porque os servidores foram separados em grupos.','Separar em grupos não basta. No conglomerado, sorteiam-se os grupos.'],
+['não probabilística, porque os cargos não foram sorteados.','Houve sorteio de pessoas em todos os cargos. Isso já a torna probabilística.'],
+['sistemática, porque segue a ordem dos cargos.','Sistemática é pular em intervalos fixos numa lista.']],
+'Estrato: parecido por dentro, diferente dos outros, e todos participam.','A banca acerta o nome da técnica e erra a explicação. Leia até o ponto final.','Dentro de um cargo, as pessoas devem ser parecidas ou bem diferentes?');
+es(5,'Mais gente não conserta',AM,'Viés de seleção',2,
+'Uma pesquisa sobre a segurança à noite ouviu somente quem frequenta a feira de manhã. Para corrigir esse defeito, a medida adequada é',
+[['incluir, por sorteio, pessoas que frequentam a feira à noite.','O defeito está em quem ficou de fora. É preciso abrir a porta para essas pessoas.'],
+['dobrar o número de entrevistados entre os frequentadores da manhã.','Mais gente do mesmo grupo repete o mesmo defeito, com mais confiança.'],
+['repetir as mesmas perguntas às mesmas pessoas.','O grupo continua errado.'],
+['retirar da pesquisa quem respondeu que tem medo.','Isso é escolher a resposta. Piora o defeito.'],
+['trocar a média pela mediana.','A conta muda, mas quem respondeu continua sendo só o pessoal da manhã.']],
+'Amostra grande não corrige escolha errada de quem é ouvido.','“Aumentar a amostra” parece sempre bom. Só ajuda se o sorteio alcança todo mundo.','Quem conhece a feira à noite foi ouvido?');
+es(6,'Ouvir todo mundo também erra',AM,'Erro amostral e não amostral',1,
+'A respeito de censo e de erros em pesquisas, é correto afirmar que o censo',
+[['não tem erro amostral, mas pode ter outros erros.','Ouviu todos, então não erra por olhar só uma parte. Mas alguém pode anotar errado.'],
+['está livre de qualquer tipo de erro, pois ouve todas as pessoas.','Pergunta confusa, resposta falsa e anotação errada também acontecem no censo.'],
+['tem erro amostral maior que o de uma amostra.','Erro amostral vem de olhar só uma parte. O censo olha tudo.'],
+['é a pesquisa feita com uma parte sorteada.','Essa é a amostra probabilística.'],
+['é sempre mais barato do que a amostra.','Em geral é o contrário: ouvir todos custa mais tempo e dinheiro.']],
+'Erro amostral: por olhar só uma parte. Erro não amostral: falha de coleta, de resposta ou de anotação.','“Qualquer tipo de erro” é exagero. Palavra que fecha todas as portas pede desconfiança.','Se todos foram ouvidos, ainda dá para anotar errado?');
+es(7,'O gráfico certo',GR,'Representação gráfica de dados',3,
+'O tempo de permanência na feira, em minutos, foi agrupado em faixas: de 0 a 30, de 30 a 60 e assim por diante. Para mostrar quantas pessoas há em cada faixa, o gráfico mais adequado é o',
+[['histograma, com barras encostadas umas nas outras.','É o gráfico das faixas de uma medida contínua, como tempo, altura e peso.'],
+['de setores, que mostra a evolução ao longo dos anos.','O de setores, a pizza, mostra partes de um todo, e não evolução.'],
+['de dispersão, que relaciona duas variáveis.','Ele cruza duas medidas, como idade e renda. Aqui há uma só.'],
+['de linhas, que compara categorias sem ordem.','Linha serve para acompanhar algo no tempo.'],
+['diagrama de Venn, que mostra a frequência das faixas.','O de Venn mostra conjuntos e o que eles têm em comum.']],
+'Faixas de uma medida: histograma. Partes do todo: setores. No tempo: linhas. Duas medidas: dispersão.','A opção errada costuma trazer um gráfico verdadeiro com o uso trocado.','Tempo em faixas seguidas: uma barra começa onde a outra acaba.');
+es(8,'A caixa com bigodes',GR,'Quartis e box plot',0,
+'No box plot, também chamado de diagrama de caixa, a caixa vai do primeiro ao terceiro quartil. É correto afirmar que ela contém, aproximadamente,',
+[['50% dos dados, os que ficam no centro.','Um quarto fica antes da caixa, e um quarto depois. Sobra a metade do meio.'],
+['25% dos dados, os menores.','Os 25% menores ficam antes do primeiro quartil, fora da caixa.'],
+['75% dos dados, até o terceiro quartil.','Até o terceiro quartil há 75%, mas a caixa só começa no primeiro.'],
+['95% dos dados, em torno da média.','O box plot não usa a média para fazer a caixa. Usa quartis.'],
+['100% dos dados, sem os valores repetidos.','Fora da caixa ainda há os bigodes e os pontos distantes.']],
+'Quartis cortam os dados em quatro partes de 25%. A caixa guarda as duas do meio.','75% é o que há até o terceiro quartil. A caixa não começa do zero.','Se cada pedaço tem 25%, quantos pedaços cabem entre o primeiro e o terceiro corte?');
+es(9,'Para que lado vai a cauda',GR,'Assimetria',2,
+'O gasto dos frequentadores de uma feira, em uma distribuição com um só pico, tem média de R$ 40, mediana de R$ 25 e moda de R$ 20. Esses valores indicam uma distribuição',
+[['assimétrica positiva, com cauda à direita.','Poucas pessoas gastam muito e puxam a média para cima. A cauda fica do lado dos valores altos.'],
+['assimétrica negativa, com cauda à esquerda.','Seria o contrário: a média abaixo da mediana.'],
+['simétrica, porque há um só pico.','Na simétrica, as três medidas seriam iguais.'],
+['assimétrica positiva, com cauda à esquerda.','O nome está certo, o lado não. Positiva aponta para os valores altos, à direita.'],
+['assimétrica negativa, porque a moda é o menor valor.','Moda menor que a mediana e que a média indica assimetria positiva.']],
+'Média maior que a mediana: cauda à direita, positiva. Média menor: cauda à esquerda, negativa.','A banca acerta o nome e troca o lado da cauda. Confira os dois.','A média foi puxada para os valores altos ou para os baixos?');
+es(10,'O pico e as caudas',GR,'Curtose',4,
+'Pelo coeficiente de curtose baseado nos momentos, a distribuição normal tem valor 3. Uma distribuição com coeficiente igual a 5 é classificada como',
+[['leptocúrtica.','Acima de 3, as caudas são mais pesadas que as da normal, em geral com pico mais fino.'],
+['mesocúrtica.','É o nome da que tem coeficiente 3, como a normal.'],
+['platicúrtica.','É o nome da que tem coeficiente menor que 3.'],
+['assimétrica positiva.','Assimetria é outra medida: diz para que lado vai a cauda.'],
+['bimodal.','Bimodal é ter dois picos. A curtose não conta picos.']],
+'Lepto: maior que 3. Meso: igual a 3. Plati: menor que 3.','Se o enunciado falar em “excesso de curtose”, a normal vale zero, e não 3.','Pense em “plati” como prato, achatado. O 5 está acima ou abaixo da normal?');
+es(11,'O freguês que gastou mil',GR,'Medidas de posição e valores extremos',1,
+'Cinco fregueses gastaram 10, 20, 20, 30 e 40 reais. Se o último tivesse gasto 1.000 reais em vez de 40, seriam alteradas',
+[['a média e a amplitude, mas não a mediana nem a moda.','A soma e o maior valor mudam. O do meio continua 20, e o que mais se repete também.'],
+['a média e a mediana, mas não a moda nem a amplitude.','A mediana só olha o do meio, que ainda é 20. E a amplitude muda, porque o maior mudou.'],
+['a mediana e a moda, mas não a média nem a amplitude.','São justamente as duas que não mudam.'],
+['somente a média.','A amplitude é o maior menos o menor. O maior mudou.'],
+['todas as medidas de posição e de dispersão.','A mediana e a moda ficam onde estavam.']],
+'Valor extremo mexe na média e na amplitude. A mediana e a moda resistem.','“Somente a média” é meia verdade. Confira também a dispersão.','Escreva a fila nova e veja quem está no meio.');
+es(12,'Não juntos e não ligados',PB,'Eventos mutuamente exclusivos e independentes',0,
+'Considere dois eventos, A e B, ambos com probabilidade maior que zero. Se A e B são mutuamente exclusivos, então eles',
+[['não são independentes, pois um impede o outro.','Se A aconteceu, B ficou impossível. Um mexeu na chance do outro.'],
+['são independentes, pois nunca ocorrem juntos.','É o contrário. Se nunca ocorrem juntos, um interfere no outro.'],
+['têm probabilidade de ocorrência conjunta igual a 1.','Não acontecem juntos: a chance conjunta é zero.'],
+['são sempre complementares, com probabilidades que somam 1.','Podem sobrar outros resultados. Tirar 1 ou tirar 2 no dado: exclusivos, mas não somam 1.'],
+['têm probabilidade da união menor que a de cada um.','A união soma as duas chances. Fica maior.']],
+'Exclusivos: não acontecem juntos. Independentes: um não muda a chance do outro. São ideias diferentes.','“Exclusivos” e “independentes” parecem sinônimos na fala. Na prova, com chances maiores que zero, um nega o outro.','Se A já aconteceu, qual é a chance de B?');}
+</script>
+<script>/* Contas do plantão: 30 aulas curtas de Raciocínio Lógico, Estatística e Contabilidade, duas por plantão nos doze, e seis no extra 8.
  c(id, cena depois da qual aparece, quem pede, matéria, assunto, fala, situação, desenho, passos, regra, questão)
  passo: [pergunta, resposta, dica, por quê]; resposta = número ou lista de opções com a posição da certa. No desenho, #1 vira a resposta do passo 1.
  As questões são criadas para treino. Conferência: node ../confere_contas.js */
 window.CONTAS={};
-(()=>{const RL='Raciocínio Lógico',ES='Estatística',CT='Contabilidade';
+(()=>{const RL='Raciocínio Lógico',ES='Estatística',CT='Contabilidade',GR='Gráficos e formato dos dados',AM='Amostragem',PB='Probabilidade';
 const c=(id,cena,de,mat,tema,fala,sit,des,passos,mem,q)=>{const pl=+id.slice(1).split('q')[0];CONTAS[id]={pl,cena,de,mat,tema,fala,sit,des,passos,mem};QUESTOES[id]={mat,tema,conta:1,selo:'treino',art:'',link:'',f:mem,...q};};
 
 /* ---------- Plantão 1 ---------- */
@@ -2306,6 +2557,77 @@ c('p12q92',2,'caique',ES,'Amostra por grupos','Quero ler só uma parte das ocorr
 {e:'Um órgão tem 500 servidores: 300 agentes, 150 escrivães e 50 peritos. Será feita uma amostra de 40 servidores, dividida por cargo, na mesma proporção. O número de escrivães na amostra será',o:['4.','12.','13.','15.','24.'],g:1,
 p:['É o número de peritos: 10% de 40.','Os escrivães são 150 de 500, ou seja, 30%. E 30% de 40 é 12.','Aqui os 40 foram repartidos quase por igual entre os três cargos. Os cargos não têm o mesmo tamanho.','Aqui se tirou 10% dos 150 escrivães. Mas a amostra é de 40 em 500, que é 8%.','É o número de agentes: 60% de 40.'],
 pg:'Dividir a amostra igualmente entre os grupos parece justo, mas não respeita a proporção.',dica:'Que parte dos 500 são escrivães? Tire essa parte de 40.'});
+
+/* ---------- Plantão extra 8 ---------- */
+c('p20q91',1,'joana',ES,'Amplitude','Um freguês gastou oito reais, outro gastou cinquenta e três. Isso é muito diferente ou pouco? Tem nome para isso?',
+'Cinco idades na feira: 31, 18, 60, 25 e 44. A amplitude é a distância entre a ponta de cima e a ponta de baixo. O que está no meio não entra.',
+{fila:['31','18','60','25','44']},[
+['Qual é a maior idade?',60,'Procure o maior número da fila.','O maior é 60.'],
+['Qual é a menor idade?',18,'Procure o menor número da fila.','O menor é 18.'],
+['Qual é a amplitude?',42,'Maior menos menor.','60 − 18 = 42 anos.']],
+'Amplitude: o maior menos o menor.',
+{ass:GR,e:'Os tempos de espera de cinco pessoas foram 12, 45, 8, 30 e 21 minutos. A amplitude desses tempos, em minutos, é igual a',o:['53.','45.','37.','23,2.','21.'],g:2,
+p:['Aqui se somou o maior com o menor. É diferença, não soma.','É o maior tempo. Falta tirar o menor.','O maior é 45 e o menor é 8. E 45 − 8 = 37.','É a média: 116 ÷ 5 = 23,2.','É a mediana, o tempo do meio com a fila em ordem.'],
+pg:'As outras medidas aparecem entre as opções: média, mediana, maior valor. Leia qual delas foi pedida.',dica:'Só dois números importam: as pontas.'});
+
+c('p20q92',2,'lucia',ES,'De tantos em tantos','Temos uma lista enorme. Dá para sortear só um nome e, a partir dele, ir pulando sempre igual. Quer ver?',
+'Uma lista tem 120 barracas, e queremos ouvir 10. Dividimos a lista em 10 pedaços iguais, sorteamos o começo dentro do primeiro pedaço e pulamos sempre o mesmo tanto. O sorteio deu a barraca 5.',
+{t:[['1ª','2ª','3ª'],['5','#2','#3']]},[
+['De quantas em quantas barracas vamos pular?',12,'Reparta as 120 barracas em 10 pedaços.','120 ÷ 10 = 12. O pulo é de 12.'],
+['A primeira é a 5. Qual é a segunda?',17,'Some o pulo.','5 + 12 = 17.'],
+['E a terceira?',29,'Some o pulo mais uma vez.','17 + 12 = 29. Isso é [b]amostragem sistemática[/b].']],
+'Pulo: população dividida pela amostra. Depois, é só somar o pulo.',
+{ass:AM,e:'De uma lista numerada de 1 a 800, será extraída uma amostra sistemática de 40 pessoas. Se o primeiro número sorteado foi 6, o quarto número selecionado será',o:['24.','46.','66.','80.','86.'],g:2,
+p:['Aqui se fez 6 × 4 = 24. O pulo não é 6.','Esse é o terceiro: 6 + 20 + 20 = 46.','O pulo é 800 ÷ 40 = 20. Do primeiro ao quarto são 3 pulos: 6 + 20 + 20 + 20 = 66.','São 4 pulos de 20, sem o começo em 6.','Esse é o quinto. Do primeiro ao quarto há 3 pulos, e não 4.'],
+pg:'Para chegar ao quarto, são três pulos. É como dedos e espaços: quatro dedos, três espaços.',dica:'Ache o pulo. Depois conte quantos pulos há do 1º ao 4º.'});
+
+c('p20q93',3,'naira',ES,'Erro padrão da média','Ouvimos mais gente, e o resultado ficou mais firme. Quanto mais firme? Venha ver a conta. Ela é mansa.',
+'O desvio padrão dos gastos é 20 reais. O erro padrão diz quanto a média da amostra costuma balançar. A conta é o desvio dividido pela raiz quadrada do número de pessoas ouvidas, em sorteio com reposição ou em população muito grande.',
+{t:[['Pessoas','Raiz','Erro padrão'],['100','#1','#2'],['400','#3','#4']]},[
+['Com 100 pessoas: que número, vezes ele mesmo, dá 100?',10,'Tente 10 vezes 10.','10 × 10 = 100. A raiz de 100 é 10.'],
+['Agora divida o desvio, 20, por essa raiz.',2,'20 dividido por 10.','20 ÷ 10 = 2 reais.'],
+['Com 400 pessoas: que número, vezes ele mesmo, dá 400?',20,'Se 2 × 2 dá 4, então 20 × 20 dá…','20 × 20 = 400. A raiz de 400 é 20.'],
+['E o erro padrão agora?',1,'20 dividido por 20.','20 ÷ 20 = 1 real. Ouvimos 4 vezes mais gente, e o erro caiu pela metade.']],
+'Erro padrão: desvio dividido pela raiz do tamanho. Para cortar pela metade, quatro vezes mais gente.',
+{ass:AM,e:'Em uma amostra aleatória simples, com reposição, o erro padrão da média é igual a 5% do desvio padrão da população. O tamanho dessa amostra é',o:['20.','40.','100.','400.','2.000.'],g:3,
+p:['20 é a raiz do tamanho. Falta multiplicar 20 por 20.','É o dobro da raiz. O certo é a raiz vezes ela mesma.','Com 100, a raiz é 10, e o erro seria 10% do desvio.','5% é uma parte em 20. Então a raiz do tamanho é 20, e 20 × 20 = 400.','Aqui se fez 100 × 20 = 2.000. O tamanho sai da raiz, 20, vezes ela mesma.'],
+pg:'A opção com a raiz (20) fica esperando quem para uma conta antes do fim.',dica:'5% é o mesmo que dividir por quanto? Esse número é a raiz.'});
+
+c('p20q94',3,'igor',ES,'Onde perguntar mais','Tenho 26 fichas para três grupos. Reparto igual? Ou pergunto mais onde as pessoas discordam mais?',
+'Num grupo em que todos pensam igual, poucas perguntas bastam. Num grupo grande e dividido, é preciso perguntar mais. A regra de Neyman multiplica o tamanho do grupo pelo desvio padrão dele. Depois, reparte as fichas nessa proporção.',
+{t:[['Grupo','Pessoas','Desvio','Peso'],['Manhã','300','1','#1'],['Tarde','100','4','#2'],['Noite','200','3','#3'],['Soma','','','#4']]},[
+['Manhã: 300 pessoas, desvio 1. Qual é o peso?',300,'Tamanho vezes desvio.','300 × 1 = 300.'],
+['Tarde: 100 pessoas, desvio 4. Qual é o peso?',400,'Tamanho vezes desvio.','100 × 4 = 400.'],
+['Noite: 200 pessoas, desvio 3. Qual é o peso?',600,'Tamanho vezes desvio.','200 × 3 = 600. É o grupo que mais precisa ser ouvido.'],
+['Quanto somam os três pesos?',1300,'300 mais 400 mais 600.','300 + 400 + 600 = 1.300.'],
+['São 26 fichas para 1.300 de peso. Quanto de peso vale 1 ficha?',50,'Divida 1.300 por 26. Tente 26 vezes 50.','1.300 ÷ 26 = 50. Cada 50 de peso ganha 1 ficha.'],
+['Quantas fichas vão para a noite?',12,'O peso da noite é 600. Quantos 50 cabem nele?','600 ÷ 50 = 12 fichas. A manhã, que tem mais gente, fica com 6.']],
+'Neyman: tamanho vezes desvio. Mais perguntas onde há muita gente e muita diferença.',
+{ass:AM,e:'Uma população foi dividida em três estratos. O estrato I tem 100 pessoas e desvio padrão 6. O II tem 400 pessoas e desvio padrão 1. O III tem 200 pessoas e desvio padrão 5. Em uma amostra de 40 pessoas, pela alocação ótima de Neyman, com custos iguais, caberão ao estrato III',o:['8 pessoas.','11 pessoas.','12 pessoas.','13 pessoas.','20 pessoas.'],g:4,
+p:['É a parte do estrato II, o maior em gente. Ele varia pouco.','Aqui só se olhou o tamanho: 200 de 700. Neyman também usa o desvio.','É a parte do estrato I.','É repartir igual entre os três. Não é essa a regra.','Os pesos são 600, 400 e 1.000, e a soma é 2.000. O III tem metade do peso: 40 ÷ 2 = 20.'],
+pg:'O grupo com mais gente e o grupo com maior desvio são as iscas. Vale a multiplicação dos dois.',dica:'Multiplique tamanho por desvio em cada estrato antes de repartir.'});
+
+c('p20q95',4,'lucia',ES,'Um ou outro','Uns reclamam do escuro, outros reclamam das motos, e tem quem reclame dos dois. Quantos reclamam de alguma coisa? Cuidado para não contar gente duas vezes.',
+'De 100 pessoas, 60 reclamam do escuro e 50 reclamam das motos. Dessas, 30 reclamam das duas coisas.',
+{venn:['Escuro','Motos','30','30','20']},[
+['Some os dois grupos: 60 mais 50.',110,'60 + 50.','60 + 50 = 110. Passou de 100 pessoas! Alguém foi contado duas vezes.'],
+['Quem reclama das duas coisas entrou duas vezes. Tire esses uma vez.',80,'São 30 pessoas repetidas: 110 menos 30.','110 − 30 = 80 pessoas reclamam de alguma coisa.'],
+['São 80 de 100. Quanto é isso em porcentagem?',80,'De 100 em 100, o número já é a porcentagem.','80 de 100 é 80%. Isso é a [b]probabilidade da união[/b].']],
+'Um ou outro: soma os dois e tira uma vez o que está nos dois.',
+{ass:PB,e:'Os eventos A e B têm probabilidades 0,5 e 0,4, respectivamente. A probabilidade de ocorrerem os dois ao mesmo tempo é 0,2. A probabilidade de ocorrer pelo menos um deles é',o:['0,9.','0,7.','0,5.','0,3.','0,2.'],g:1,
+p:['Só somou. Quem está nos dois foi contado duas vezes.','0,5 + 0,4 = 0,9. Tirando uma vez a parte repetida: 0,9 − 0,2 = 0,7.','É só a probabilidade de A.','É a chance de ocorrer A sem B: 0,5 − 0,2 = 0,3.','É a chance de ocorrerem os dois juntos.'],
+pg:'“Ou” e “pelo menos um” pedem a união. A soma pura está sempre entre as opções.',dica:'Some as duas e tire o pedaço que foi contado em dobro.'});
+
+c('p20q96',4,'naira',ES,'Juntando “sabendo que” com “ou”','Agora as duas ideias na mesma conta. É assim que a banca gosta. Vá por partes e não corra.',
+'De 100 pessoas, 40 vão à feira à noite. Entre as que vão à noite, metade tem medo. Ao todo, 30 pessoas têm medo. Quantas vão à noite ou têm medo?',
+{t:[['Noite','Medo','Os dois','Um ou outro'],['40','30','#1','#3']]},[
+['Metade das 40 da noite tem medo. Quantas pessoas são?',20,'Metade de 40.','40 ÷ 2 = 20. Essas são as que estão nos dois grupos.'],
+['Some quem vai à noite com quem tem medo.',70,'40 mais 30.','40 + 30 = 70. As 20 pessoas repetidas entraram duas vezes.'],
+['Tire a repetição uma vez. Quantas ficam?',50,'70 menos 20.','70 − 20 = 50 pessoas vão à noite ou têm medo.']],
+'Primeiro ache o pedaço dos dois. Depois some os grupos e tire esse pedaço uma vez.',
+{ass:PB,e:'Considere P(A) = 0,6, P(B) = 0,5 e a probabilidade de B ocorrer, sabendo que A ocorreu, igual a 0,3. A probabilidade de ocorrer A ou B é',o:['0,18.','0,3.','0,8.','0,92.','1,1.'],g:3,
+p:['É a chance de ocorrerem os dois: 0,6 × 0,3 = 0,18. Faltou somar e tirar.','É só o número dado, a chance de B sabendo que A ocorreu.','Aqui se tirou 0,3. Mas 0,3 é a chance dentro de A, e não a dos dois juntos.','Os dois juntos: 0,6 × 0,3 = 0,18. A soma: 0,6 + 0,5 = 1,1. E 1,1 − 0,18 = 0,92.','Probabilidade nunca passa de 1. Falta tirar o que foi contado em dobro.'],
+pg:'“Sabendo que” não é o mesmo que “os dois ao mesmo tempo”. Antes de tirar, multiplique.',dica:'30% de quem? De A. Ache esse pedaço primeiro.'});
 })();
 </script>
 <script>/* Plantão 1: Primeiro dia. Cada cena é uma função. j = motor da história.
@@ -4237,6 +4559,161 @@ async j=>{
  j.fim('A feira reabriu antes do meio-dia. O único sítio daquele dia tinha pomar, poço e galinhas.');
 }]};
 </script>
+<script>/* Extra 7: A carta no livro de receitas (Português). Fora da história dos doze. */
+PLANTOES[19]={n:19,extra:1,nome:'A carta no livro de receitas',questoes:Array.from({length:18},(x,i)=>'p19q'+(i+1)),
+resumo:'Moacir comprou um livro de receitas usado. Dentro dele havia uma carta de 1987, fechada, que nunca chegou à dona.',
+mudou:m=>[{sozinha:'Celeste leu a carta sozinha, no degrau. Depois chamou vocês para o café.',junto:'Celeste pediu que você lesse em voz alta. Na segunda linha, ela já sabia de cor.'}[m.carta]||''].filter(Boolean),
+fontes:[{caso:'A carta no livro de receitas',rot:'comum',txt:'Cartas esquecidas em livros usados aparecem de vez em quando. Esta carta, as pessoas e a travessa são inventadas.'}],
+cenas:[
+async j=>{
+ await j.lugar('delegacia','tarde','14:10');
+ j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('moacir',2.5,8.1,90);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('Plantão extra 7','A carta no livro de receitas','Balcão da delegacia. Duas e dez da tarde.');
+ await j.fala('moacir','Comprei este livro na banca de usados, pela receita de bolo de rolo. Na página quarenta, tinha isto.');
+ await j.narra('Um envelope amarelado, com um lado aberto pelo tempo. Na frente, só se lê: “Celeste, Travessa das…”. O resto a umidade levou.');
+ await j.fala('caique','É de 1987! Uma folha saiu pela ponta. Dá para ver um pedaço, sem abrir nada.');
+ await j.q('p19q1',{ok:async()=>{await j.fala('caique','Então ela está contando uma história. Alguém bateu, e ninguém abriu.');},x:async()=>{await j.fala('otavio','Veja os verbos, Caíque. Um puxa o outro, como vagão.');}});
+ await j.fala('moacir','Tem mais uma linha aqui. Fala de uma chave. Mas o que é que ela devolve, afinal?');
+ await j.q('p19q2',{ok:async()=>{await j.narra('Você vira o envelope com cuidado. Alguma coisa pesa no fundo. É a chave.');j.pista('A chave','Pequena, de latão. Estava no fundo do envelope.');},x:async()=>{await j.narra('Você vira o envelope com cuidado. Alguma coisa pesa no fundo: uma chave. Era dela que o texto falava.');j.pista('A chave','Pequena, de latão. Estava no fundo do envelope.');}});
+ await j.fala('otavio','Registre como objeto achado. E escreva direito, que isso vai para a mão de alguém que esperou muito.');
+ await j.q('p19q3',{x:async()=>{await j.fala('otavio','Há dois “que” no mundo. Um olha para trás. O outro só faz a ponte.');}});
+ j.decide('Registrei a carta como objeto achado, sem abrir o resto do envelope.');
+},
+async j=>{
+ await j.lugar('delegacia','tarde','15:20');
+ j.poe('eu',9,3.2,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',7.6,2.4,60);j.poe('lucia',10.6,3,-140);j.poe('moacir',1.3,10,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('15:20','A professora','Mesa de Otávio');
+ await j.fala('lucia','Dei aula na travessa por anos. Conheci uma Celeste. Mostrem o que vocês escreveram.');
+ await j.q('p19q4',{ok:async()=>{await j.fala('lucia','Muito bem. Esse “a” sobrando tira ponto desde que eu era aluna.');}});
+ await j.fala('caique','Eu escrevi “preferi mais o caderno do que o computador”. Porque foi isso mesmo que eu fiz.');
+ await j.q('p19q5',{x:async()=>{await j.fala('lucia','Fale do jeito que quiser. No papel, o verbo tem as manias dele.');}});
+ await j.fala('lucia','A mãe dela costurava. Eu me lembro… Ou será que lembro?');
+ await j.q('p19q6',{ok:async()=>{await j.fala('lucia','Lembro a máquina de costura. Lembro-me da máquina de costura. As duas servem.');}});
+ await j.narra('Ela passa o dedo por cima do envelope, sem encostar.');
+ await j.fala('lucia','Quem guardaria uma carta num livro de receitas? Alguém que ia mandar no dia seguinte.');
+ await j.q('p19q9',{ok:async()=>{await j.fala('otavio','Escrevera. Bonito verbo. Quase ninguém mais usa, só a banca.');}});
+ j.pista('Celeste','Lúcia conheceu uma Celeste na travessa. A mãe dela costurava.');
+},
+async j=>{
+ await j.lugar('travessa','tarde','16:40');
+ j.poe('eu',1.8,3.6,-150);j.poe('caique',4.4,3.4,-100);j.poe('tereza',-.4,2.4,60);
+ await j.titulo('16:40','Travessa das Flores','Uma porta de cada vez');
+ await j.fala('tereza','Celeste? Tem a da travessa e tem a do mercado. Qual delas?');
+ await j.explora('Procure sinais da Celeste certa',[
+  {id:'placa',em:[1.8,1],alt:1.7,rot:'Janela',faz:async()=>{await j.narra('Atrás do vidro, uma máquina de costura antiga, com um pano por cima. Ao lado, uma plaquinha feita à mão.');j.pista('A máquina de costura','Está na janela de uma casa da travessa.');j.ef({prova:3});}},
+  {id:'ter',npc:'tereza',rot:'Tereza',faz:async()=>{await j.fala('tereza','A da travessa herdou a casa da mãe. Vive dizendo que a mãe saiu brigada com a avó e nunca explicou.');j.pista('A briga antiga','A mãe de Celeste se afastou da avó e nunca contou o motivo.');j.ef({prova:3});}}]);
+ await j.narra('A plaquinha diz: “Consertos de roupa. Aceita-se encomendas.” Caíque aperta os olhos.');
+ await j.q('p19q12',{ok:async()=>{await j.fala('caique','Aceitam-se encomendas. Eu não vou falar nada. É a casa dela.');}});
+ await j.fala('tereza','Ela saiu. Volta às seis. Deixem um recado, que eu ponho debaixo da porta.');
+ await j.q('p19q10',{x:async()=>{await j.fala('caique','Eu também escreveria “ver”. Melhor treinar isso antes de deixar bilhete.');}});
+ await j.q('p19q14',{ok:async()=>{await j.fala('tereza','Por que ela não mandou? Isso eu também queria saber.');}});
+},
+async j=>{
+ await j.lugar('delegacia','tarde','17:20');
+ j.poe('eu',9,3.2,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',7.6,2.4,60);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('17:20','O termo de entrega','Antes das seis');
+ await j.fala('otavio','Vamos ao termo. Uma folha. Se tiver erro, ela vai guardar o erro junto com a carta.');
+ await j.q('p19q11',{x:async()=>{await j.fala('otavio','Pergunte ao verbo quem é o dono dele. Ele responde.');}});
+ await j.q('p19q13',{});
+ await j.q('p19q15',{ok:async()=>{await j.fala('otavio','Três lacunas, três perguntas. Assim se come o boi, um bife por vez.');}});
+ await j.fala('iracema','Avisem o setor de achados por e-mail. E não me digam que e-mail não vale.');
+ await j.q('p19q17',{});
+ await j.fala('caique','Escrevi “Ninguém disse-me o sobrenome”. O computador sublinhou de azul.');
+ await j.q('p19q7',{ok:async()=>{await j.fala('caique','Ninguém me disse. Ninguém me disse mesmo.');}});
+ j.pista('Termo de entrega','Uma folha, sem erro, assinada por Iracema.');
+},
+async j=>{
+ await j.lugar('travessa','tarde','18:05',{seco:1});
+ j.poe('eu',1.8,3.6,-150);j.poe('caique',4.4,3.4,-100);j.poe('celeste',-.4,2.4,60);j.poe('tereza',-3.4,2.4,60);
+ await j.titulo('18:05','A dona da carta','A chuva parou');
+ await j.fala('celeste','Me disseram que a polícia queria falar comigo. Eu vim andando devagar, para demorar.');
+ await j.narra('Você mostra o envelope. Ela não pega logo. Olha a letra primeiro.');
+ await j.fala('celeste','É da minha avó. Ela fazia esse “C” que parece um anzol.');
+ await j.q('p19q16',{ok:async()=>{await j.fala('celeste','Escreveu e não mandou. Era bem dela, isso.');}});
+ await j.humana('celeste','Celeste segura a carta fechada com as duas mãos. A chave está no fundo do envelope.','O que você faz?',[
+  {t:'Entrego e me afasto, para ela ler em paz.',ef:{conf:5},m:'sozinha',d:'Deixei Celeste ler a carta sozinha.',faz:async()=>{await j.narra('Ela senta no degrau. Lê uma vez. Dobra. Desdobra e lê de novo.');}},
+  {t:'Pergunto se ela quer que eu leia em voz alta.',ef:{conf:5},m:'junto',d:'Ofereci ler a carta em voz alta para Celeste.',faz:async()=>{await j.narra('Ela diz que sim e fecha os olhos. Você lê devagar. É curta: um pedido de desculpa e uma receita.');}}],'carta');
+ await j.fala('celeste','A chave é da máquina de costura. Da gaveta. Eu passei a vida achando que era enfeite.');
+ await j.narra('A gaveta abre com um estalo. Dentro, botões, um dedal e uma foto: três mulheres rindo na mesma calçada.');
+ await j.fala('caique','Falta a última linha do relatório. “A carta, portanto, chegou.” Posso?');
+ await j.q('p19q18',{ok:async()=>{await j.fala('caique','Portanto, por conseguinte, logo. Chegou.');}});
+ await j.q('p19q8',{ok:async()=>{await j.fala('celeste','Entregar-lhe-emos! Minha avó ia adorar vocês.');}});
+ j.fim('A carta chegou à travessa quase quarenta anos depois. A gaveta da máquina de costura está aberta.');
+}]};
+</script>
+<script>/* Extra 8: A pesquisa da feira (Estatística). Fora da história dos doze. As contas p20q91 a p20q96 ficam em contas.js. */
+PLANTOES[20]={n:20,extra:1,nome:'A pesquisa da feira',questoes:Array.from({length:12},(x,i)=>'p20q'+(i+1)),
+resumo:'Uma pesquisa diz que quase todos se sentem seguros na feira. Amanhã, com base nela, vão desligar metade das luzes da praça.',
+mudou:m=>[{nome:'Igor apresentou a pesquisa nova e contou, ele mesmo, onde tinha errado.',lucia:'Lúcia apresentou a pesquisa nova. Igor passou os gráficos.'}[m.igor]||''].filter(Boolean),
+fontes:[{caso:'A pesquisa da feira',rot:'comum',txt:'Pesquisa que só ouve quem está por perto dá resultado torto, mesmo sem ninguém mentir. A feira, os números e as pessoas são inventados.'}],
+cenas:[
+async j=>{
+ await j.lugar('delegacia','manha','08:30');
+ j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('joana',2.5,8.1,90);j.poe('lucia',3,9.6,70);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('Plantão extra 8','A pesquisa da feira','Balcão da delegacia. Oito e meia.');
+ await j.fala('joana','Vão apagar metade das luzes da feira! Diz que uma pesquisa provou que ninguém tem medo.');
+ await j.fala('lucia','A pesquisa é do Igor, meu aluno. Ele é sério. Mas alguma coisa ali não fecha.');
+ await j.narra('A folha tem um número grande no alto: “95% se sentem seguros”. Embaixo, em letra pequena: “20 entrevistados”.');
+ await j.q('p20q1',{ok:async()=>{await j.fala('lucia','Isso. A pergunta é se vinte falam por seiscentos.');}});
+ await j.fala('caique','Vinte pessoas. Quem eram essas vinte?');
+ await j.q('p20q2',{ok:async()=>{await j.fala('lucia','Os amigos dele. Todos de dezessete anos. Todos vão embora às onze da manhã.');},x:async()=>{await j.fala('lucia','Ele me contou: eram os amigos que estavam por perto. Ninguém foi sorteado.');}});
+ j.pista('Os vinte','Eram colegas de Igor. Nenhum vai à feira à noite.');
+ j.decide('Fui ver quem tinha respondido, antes de acreditar no número.');
+},
+async j=>{
+ await j.lugar('feira','manha','10:10');
+ j.poe('eu',-3.4,2.8,-160);j.poe('igor',-2.2,1.2,30);j.poe('lucia',-6.4,3,120);j.poe('gilson',2.6,1.9,180);j.poe('fig2',4.4,3,-160);
+ await j.titulo('10:10','Entre as barracas','Igor e a prancheta');
+ await j.fala('igor','Eu não inventei nada. Perguntei, anotei e somei. A conta está certa.');
+ await j.explora('Ouça quem ficou de fora',[
+  {id:'gil',npc:'gilson',rot:'Gilson',faz:async()=>{await j.fala('gilson','Ninguém me perguntou. Eu desmonto a barraca às dez da noite, no escuro. Se quiser saber, eu tenho medo.');j.pista('Gilson','Trabalha até as dez da noite. Não foi ouvido.');j.ef({prova:3});}},
+  {id:'luz',em:[-5.5,1],alt:1.3,rot:'Poste',faz:async()=>{await j.narra('O poste tem uma fita amarela: “desligar a partir de amanhã”. Fica bem em cima da saída para a rua.');j.pista('A fita no poste','A luz da saída seria apagada.');j.ef({prova:3});}}]);
+ await j.fala('igor','Então eu pergunto a mais gente. Volto amanhã de manhã e ouço cem!');
+ await j.q('p20q5',{ok:async()=>{await j.fala('igor','Cem pessoas da manhã ainda são só da manhã. Que raiva. Faz sentido.');},x:async()=>{await j.fala('lucia','Se a panela está furada, não adianta pôr mais água.');}});
+ await j.fala('lucia','Dá para sortear quadras em volta da feira e bater em todas as portas delas.');
+ await j.q('p20q3',{});
+ await j.fala('gilson','E os feirantes? E quem só passa? É gente diferente, com medo diferente.');
+ await j.q('p20q4',{ok:async()=>{await j.fala('igor','Um pouco de cada grupo, com sorteio. Anotado.');}});
+},
+async j=>{
+ await j.lugar('delegacia','tarde','15:00');
+ j.poe('eu',9,6.4,180);j.poe('naira',8,8.4,150);j.poe('igor',10.4,7.6,-150);j.poe('caique',12.4,10.2,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('15:00','A lista e o sorteio','Quatro horas de porta em porta');
+ await j.fala('igor','Ouvimos sessenta, com sorteio: gente da manhã, da tarde e da noite. E se a gente ouvisse os seiscentos?');
+ await j.q('p20q6',{ok:async()=>{await j.fala('naira','Eu já vi laudo perfeito com o nome trocado. Ouvir todos não salva ninguém de anotar errado.');}});
+ await j.fala('naira','Agora mostre os dados sem maquiagem. Que desenho você vai usar?');
+ await j.q('p20q7',{x:async()=>{await j.fala('naira','Pizza é para fatia. Tempo em faixas pede barra colada em barra.');}});
+ await j.fala('caique','E esta caixinha com dois risquinhos? Parece um bombom com antenas.');
+ await j.q('p20q8',{ok:async()=>{await j.fala('caique','A metade do meio. O bombom é a metade do meio.');}});
+ j.pista('A amostra nova','Sessenta pessoas sorteadas, de todos os horários.');
+},
+async j=>{
+ await j.lugar('delegacia','noite','18:30');
+ j.poe('eu',9,6.4,180);j.poe('naira',8,8.4,150);j.poe('igor',10.4,7.6,-150);j.poe('lucia',12.4,10.2,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('18:30','O que os números dizem','A reunião é às oito');
+ await j.fala('igor','O gasto médio deu quarenta reais. Mas quase ninguém gasta quarenta. Errei a conta?');
+ await j.q('p20q9',{ok:async()=>{await j.fala('naira','Meia dúzia compra para restaurante. Eles puxam a média pela manga.');}});
+ await j.q('p20q11',{x:async()=>{await j.fala('naira','Escreva a fila de novo, com o mil no fim. Quem ficou no meio?');}});
+ await j.q('p20q10',{ok:async()=>{await j.fala('igor','Leptocúrtica. Parece nome de dinossauro.');}});
+ await j.fala('lucia','Última: medo de escuro e medo de moto. Quem tem um não tem o outro?');
+ await j.q('p20q12',{});
+ await j.humana('igor','Igor segura a pesquisa nova. Na reunião, alguém vai perguntar o que havia de errado com a primeira.','O que você diz a ele?',[
+  {t:'Apresente você. E conte onde errou.',ef:{conf:5,leg:2},m:'nome',d:'Disse a Igor para apresentar a pesquisa e contar o próprio erro.',faz:async()=>{await j.fala('igor','Vou começar por essa parte. Depois fica mais fácil.');}},
+  {t:'Lúcia pode apresentar, se você preferir.',ef:{conf:4,ener:2},m:'lucia',d:'Ofereci que Lúcia apresentasse a pesquisa no lugar de Igor.',faz:async()=>{await j.narra('Ele respira fundo e entrega a pasta à professora. Fica com os gráficos.');}}],'igor');
+},
+async j=>{
+ await j.lugar('praca','noite','20:00',{seco:1});
+ j.poe('eu',-1.6,3.4,-140);j.poe('igor',-.4,3.6,-150);j.poe('lucia',-2.8,3.9,120);j.poe('joana',.2,2.7,-110);j.poe('nestor',-3,1.2,40);
+ await j.titulo('20:00','A reunião','Praça da Maré Alta, debaixo do poste');
+ await j.narra('Cadeiras de plástico em roda. O gráfico passa de mão em mão. De manhã, quase todos se sentem seguros. À noite, menos da metade.');
+ await j.fala('igor','A primeira pesquisa estava errada. Eu só perguntei a quem era parecido comigo.');
+ await j.narra('Ninguém ri. Seu Nestor levanta a mão e pergunta quanto custa uma lâmpada.');
+ await j.fala('joana','Então as luzes ficam?');
+ await j.narra('Ficam. E a da saída ganha uma irmã.');
+ await j.fala('nestor','Eu, por mim, nunca tive medo do escuro. Mas não me perguntaram. Podiam ter perguntado.');
+ j.fim('As luzes da feira continuam acesas. A pesquisa nova está presa no poste, com o nome de Igor embaixo.');
+}]};
+</script>
 <script>/* Cidade: lugares e missões. Cada missão é um caso curto, com duas questões. Pessoas e fatos inventados. */
 window.LUGARES={
 delegacia:{nome:'Delegacia',cor:'#0f4a54',m:[36,36,28,59],luz:'manha',eu:[4.6,8.6,-120],gente:[['otavio',9,.95,0,1],['iracema',15.2,.95,0,1],['jurandir',13,7.85,0,1],['naira',15.7,12.9,90],['caique',4.9,9.4,-90]]},
@@ -4545,7 +5022,13 @@ window.AULAS={
 'Abuso, tortura e hediondos':{t:'iracema',i:'Quanto mais poder a pessoa tem, mais a lei cobra dela.',p:['Abuso de autoridade exige uma finalidade: prejudicar alguém, ganhar vantagem ou agir por capricho.','Pensar diferente sobre a lei ou sobre a prova não é abuso.','Tortura, tráfico, terrorismo e hediondos: sem fiança, sem graça e sem anistia.'],ex:'Errar de boa-fé na leitura da lei não é abuso. Usar a lei para se vingar é.',c:['O policial errou ao interpretar a lei, sem má intenção. É abuso de autoridade?',['Sim, sempre','Não','Só se houver reclamação'],1,'A lei exige finalidade específica, e divergência de interpretação não é abuso.']},
 'Legislação de Pernambuco':{t:'iracema',i:'É a lei da nossa casa. Ela diz o que o policial civil não pode fazer e o que acontece se fizer.',p:['Não existe pena chamada “advertência” nesta lei. A mais leve é a repreensão, sempre por escrito.','Falta grave ou falta repetida: suspensão, de até trinta dias.','Demissão é a mais pesada para quem está trabalhando. Só o governador aplica, depois de processo disciplinar.'],ex:'Falta leve, papel na ficha. Falta grave, dias em casa. Falta gravíssima, porta da rua.',c:['Qual é a pena disciplinar mais leve da Lei 6.425?',['Advertência','Repreensão','Multa'],1,'A lista do art. 34 começa na repreensão. Advertência não está lá.']},
 'Raciocínio Lógico':{t:'naira',i:'Lógica não pergunta se é verdade na vida. Pergunta se uma frase obriga a outra.',p:['“Se A, então B” só é falsa em um caso: A aconteceu e B não.','Para negar “se A, então B”: A e não B.','Para trocar sem mudar o sentido: se não B, então não A.'],ex:'“Se chove, a rua molha.” A rua está seca? Então não choveu. A rua está molhada? Pode ter sido um balde.',c:['“Se é sexta, tem feira.” Tem feira hoje. É sexta?',['Com certeza','Não dá para saber','Com certeza não'],1,'Pode haver feira em outro dia. A frase não proíbe.']},
-'Estatística':{t:'naira',i:'Um número só pode resumir muitos, mas cada resumo conta uma coisa.',p:['Média: soma tudo e divide pela quantidade.','Mediana: ponha em ordem e pegue o do meio.','Moda: o que mais aparece.'],ex:'Salários 1, 1, 1 e 97. A média é 25, e ninguém ganha isso. A mediana é 1.',c:['Qual é a mediana de 2, 9 e 4?',['9','5','4'],2,'Em ordem: 2, 4, 9. O do meio é 4.']}
+'Estatística':{t:'naira',i:'Um número só pode resumir muitos, mas cada resumo conta uma coisa.',p:['Média: soma tudo e divide pela quantidade.','Mediana: ponha em ordem e pegue o do meio.','Moda: o que mais aparece.'],ex:'Salários 1, 1, 1 e 97. A média é 25, e ninguém ganha isso. A mediana é 1.',c:['Qual é a mediana de 2, 9 e 4?',['9','5','4'],2,'Em ordem: 2, 4, 9. O do meio é 4.']},
+'Texto, sentido e reescrita':{t:'caique',i:'Mudar as palavras pode. Mudar a ideia, não.',p:['Siga três coisas na frase: quem fez, quando fez e onde está o “não”.','“Este” aponta para o que foi dito por último. “Aquele”, para o que foi dito antes.','Portanto conclui. Contudo contraria. Porquanto explica, como “porque”.'],ex:'“Ele não disse que viu” é diferente de “Ele disse que não viu”. O “não” andou, e a ideia mudou.',c:['“Comprei pão e café; este esfriou.” O que esfriou?',['o pão','o café','os dois'],1,'“Este” retoma o mais próximo: o café.']},
+'Regência e pronomes':{t:'otavio',i:'Cada verbo pede a sua preposição. E certas palavras puxam o pronome.',p:['Obedecer a, chegar a, preferir uma coisa a outra.','“Não”, “ninguém”, “que” e “quando” puxam o pronome para antes do verbo.','Frase formal não começa com “me”. E verbo no futuro não recebe pronome depois.'],ex:'“Não me disseram.” O “não” é um ímã: puxa o “me” para perto dele.',c:['Qual está de acordo com a norma-padrão?',['Me avisaram ontem.','Não avisaram-me ontem.','Não me avisaram ontem.'],2,'O “não” puxa o pronome para antes do verbo.']},
+'Verbos, concordância e escrita':{t:'otavio',i:'O verbo obedece a quem comanda a frase, mesmo quando ele vem depois.',p:['Pergunte ao verbo: quem? Duas coisas, plural.','“Vendem-se livros”: livros são vendidos. “Precisa-se de ajuda”: há “de”, fica no singular.','“Há” é tempo que passou. “A” é tempo que vem. “Mal” é contrário de “bem”.'],ex:'“Sobraram três selos.” O que sobrou? Três selos. Por isso, plural.',c:['Qual está certa?',['Chegou duas cartas.','Chegaram duas cartas.','Chegaram uma carta.'],1,'O que chegou? Duas cartas. Verbo no plural.']},
+'Amostragem':{t:'naira',i:'Uma colher de sopa basta para provar a panela, se a panela foi bem mexida.',p:['Estratificada: um pouco de cada grupo. Conglomerado: sorteia grupos e ouve todos deles.','Sistemática: sorteia o começo e pula sempre igual. Conveniência: quem está perto, sem sorteio.','Erro padrão é o desvio dividido pela raiz do tamanho. Para cortar pela metade, quatro vezes mais gente.'],ex:'Ouvir mil pessoas só da manhã não conta nada sobre a noite.',c:['Sortearam 3 salas e ouviram todos os alunos delas. É amostragem…',['estratificada','por conglomerados','sistemática'],1,'O sorteio foi de grupos inteiros.']},
+'Gráficos e formato dos dados':{t:'naira',i:'Antes da conta, olhe o desenho. Ele mostra onde estão os muitos e onde estão os raros.',p:['Histograma: faixas de uma medida. Setores: partes do todo. Linhas: mudança no tempo.','Média maior que a mediana: em geral, cauda à direita, assimetria positiva.','A caixa do box plot guarda a metade central. Amplitude é o maior menos o menor.'],ex:'Quatro pessoas ganham 1 e uma ganha 96. A média é 20. A cauda aponta para o 96.',c:['Média 50 e mediana 30, com um só pico. A cauda fica…',['à direita','à esquerda','dos dois lados, igual'],0,'A média foi puxada pelos valores altos.']},
+'Probabilidade':{t:'naira',i:'Probabilidade é o que eu quero, dividido por tudo o que pode acontecer.',p:['“Um ou outro”: some os dois e tire uma vez o que está nos dois.','“Um e depois outro”, sem um mexer no outro: multiplique.','“Sabendo que”: o total encolhe. Conte só dentro do grupo citado.'],ex:'Dado: sair 1 ou 2 é 1/6 mais 1/6. Não há repetição, porque não saem juntos.',c:['A tem 0,5. B tem 0,3. Os dois juntos, 0,1. A ou B é…',['0,8','0,7','0,15'],1,'0,5 mais 0,3 dá 0,8. Tire 0,1: 0,7.']}
 };
 </script>
 <script>/* Sons feitos por código (Web Audio). Nenhum arquivo externo. */
@@ -5206,21 +5689,21 @@ function telaCria(i,muda){const n=muda?{i,nome:S.nome,pron:S.pron,ap:limpaAp(S.a
  tela(`<h1>${muda?'Mudar o visual':'Quem é você?'}</h1><label class="campo">Seu nome<input id="nome" maxlength="18" autocomplete="off" placeholder="Como vão te chamar" value="${esc(n.nome)}"></label><fieldset><legend>Pronome</legend><div class="sw">${['ela','ele','elu'].map((p,j)=>`<button type="button" class="txt" data-p="${j}" aria-pressed="${j===n.pron}">${p}</button>`).join('')}</div></fieldset>${sw('roupa','Roupa')}<p class="nota">A roupa é só visual. Na história, você é da Polícia Civil, que investiga e trabalha sem farda. Quem usa farda e faz a ronda na rua é a Polícia Militar.</p>${sw('pele','Pele')}${sw('cab','Cabelo')}${sw('corCab','Cor do cabelo')}${sw('camisa','Camisa')}${sw('calca','Calça')}${sw('oculos','Óculos')}<div class="pe"><button type="button" class="ok" id="vai">${muda?'Salvar':'Começar'}</button><button type="button" class="ok sec" id="vol">Voltar</button></div>`,'cria');
  $$('[data-k]',TL).forEach(b=>b.onclick=()=>{n.ap[b.dataset.k]=b.dataset.v;$$(`[data-k=${b.dataset.k}]`,TL).forEach(x=>x.setAttribute('aria-pressed',x===b));refaz();});$$('[data-p]',TL).forEach(b=>b.onclick=()=>{n.pron=+b.dataset.p;refaz();$$('[data-p]',TL).forEach(x=>x.setAttribute('aria-pressed',x===b));});
  $('#vol').onclick=()=>{W3.olha(.86);W3.desloca(0,0);if(muda){fundo();telaPlantoes();}else telaInicio();};$('#vai').onclick=()=>{n.nome=$('#nome').value.trim().slice(0,18);if(!n.nome){$('#nome').focus();$('#nome').placeholder='Escreva um nome para começar';return;}if(muda)Object.assign(S,n);else S={...n,prim:{},quadro:{},diarios:{},feitos:{},marcas:{},cks:{}};grava();W3.olha(.86);W3.desloca(0,0);if(muda)fundo();telaPlantoes();};}
-const ROSTO=[,'caique','zuleide','naira','davi','gilson','celeste','marina','dalva','correg','caio','samira','iracema','zuleide','livia','moacir','caique','iara','nestor'];
+const ROSTO=[,'caique','zuleide','naira','davi','gilson','celeste','marina','dalva','correg','caio','samira','iracema','zuleide','livia','moacir','caique','iara','nestor','celeste','lucia'];
 function telaPlantoes(){run=null;barra();fecha();document.body.classList.remove('jogando');if(W3.nome!=='delegacia'||!W3.atores.jurandir)fundo();const due=vencidos().length,prontos=PLANTOES.filter(Boolean),prox=(prontos.find(p=>S.cks[p.n])||prontos.find(p=>!S.feitos[p.n])||prontos[prontos.length-1]).n;
  const feitos=prontos.filter(p=>S.feitos[p.n]).length,px=PLANTOES[prox],ck0=S.cks[prox],tudo=feitos===prontos.length&&!ck0,fala=ck0?(px.extra?'O plantão extra':'O '+px.n+'º plantão')+' ficou no meio. A cadeira ainda está quente.':tudo?'Você fechou todos os plantões. Que tal uma prova com relógio?':due?'Antes do próximo plantão, dê uma olhada no quadro. Tem caso voltando.':feitos?'Bom te ver de novo. O próximo caso já está na mesa.':'Seja bem-{vindo|vinda|vinde}. Comece pelo primeiro plantão. Eu fico por perto.';
- tela(`<div class="recebe"><img src="${ret('iracema')}" alt=""><div><h1>Olá, ${esc(S.nome)}</h1><p class="diz"><b>Iracema:</b> ${tx(fala)}</p><div class="prog" role="img" aria-label="${feitos} de ${prontos.length} plantões concluídos">${prontos.map(p=>`<i class="${S.feitos[p.n]?'f':p.n===prox?'a':''}"></i>`).join('')}</div><small>${feitos} de ${prontos.length} plantões concluídos</small></div></div>${tudo?'':`<button type="button" class="chama vez" data-a="${ck0?'cont':'novo'}" data-n="${prox}"><b>${ck0?'Continuar':feitos?'Próximo plantão':'Começar'}: ${px.extra?'extra E'+(prox-12):'plantão '+prox}</b><span>${esc(px.nome)}</span></button>`}${due?`<button type="button" class="chama" data-a="quadro"><b>${due} ${due===1?'caso voltou':'casos voltaram'} ao quadro</b><span>Revise antes do próximo plantão.</span></button>`:''}<button type="button" class="chama ctb" data-a="cidade"><b>Missões na cidade</b><span>${nMis()} de ${MISSOES.length} casos fechados. Ande pelo bairro, ajude alguém e atenda o rádio.</span></button>${chamaTutor()}<button type="button" class="chama ctb" data-a="contas"><b>Contas passo a passo</b><span>${Object.keys(S.contas||{}).length} de ${Object.keys(CONTAS).length} feitas. Lógica, Estatística e Contabilidade, do zero.</span></button><div class="pls">${prontos.map(p=>{const tt=p.n===13?'<h2 class="ext">Plantões extras</h2><p class="nota">Histórias soltas, com Português, lei penal no tempo, Contabilidade, Informática, Administrativo e Constitucional. Não mudam o final da história principal.</p>':'', ck=S.cks[p.n],d=S.diarios[p.n],ok=S.feitos[p.n],nt=d?p.questoes.filter(i=>d.prim[i]===QUESTOES[i].g).length:0;return tt+`<details class="p1"${p.n===prox?' open':''}><summary><b>${p.extra?'E'+(p.n-12):p.n}</b><img src="${ret(ROSTO[p.n])}" alt=""><span>${esc(p.nome)}<small>${d?nt+' de '+p.questoes.length+' na primeira resposta'+(ok?'':' (só questões)'):ok?'Já jogado':ck?'Continue de onde parou':'Novo'}</small></span>${ok?'<em>Concluído</em>':ck?'<em class="and">Em andamento</em>':''}</summary><p>${esc(p.resumo)}</p>${p.aviso?`<p class="nota">Aviso de tema: ${esc(p.aviso)}</p>`:''}<div class="pe">${ck?`<button type="button" class="ok" data-a="cont" data-n="${p.n}">Continuar de onde parei</button>`:''}<button type="button" class="ok${ck?' sec':''}" data-a="novo" data-n="${p.n}">${ck?'Recomeçar':ok?'Jogar de novo':'Começar o plantão'}</button><button type="button" class="ok sec" data-a="dir" data-n="${p.n}">Ir direto para as questões</button>${d?`<button type="button" class="ok sec" data-a="dia" data-n="${p.n}">Ler o diário</button>`:''}</div></details>`;}).join('')}</div><p class="nota">A história segue a ordem dos números, mas você pode abrir qualquer plantão. ${S.finais?'Finais que você já viu: '+Object.keys(S.finais).map(k=>FINAIS[k].n).join(', ')+'. Há quatro.':'A história tem quatro finais.'}</p><div class="pe"><button type="button" class="ok sec" data-a="vis">Mudar o visual</button><button type="button" class="ok sec" data-a="ini">Trocar de jogo</button><button type="button" class="ok sec" data-a="apaga">Apagar este jogo</button></div>`);doca('ini');
+ tela(`<div class="recebe"><img src="${ret('iracema')}" alt=""><div><h1>Olá, ${esc(S.nome)}</h1><p class="diz"><b>Iracema:</b> ${tx(fala)}</p><div class="prog" role="img" aria-label="${feitos} de ${prontos.length} plantões concluídos">${prontos.map(p=>`<i class="${S.feitos[p.n]?'f':p.n===prox?'a':''}"></i>`).join('')}</div><small>${feitos} de ${prontos.length} plantões concluídos</small></div></div>${tudo?'':`<button type="button" class="chama vez" data-a="${ck0?'cont':'novo'}" data-n="${prox}"><b>${ck0?'Continuar':feitos?'Próximo plantão':'Começar'}: ${px.extra?'extra E'+(prox-12):'plantão '+prox}</b><span>${esc(px.nome)}</span></button>`}${due?`<button type="button" class="chama" data-a="quadro"><b>${due} ${due===1?'caso voltou':'casos voltaram'} ao quadro</b><span>Revise antes do próximo plantão.</span></button>`:''}<button type="button" class="chama ctb" data-a="cidade"><b>Missões na cidade</b><span>${nMis()} de ${MISSOES.length} casos fechados. Ande pelo bairro, ajude alguém e atenda o rádio.</span></button>${chamaTutor()}<button type="button" class="chama ctb" data-a="contas"><b>Contas passo a passo</b><span>${Object.keys(S.contas||{}).length} de ${Object.keys(CONTAS).length} feitas. Lógica, Estatística e Contabilidade, do zero.</span></button><div class="pls">${prontos.map(p=>{const tt=p.n===13?'<h2 class="ext">Plantões extras</h2><p class="nota">Histórias soltas, com Português, Estatística, lei penal no tempo, Contabilidade, Informática, Administrativo e Constitucional. Não mudam o final da história principal.</p>':'', ck=S.cks[p.n],d=S.diarios[p.n],ok=S.feitos[p.n],nt=d?p.questoes.filter(i=>d.prim[i]===QUESTOES[i].g).length:0;return tt+`<details class="p1"${p.n===prox?' open':''}><summary><b>${p.extra?'E'+(p.n-12):p.n}</b><img src="${ret(ROSTO[p.n])}" alt=""><span>${esc(p.nome)}<small>${d?nt+' de '+p.questoes.length+' na primeira resposta'+(ok?'':' (só questões)'):ok?'Já jogado':ck?'Continue de onde parou':'Novo'}</small></span>${ok?'<em>Concluído</em>':ck?'<em class="and">Em andamento</em>':''}</summary><p>${esc(p.resumo)}</p>${p.aviso?`<p class="nota">Aviso de tema: ${esc(p.aviso)}</p>`:''}<div class="pe">${ck?`<button type="button" class="ok" data-a="cont" data-n="${p.n}">Continuar de onde parei</button>`:''}<button type="button" class="ok${ck?' sec':''}" data-a="novo" data-n="${p.n}">${ck?'Recomeçar':ok?'Jogar de novo':'Começar o plantão'}</button><button type="button" class="ok sec" data-a="dir" data-n="${p.n}">Ir direto para as questões</button>${d?`<button type="button" class="ok sec" data-a="dia" data-n="${p.n}">Ler o diário</button>`:''}</div></details>`;}).join('')}</div><p class="nota">A história segue a ordem dos números, mas você pode abrir qualquer plantão. ${S.finais?'Finais que você já viu: '+Object.keys(S.finais).map(k=>FINAIS[k].n).join(', ')+'. Há quatro.':'A história tem quatro finais.'}</p><div class="pe"><button type="button" class="ok sec" data-a="vis">Mudar o visual</button><button type="button" class="ok sec" data-a="ini">Trocar de jogo</button><button type="button" class="ok sec" data-a="apaga">Apagar este jogo</button></div>`);doca('ini');
  const vai=r=>{SOM.ini();W3.desloca(0,0);some();pronta(r);};const A={cidade:()=>telaCidade(),contas:()=>telaContas(),treino:()=>telaTreino(),prova:()=>telaProva(),painel:()=>telaPainel(),cont:n=>vai(S.cks[n]),novo:n=>vai(novoRun(n)),dir:n=>vai(novoRun(n,true)),dia:n=>diario(S.diarios[n]),quadro:()=>telaQuadro().then(telaPlantoes),ini:telaInicio,vis:()=>{fundo();telaCria(S.i,true);},apaga:(n,b)=>{if(b.dataset.c){D.slots[S.i]=null;S=null;grava();telaInicio();}else{b.dataset.c=1;b.textContent='Toque de novo para apagar tudo';}}};
  $$('[data-a]',TL).forEach(b=>b.onclick=()=>A[b.dataset.a](+b.dataset.n,b));ligaTutor(telaPlantoes);}
 const vencidos=()=>Object.entries(S.quadro).filter(([i,c])=>QUESTOES[i]&&c.niv<3&&c.venc<=dia()).map(x=>x[0]);
 function telaQuadro(){return new Promise(fim=>{const pinta=()=>{const L=Object.entries(S.quadro).filter(x=>QUESTOES[x[0]]),v=vencidos();tela(`<div class="corti"><h1>Casos em Aberto</h1><p>Cada erro vira um cartão. Ele volta em 1, 7 e 30 dias. Acertou nas três voltas, o caso fecha.</p><div class="cards">${L.length?L.map(([i,c])=>`<div class="card n${c.niv}"><b>${esc(QUESTOES[i].tema)}</b><small>${esc(QUESTOES[i].mat)}</small><span>${c.niv>=3?'Caso fechado':v.includes(i)?'Volta hoje':'Volta em '+dataBr(c.venc)}</span>${v.includes(i)?`<button type="button" class="ok" data-q="${i}">Resolver</button>`:''}</div>`).join(''):'<p class="vaz">Nenhum caso em aberto. Quando você errar uma questão, ela aparece aqui.</p>'}</div><div class="pe"><button type="button" class="ok sec" data-f>Voltar</button></div></div>`);espFecha().then(fim);doca('quadro');
   $$('[data-q]',TL).forEach(b=>b.onclick=()=>{const id=b.dataset.q,Q=QUESTOES[id];tela(`<div class="folha">${htmlQ(Q,[],{titulo:'Caso reaberto'})}</div>`);$$('.op',TL).forEach(o=>o.onclick=()=>{const i=+o.dataset.i,c=S.quadro[id];pesa(id,i===Q.g);if(i===Q.g){c.niv++;c.venc=dia([1,7,30][c.niv]||0);}else{c.niv=0;c.venc=dia(1);c.erros++;}grava();SOM.ef(i===Q.g?'certo':'erro');tela(`<div class="folha">${explica(Q,i,true)}<div class="pe"><button type="button" class="ok">Voltar ao quadro</button></div></div>`);$('.ok',TL).onclick=pinta;});});};pinta();});}
-function telaContas(){const ids=Object.keys(CONTAS),fz=S.contas||{},n=ids.filter(i=>fz[i]).length;tela(`<h1>Contas passo a passo</h1><p>Do zero, um passo por vez. No fim de cada conta vem uma questão no formato da prova. ${n} de ${ids.length} feitas.</p>${['Raciocínio Lógico','Estatística','Contabilidade'].map(m=>`<h2>${m}</h2><div class="lct">${ids.filter(i=>CONTAS[i].mat===m).map(i=>`<button type="button" data-ct="${i}" class="${fz[i]?'f':''}"><b>${esc(CONTAS[i].tema)}</b><small>Plantão ${CONTAS[i].pl}${fz[i]?' · feita, pode refazer':''}</small></button>`).join('')}</div>`).join('')}<div class="pe"><button type="button" class="ok sec" id="vol">Voltar</button></div>`);doca('treino');$('#vol').onclick=telaPlantoes;$$('[data-ct]',TL).forEach(b=>b.onclick=()=>{SOM.ini();contaSolta(b.dataset.ct).catch(falha);});}
+function telaContas(){const ids=Object.keys(CONTAS),fz=S.contas||{},n=ids.filter(i=>fz[i]).length;tela(`<h1>Contas passo a passo</h1><p>Do zero, um passo por vez. No fim de cada conta vem uma questão no formato da prova. ${n} de ${ids.length} feitas.</p>${['Raciocínio Lógico','Estatística','Contabilidade'].map(m=>`<h2>${m}</h2><div class="lct">${ids.filter(i=>CONTAS[i].mat===m).map(i=>`<button type="button" data-ct="${i}" class="${fz[i]?'f':''}"><b>${esc(CONTAS[i].tema)}</b><small>Plantão ${CONTAS[i].pl>12?'extra E'+(CONTAS[i].pl-12):CONTAS[i].pl}${fz[i]?' · feita, pode refazer':''}</small></button>`).join('')}</div>`).join('')}<div class="pe"><button type="button" class="ok sec" id="vol">Voltar</button></div>`);doca('treino');$('#vol').onclick=telaPlantoes;$$('[data-ct]',TL).forEach(b=>b.onclick=()=>{SOM.ini();contaSolta(b.dataset.ct).catch(falha);});}
 async function contaSolta(id){const Q=QUESTOES[id];if(!await aula(id,h=>{tela(h);return TL;},'Voltar às contas'))return telaContas();
  let sel=-1;tela(`<div class="folha">${htmlQ(Q,[],{titulo:'Agora, como na prova'})}<div class="pe"><button type="button" class="ok" id="resp" disabled>Responder</button></div></div>`);$$('.op',TL).forEach(b=>b.onclick=()=>{sel=+b.dataset.i;$$('.op',TL).forEach(x=>x.setAttribute('aria-checked',x===b));$('#resp').disabled=false;});
  $('#resp').onclick=()=>{const ok=anota(id,sel);grava();SOM.ef(ok?'certo':'erro');tela(`<div class="folha">${explica(Q,sel,true)}${ok?'':'<p class="nota">Ela foi para os Casos em Aberto e volta amanhã.</p>'}<div class="pe"><button type="button" class="ok" id="vol">Voltar às contas</button></div></div>`);$('#vol').onclick=telaContas;};}
 /* ---------- revisão: treino, prova e painel ---------- */
-const CHR='plantao24h-reais',ASS=['','Lei processual e direitos do preso','Inquérito policial','Provas e perícia','Crimes contra o patrimônio','Flagrante','Casa, buscas e prova ilícita','Violência doméstica','Teoria do crime e legítima defesa','Crimes contra a Administração','Crime organizado e drogas','Prisões cautelares e fiança','ECA, armas, trânsito e Juizado','Português','Lei penal no tempo e no espaço','Contabilidade','Informática','Direito Administrativo','Organização do Estado e Constituição'],MATS=['Português','Direito Constitucional','Direito Penal','Processo Penal','Legislação Especial','Legislação Estadual','Raciocínio Lógico','Estatística','Contabilidade','Informática','Direito Administrativo'];
+const CHR='plantao24h-reais',ASS=['','Lei processual e direitos do preso','Inquérito policial','Provas e perícia','Crimes contra o patrimônio','Flagrante','Casa, buscas e prova ilícita','Violência doméstica','Teoria do crime e legítima defesa','Crimes contra a Administração','Crime organizado e drogas','Prisões cautelares e fiança','ECA, armas, trânsito e Juizado','Português','Lei penal no tempo e no espaço','Contabilidade','Informática','Direito Administrativo','Organização do Estado e Constituição','Verbos, concordância e escrita','Amostragem'],MATS=['Português','Direito Constitucional','Direito Penal','Processo Penal','Legislação Especial','Legislação Estadual','Raciocínio Lógico','Estatística','Contabilidade','Informática','Direito Administrativo'];
 const plDe=i=>i[0]==='m'?0:QUESTOES[i].selo==='real'?QUESTOES[i].pl:+i.slice(1).split(/[qm]/)[0],assDe=i=>{const q=QUESTOES[i];return q.ass?q.ass:q.conta?q.mat:q.mural||q.mat==='Legislação Estadual'?'Legislação de Pernambuco':ASS[plDe(i)];};
 const nReais=()=>Object.keys(QUESTOES).filter(i=>QUESTOES[i].selo==='real').length;
 function poeReais(d){if(!d||d.app!=='plantao24h-reais'||!d.q||typeof d.q!=='object')return 0;const s=x=>typeof x==='string',L=Object.entries(d.q).filter(([i,q])=>/^r_\w+$/.test(i)&&q&&s(q.e)&&s(q.prova)&&s(q.tema)&&s(q.ass)&&s(q.f)&&MATS.includes(q.mat)&&Array.isArray(q.o)&&q.o.length===5&&q.o.every(s)&&Array.isArray(q.p)&&q.p.length===5&&q.p.every(s)&&Number.isInteger(q.g)&&q.g>=0&&q.g<5);
@@ -5290,7 +5773,7 @@ function telaMapa(){const onde=id=>{for(const s of W3.SALAS)if(id.x>=s.b[0]&&id.
 {const mm=$('#mini'),c=mm.querySelector('canvas'),x=c.getContext('2d'),K=c.width/24;mm.onclick=()=>$('#bmapa').click();
 setInterval(()=>{const v=W3.nome==='delegacia'&&TL.hidden&&ui.hidden&&document.body.classList.contains('anda')&&document.body.classList.contains('jogando');mm.hidden=!v;if(!v||!W3.atores.eu)return;x.fillStyle='#e9dcbd';x.fillRect(0,0,c.width,c.height);const eu=W3.onde('eu');let onde='Corredor';W3.SALAS.forEach(s=>{const b=s.b,d=eu.x>=b[0]&&eu.x<b[2]&&eu.z>=b[1]&&eu.z<b[3];if(d)onde=s.nome;x.fillStyle=s.cor;x.globalAlpha=d?1:.62;x.fillRect(b[0]*K+1.5,b[1]*K+1.5,(b[2]-b[0])*K-3,(b[3]-b[1])*K-3);});x.globalAlpha=1;const p=(q,r,f)=>{x.beginPath();x.arc(q.x*K,q.z*K,r,0,7);x.fillStyle=f;x.fill();x.lineWidth=2.5;x.strokeStyle='#fff6e0';x.stroke();};Object.keys(W3.atores).forEach(a=>a!=='eu'&&p(W3.onde(a),5,'#0b333b'));p(eu,8,'#e9b949');$('#mini b').textContent=onde;},180);}
 let passeando=false;
-const DICAS={iracema:i=>['Direito Constitucional','Legislação Estadual'].includes(QUESTOES[i].mat),otavio:i=>[2,5,11,13,15,17].includes(plDe(i)),naira:i=>plDe(i)===3,jurandir:i=>QUESTOES[i].mat==='Direito Penal',caique:i=>[1,12,16].includes(plDe(i))};
+const DICAS={iracema:i=>['Direito Constitucional','Legislação Estadual'].includes(QUESTOES[i].mat),otavio:i=>[2,5,11,13,15,17,19].includes(plDe(i)),naira:i=>[3,20].includes(plDe(i)),jurandir:i=>QUESTOES[i].mat==='Direito Penal',caique:i=>[1,12,16].includes(plDe(i))};
 /* ---------- cidade: lugares, missões e chamados do rádio ---------- */
 const nMis=()=>MISSOES.filter(m=>(S.missoes||{})[m.id]).length,proxMis=()=>MISSOES.find(m=>!(S.missoes||{})[m.id]);
 const FAMA=[[0,'Rosto novo no bairro'],[2,'Já chamam pelo nome'],[4,'Gente de casa'],[6,'Referência do bairro'],[9,'A rua pergunta por você'],[12,'Voz da Maré Alta'],[16,'Lenda da Maré Alta']];
@@ -5338,7 +5821,7 @@ function telaAula(a,volta,ret2){const A=AULAS[a],t=quem(A.t),cab=n=>`<div class=
  const p2=()=>{const L=mistura(er).slice(0,3);if(!L.length)return p3();tela(`${cab(2)}<h2>Onde você escorregou</h2><p>Vamos olhar de perto. Errar mostra o que falta.</p>${L.map(i=>{const Q=QUESTOES[i],m=S.prim[i];return `<div class="esc"><b>${esc(Q.tema)}</b><p><i>Você marcou:</i> ${tx(Q.o[m])}</p><p><i>Por que não:</i> ${tx(Q.p[m])}</p><p><i>Guarde:</i> ${tx(Q.f)}</p></div>`;}).join('')}${pe('Continuar')}`);liga(p3);};
  const p3=()=>{const [per,ops,g,pq]=A.c;tela(`${cab(3)}<h2>Só para conferir</h2><p class="per">${tx(per)}</p><div class="ops">${ops.map((o,i)=>`<button type="button" class="op h" data-o="${i}"><span>${tx(o)}</span></button>`).join('')}</div><p class="fb" role="status" hidden></p>${pe('Praticar com três questões')}`);liga(p4);$('#seg').hidden=true;
   $$('[data-o]',TL).forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===g,f=$('.fb',TL);f.hidden=false;SOM.ef(ok?'certo':'erro');if(ok){f.className='fb vi';f.innerHTML='<b>Isso.</b> '+tx(pq);$$('[data-o]',TL).forEach(x=>x.disabled=true);$('#seg').hidden=false;}else{b.disabled=true;f.className='fb';f.innerHTML='<b>Ainda não.</b> Pense na ideia: '+tx(A.i);}f.scrollIntoView({block:'nearest'});});};
- const p4=()=>{const pr=i=>er.includes(i)?0:S.prim[i]===undefined?1:2,ids=mistura(banco('todas',i=>assDe(i)===a&&!QUESTOES[i].conta)).sort((x,y)=>pr(x)-pr(y)).slice(0,3),usa=ids.length?ids:mistura(banco('todas',i=>assDe(i)===a)).slice(0,3);let n=0,ac=0;
+ const p4=()=>{const pr=i=>er.includes(i)?0:S.prim[i]===undefined?1:2,ids=mistura(banco('todas',i=>assDe(i)===a&&!QUESTOES[i].conta)).sort((x,y)=>pr(x)-pr(y)).slice(0,3),usa=ids.length>2?ids:mistura(banco('todas',i=>assDe(i)===a)).slice(0,3);let n=0,ac=0;
   const passo=()=>{if(n>=usa.length)return fimA(ac,usa.length);const i=usa[n],Q=QUESTOES[i];let sel=-1;tela(`${cab(4)}<div class="folha">${htmlQ(Q,[],{titulo:'Com o tutor: '+(n+1)+' de '+usa.length})}<div class="pe"><button type="button" class="ok sec" id="sair">Sair da aula</button><button type="button" class="ok" id="resp" disabled>Responder</button></div></div>`);
    $('#sair').onclick=()=>volta(false);$$('.op',TL).forEach(b=>b.onclick=()=>{sel=+b.dataset.i;$$('.op',TL).forEach(x=>x.setAttribute('aria-checked',x===b));$('#resp').disabled=false;});
    $('#resp').onclick=()=>{if(sel<0)return;const ok=anota(i,sel);if(ok)ac++;grava();SOM.ef(ok?'certo':'erro');tela(`<div class="folha">${explica(Q,sel,true)}<div class="pe"><button type="button" class="ok" id="prox">Continuar</button></div></div>`);$('#prox').onclick=()=>{n++;passo();};};};passo();};

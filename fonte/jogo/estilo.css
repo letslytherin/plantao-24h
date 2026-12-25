@@ -108,3 +108,4 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;back
 .chama.tutor{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;background:#dcebe4;border:2px solid #2f7a5a;margin-top:10px}.chama.tutor img,.ltu img{width:52px;height:52px;border-radius:50%}.chama.tutor b{display:block}.chama.dsc{background:#7c2435;color:#fff6e0;margin-top:10px}
 .lct .ltu{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;text-align:left}.ltu.pede{outline:3px solid #b5482a}
 .passos{display:grid;gap:10px;padding-left:1.5rem}.passos li{font-size:1.06rem;line-height:1.45}.exm,.esc{background:var(--papel2);border-radius:12px;padding:12px 16px;margin-top:12px}.esc p{margin:6px 0 0}.esc i{font-style:normal;font-weight:700}.cidade button:disabled{opacity:.5;filter:grayscale(.6)}
+@media(max-width:640px){.dta th,.dta td{padding:6px 7px;font-size:.92rem}}
