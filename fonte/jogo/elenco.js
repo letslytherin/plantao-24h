@@ -68,7 +68,7 @@ window.GLOSSARIO={
 'ubiquidade':'Vale o lugar onde a pessoa agiu e também o lugar onde veio o resultado.',
 'tipicidade material':'O fato feriu de verdade aquilo que a lei protege. Não basta caber na letra da lei.',
 'arrependimento posterior':'Em crime sem violência, devolver a coisa por vontade própria até o recebimento da denúncia. Diminui a pena.',
-'fato misto':'Fato que, ao mesmo tempo, troca elementos do patrimônio e muda o patrimônio líquido.',
+'seguro':'Aqui, quer dizer segurado: alguém pegou o homem e não o deixou fugir. Não tem a ver com estar em segurança.','fato misto':'Fato que, ao mesmo tempo, troca elementos do patrimônio e muda o patrimônio líquido.',
 'facção':'Grupo criminoso que usa violência ou ameaça para mandar em um lugar ou em uma população.',
 'violência vicária':'Ferir alguém próximo da mulher, como filho, mãe ou parente, para atingir a mulher.',
 'coabitação':'Morar na mesma casa.',
