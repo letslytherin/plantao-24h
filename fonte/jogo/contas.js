@@ -1,9 +1,9 @@
-/* Contas do plantão: 30 aulas curtas de Raciocínio Lógico, Estatística e Contabilidade, duas por plantão nos doze, e seis no extra 8.
+/* Contas do plantão: 44 aulas curtas de Raciocínio Lógico, Estatística e Contabilidade, duas por plantão nos doze, e seis no extra 8, oito no 9 e seis no 10.
  c(id, cena depois da qual aparece, quem pede, matéria, assunto, fala, situação, desenho, passos, regra, questão)
  passo: [pergunta, resposta, dica, por quê]; resposta = número ou lista de opções com a posição da certa. No desenho, #1 vira a resposta do passo 1.
  As questões são criadas para treino. Conferência: node ../confere_contas.js */
 window.CONTAS={};
-(()=>{const RL='Raciocínio Lógico',ES='Estatística',CT='Contabilidade',GR='Gráficos e formato dos dados',AM='Amostragem',PB='Probabilidade';
+(()=>{const RL='Raciocínio Lógico',ES='Estatística',CT='Contabilidade',GR='Gráficos e formato dos dados',AM='Amostragem',PB='Probabilidade',NU='Números, equações e funções',FI='Sequências, medidas e matrizes',LI='Livros, contas e lançamentos',FO='Folha, juros e tributos';
 const c=(id,cena,de,mat,tema,fala,sit,des,passos,mem,q)=>{const pl=+id.slice(1).split('q')[0];CONTAS[id]={pl,cena,de,mat,tema,fala,sit,des,passos,mem};QUESTOES[id]={mat,tema,conta:1,selo:'treino',art:'',link:'',f:mem,...q};};
 
 /* ---------- Plantão 1 ---------- */
@@ -363,4 +363,169 @@ c('p20q96',4,'naira',ES,'Juntando “sabendo que” com “ou”','Agora as duas
 {ass:PB,e:'Considere P(A) = 0,6, P(B) = 0,5 e a probabilidade de B ocorrer, sabendo que A ocorreu, igual a 0,3. A probabilidade de ocorrer A ou B é',o:['0,18.','0,3.','0,8.','0,92.','1,1.'],g:3,
 p:['É a chance de ocorrerem os dois: 0,6 × 0,3 = 0,18. Faltou somar e tirar.','É só o número dado, a chance de B sabendo que A ocorreu.','Aqui se tirou 0,3. Mas 0,3 é a chance dentro de A, e não a dos dois juntos.','Os dois juntos: 0,6 × 0,3 = 0,18. A soma: 0,6 + 0,5 = 1,1. E 1,1 − 0,18 = 0,92.','Probabilidade nunca passa de 1. Falta tirar o que foi contado em dobro.'],
 pg:'“Sabendo que” não é o mesmo que “os dois ao mesmo tempo”. Antes de tirar, multiplique.',dica:'30% de quem? De A. Ache esse pedaço primeiro.'});
+
+/* ---------- Plantão extra 9 ---------- */
+c('p21q91',0,'caique',RL,'Equação do 1º grau','Achei um recibo com um borrão no meio. Dá para descobrir o número escondido. É só desfazer a conta de trás para a frente.',
+'Três caixas iguais de linha e mais 5 reais de fita deram 26 reais. O preço da caixa está borrado. Vamos chamar esse preço de x: 3 vezes x, mais 5, dá 26.',
+{t:[['Caixas','Fita','Total'],['3 vezes x','5','26']]},[
+['Tire a fita do total. Quanto sobra para as 3 caixas?',21,'26 menos 5.','26 − 5 = 21. Tudo o que se soma de um lado sai do outro.'],
+['As 3 caixas custam 21. Quanto custa uma?',7,'Reparta 21 por 3.','21 ÷ 3 = 7. O número escondido é 7.'],
+['Confira: 3 vezes 7, mais 5, dá quanto?',26,'Primeiro 3 vezes 7. Depois some 5.','3 × 7 + 5 = 26. Bateu com o recibo.']],
+'Para achar o x, desfaça na ordem contrária: primeiro a soma, depois a multiplicação.',
+{ass:NU,e:'O quíntuplo de um número, diminuído de 8, é igual ao triplo desse número, aumentado de 10. Esse número é igual a',o:['1.','9.','10.','18.','24.'],g:1,
+p:['Aqui se subtraiu 8 de 10. Ao passar para o outro lado, o 8 soma.','5x − 8 = 3x + 10. Tirando 3x dos dois lados: 2x − 8 = 10. Então 2x = 18, e 18 ÷ 2 = 9.','É só o número que aparece na frase.','18 é o dobro do número. Faltou dividir por 2.','Confira: 5 × 24 = 120, longe do outro lado. Só uma conta por vez.'],
+pg:'A opção 18 espera quem para uma linha antes do fim.',dica:'Quíntuplo é 5 vezes, triplo é 3 vezes. Junte os x de um lado só.'});
+
+c('p21q92',0,'valdemar',RL,'Duas contas ao mesmo tempo','Vendi botões e zíperes. Lembro quantas peças foram e quanto deu. Só não lembro quanto de cada. Acontece com todo mundo.',
+'Foram 10 peças, entre botões de 2 reais e zíperes de 5 reais. Ao todo, 32 reais. Um truque: finja que tudo era botão e veja quanto falta.',
+{t:[['Peça','Preço','Quantas'],['Botão','2','#4'],['Zíper','5','#3'],['Total','32','10']]},[
+['Se as 10 peças fossem botões, quanto daria?',20,'10 vezes 2.','10 × 2 = 20 reais.'],
+['O total foi 32. Quantos reais faltaram?',12,'32 menos 20.','32 − 20 = 12 reais.'],
+['Trocar um botão por um zíper acrescenta 3 reais. Quantas trocas fazem 12?',4,'Divida 12 por 3.','12 ÷ 3 = 4 zíperes.'],
+['E os botões?',6,'São 10 peças ao todo.','10 − 4 = 6 botões. Confira: 6 × 2 + 4 × 5 = 32.']],
+'Duas informações, dois números escondidos. Finja que tudo é de um tipo e corrija a diferença.',
+{ass:NU,e:'Em um estacionamento há 30 veículos, entre carros, com 4 rodas, e motos, com 2 rodas. Ao todo, são 86 rodas. O número de carros é igual a',o:['26.','21.','17.','13.','11.'],g:3,
+p:['É quanto falta de rodas: 86 − 60 = 26. Cada troca vale 2 rodas, então ainda falta dividir.','Confira: 21 carros e 9 motos dariam 84 + 18 = 102 rodas.','17 é o número de motos: 30 − 13 = 17.','Se tudo fosse moto: 30 × 2 = 60. Faltam 26. Cada carro põe mais 2: 26 ÷ 2 = 13.','Confira: 11 carros e 19 motos dariam 44 + 38 = 82 rodas.'],
+pg:'O número de motos também está entre as opções. Veja qual foi pedido.',dica:'Finja que os 30 são motos. Quantas rodas faltam?'});
+
+c('p21q93',1,'josue',RL,'De tanto em tanto: progressão aritmética','As caixas da prateleira seguem um pulo certo. Eu sei porque fui eu que numerei. Quer achar a décima sem contar uma por uma?',
+'As caixas têm os números 4, 7, 10, 13… O número cresce sempre o mesmo tanto. Isso se chama progressão aritmética, ou PA.',
+{fila:['4','7','10','13','?']},[
+['De quanto é o pulo?',3,'7 menos 4.','7 − 4 = 3. O pulo se chama [b]razão[/b].'],
+['Da 1ª até a 10ª caixa, quantos pulos são?',9,'Entre dois dedos há um espaço só. Entre dez dedos em fila…','10 − 1 = 9 pulos.'],
+['Qual é o número da 10ª caixa?',31,'Comece no 4 e some 9 pulos de 3.','4 + 9 × 3 = 31.']],
+'PA: o primeiro mais os pulos. O número de pulos é sempre um a menos que a posição.',
+{ass:FI,e:'O primeiro termo de uma progressão aritmética é 5, e a razão é 4. A soma dos dez primeiros termos dessa progressão é igual a',o:['230.','41.','45.','210.','460.'],g:0,
+p:['O 10º termo: 5 + 9 × 4 = 41. A soma: 5 + 41 = 46, vezes 10, dividido por 2. E 46 × 10 ÷ 2 = 230.','É o 10º termo. A pergunta é a soma dos dez.','Usou 10 pulos em vez de 9: 5 + 10 × 4 = 45.','Confira o último termo: ele é 41, e não 37.','Faltou dividir por 2: 46 × 10 = 460.'],
+pg:'O último termo e a soma sem dividir por 2 ficam entre as opções.',dica:'Ache o último termo. Depois: primeiro mais último, vezes a quantidade, dividido por 2.'});
+
+c('p21q94',1,'lucia',RL,'Dobrando sempre: progressão geométrica','O boato correu a rua assim: cada um contou para mais dois. Você vai ver como cresce depressa.',
+'Na 1ª hora, 3 pessoas souberam do boato. A cada hora, o número de pessoas novas dobra: 3, 6, 12… Quando se multiplica sempre pelo mesmo número, é uma progressão geométrica, ou PG.',
+{fila:['3','6','12','?','?']},[
+['Por quanto se multiplica de uma hora para a outra?',2,'De 3 para 6.','3 × 2 = 6. Esse número é a [b]razão[/b] da PG.'],
+['Quantas pessoas novas na 4ª hora?',24,'O dobro de 12.','12 × 2 = 24.'],
+['E na 5ª hora?',48,'O dobro de 24.','24 × 2 = 48.'],
+['Somando as cinco horas, quantas pessoas souberam?',93,'3, 6, 12, 24 e 48. Some aos poucos.','3 + 6 + 12 + 24 + 48 = 93.']],
+'PA soma sempre o mesmo. PG multiplica sempre pelo mesmo.',
+{ass:FI,e:'Em uma progressão geométrica, o primeiro termo é 5 e a razão é 3. O quinto termo dessa progressão é igual a',o:['17.','60.','135.','1.215.','405.'],g:4,
+p:['Tratou como PA: 5 + 4 × 3 = 17. Aqui se multiplica.','Multiplicou os números uma vez só: 5 × 4 × 3 = 60.','É o quarto termo: 5 × 3 × 3 × 3 = 135.','É o sexto termo, com uma multiplicação a mais.','São 4 multiplicações por 3: 5 × 3 × 3 × 3 × 3 = 405.'],
+pg:'Um termo antes e um termo depois estão sempre entre as opções. Conte as multiplicações.',dica:'Do 1º ao 5º termo são 4 multiplicações. Escreva uma por uma.'});
+
+c('p21q95',1,'caique',RL,'Função do 1º grau','O entregador cobra um tanto fixo e mais um tanto por quilômetro. Isso é função, só que de moto.',
+'O entregador cobra 6 reais só para sair, mais 2 reais por quilômetro. Função é isso: você dá um número, os quilômetros, e ela devolve outro, o preço.',
+{t:[['Km','Preço'],['0','6'],['5','#1'],['10','#2']]},[
+['Quanto custa uma entrega de 5 km?',16,'5 vezes 2, mais os 6 fixos.','5 × 2 + 6 = 16 reais.'],
+['E uma de 10 km?',26,'10 vezes 2, mais 6.','10 × 2 + 6 = 26 reais. Dobrou a distância, mas o preço não dobrou, por causa da parte fixa.'],
+['A entrega custou 40 reais. Tirando a parte fixa, sobra quanto?',34,'40 menos 6.','40 − 6 = 34 reais.'],
+['Então, quantos quilômetros foram?',17,'Cada quilômetro custa 2.','34 ÷ 2 = 17 km.']],
+'Função do 1º grau: parte fixa mais um tanto por unidade. O gráfico é uma reta.',
+{ass:NU,e:'O gráfico de uma função do primeiro grau passa pelos pontos (0, 8) e (4, 20). O valor dessa função para x = 10 é',o:['30.','32.','38.','50.','58.'],g:2,
+p:['Multiplicou 10 por 3 e esqueceu a parte fixa, 8.','Parou antes do 10: 3 × 8 + 8 = 32 é o valor para x = 8.','De 0 a 4, subiu 20 − 8 = 12. Cada passo vale 12 ÷ 4 = 3. Então 3 × 10 + 8 = 38.','Fez regra de três com o 20, como se não houvesse parte fixa: 20 × 2,5 = 50.','Usou 5 por passo, que é 20 ÷ 4 = 5. Antes, tire o 8 do começo.'],
+pg:'Fazer regra de três direto só vale quando a reta sai do zero. Aqui ela sai do 8.',dica:'O valor em x = 0 é a parte fixa. Quanto subiu dali até o 4?'});
+
+c('p21q96',2,'lucia',RL,'Função do 2º grau: o ponto mais alto','Joguei uma chave para o Josué lá em cima. Ela subiu, parou e desceu. A curva dela tem nome: parábola.',
+'A altura da chave, em metros, depois de x segundos, é 8 vezes x, menos 2 vezes x ao quadrado. Ela sai do chão em 0 e volta ao chão em 4 segundos.',
+{t:[['Segundos','0','1','2','3','4'],['Altura','0','#1','#3','6','0']]},[
+['Depois de 1 segundo: 8 vezes 1, menos 2 vezes 1. Qual é a altura?',6,'8 menos 2.','8 × 1 − 2 × 1 = 6 metros.'],
+['Ela sai em 0 e volta em 4. Em que segundo está no ponto mais alto?',2,'O topo fica bem no meio do caminho.','O meio entre 0 e 4: 4 ÷ 2 = 2.'],
+['Que altura ela tem nesse momento? 8 vezes 2, menos 2 vezes 4.',8,'2 ao quadrado é 4. Então 16 menos 8.','8 × 2 − 2 × 4 = 8 metros. É a altura máxima.']],
+'O topo da parábola fica no meio das duas raízes. Raiz é onde a função dá zero.',
+{ass:NU,e:'O lucro de uma loja, em reais, na venda de x peças por dia, é dado por L(x) = −x² + 20x − 36. Esse lucro é máximo quando o número de peças vendidas é igual a',o:['2.','18.','20.','10.','64.'],g:3,
+p:['2 é uma das raízes: com 2 peças, o lucro é zero.','18 é a outra raiz. O lucro também é zero.','É a soma das raízes: 2 + 18 = 20. O topo fica na metade.','As raízes são 2 e 18. O meio é 20 ÷ 2 = 10. Pela fórmula, −b dividido por 2a dá o mesmo 10.','64 é o valor do lucro máximo, em reais: 200 − 100 − 36 = 64. A pergunta é o número de peças.'],
+pg:'A banca pergunta “quando” o lucro é máximo, e põe “quanto” ele vale entre as opções.',dica:'O topo está no meio das raízes. Ou use: número do meio, 20, dividido por 2.'});
+
+c('p21q97',2,'josue',RL,'Área e volume','Vou encapar o fundo da caixa e depois enchê-la de botões. O pano se mede de um jeito. O que cabe dentro, de outro.',
+'Um baú tem 2 metros de comprimento, 1 metro de largura e meio metro de altura (0,5). Área é o que cobre. Volume é o que enche. E 1 metro cúbico guarda 1.000 litros.',
+{t:[['Comprimento','Largura','Altura'],['2 m','1 m','0,5 m']]},[
+['Qual é a área do fundo, em metros quadrados?',2,'Comprimento vezes largura.','2 × 1 = 2 metros quadrados.'],
+['Qual é o volume, em metros cúbicos?',1,'A área do fundo vezes a altura: 2 vezes 0,5.','2 × 0,5 = 1 metro cúbico.'],
+['Quantos litros são?',1000,'1 metro cúbico guarda 1.000 litros.','1 × 1.000 = 1.000 litros.']],
+'Área: dois lados multiplicados. Volume: a área do fundo vezes a altura. 1 m³ é 1.000 litros.',
+{ass:FI,e:'Um reservatório em forma de caixa tem 3 m de comprimento, 2 m de largura e 1,5 m de altura. Ele está com 60% da sua capacidade. A quantidade de água, em litros, é igual a',o:['9.','5.400.','9.000.','540.','3.600.'],g:1,
+p:['9 é o volume em metros cúbicos, com o reservatório cheio.','O volume é 3 × 2 × 1,5 = 9 metros cúbicos, ou 9.000 litros. E 9.000 × 0,6 = 5.400.','É a capacidade inteira, em litros. Faltou calcular os 60%.','Errou a passagem para litros. Cada metro cúbico tem 1.000 litros.','É a parte vazia: 40% de 9.000.'],
+pg:'A parte vazia e a capacidade total estão entre as opções. A pergunta é a água que há dentro.',dica:'Volume em metros cúbicos, depois litros, depois a porcentagem.'});
+
+c('p21q98',2,'caique',RL,'Determinante','A prateleira virou uma tabela de números. A Lúcia disse que dá para tirar um número só dela. Parece mágica, mas é um X.',
+'Uma matriz é uma tabela. Na de 2 por 2, o determinante é: multiplica em uma diagonal, multiplica na outra e subtrai.',
+{t:[['','Coluna 1','Coluna 2'],['Linha 1','5','2'],['Linha 2','3','4']]},[
+['Diagonal que desce da esquerda: 5 vezes 4.',20,'5 vezes 4.','5 × 4 = 20.'],
+['A outra diagonal: 2 vezes 3.',6,'2 vezes 3.','2 × 3 = 6.'],
+['Primeira menos segunda. Qual é o determinante?',14,'20 menos 6.','20 − 6 = 14.']],
+'Determinante 2 por 2: diagonal principal menos a outra.',
+{ass:FI,e:'Uma matriz quadrada tem, na primeira linha, os números k e 6 e, na segunda linha, os números 2 e 3. Para que essa matriz não tenha inversa, o valor de k deve ser igual a',o:['4.','0.','1.','9.','12.'],g:0,
+p:['Sem inversa, o determinante é zero: 3k − 12 = 0. Então 3k = 12, e 12 ÷ 3 = 4.','Com k zero, o determinante seria −12, que não é zero. A inversa existiria.','Com k = 1, o determinante seria 3 − 12, que não é zero.','Aqui se somaram os números 6 e 3. O determinante se faz com produtos.','12 é o produto 6 × 2 = 12. Falta dividir por 3.'],
+pg:'Quem precisa ser zero é o determinante, e não o k.',dica:'Matriz sem inversa tem determinante zero. Monte a conta em X com o k.'});
+
+/* ---------- Plantão extra 10 ---------- */
+c('p22q91',1,'luzia',CT,'Folha de pagamento','Todo mundo confunde o que a pessoa recebe com o que ela custa. São três números diferentes. Vamos separar.',
+'Uma empresa tem uma funcionária com salário bruto de 3.000 reais. Dele se descontam 250 de previdência. Por fora, a empresa paga 8% de FGTS e, neste exemplo, 20% de previdência patronal.',
+{t:[['O quê','Reais'],['Salário bruto','3.000'],['Ela recebe','#1'],['FGTS','#2'],['Patronal','#3'],['Custo total','#4']]},[
+['Quanto ela recebe na mão?',2750,'Bruto menos o desconto dela.','3.000 − 250 = 2.750 reais.'],
+['Quanto a empresa deposita de FGTS?',240,'8% de 3.000: 3.000 vezes 0,08.','3.000 × 0,08 = 240 reais. Não sai do salário.'],
+['Quanto a empresa paga de previdência patronal?',600,'20% de 3.000: 3.000 vezes 0,2.','3.000 × 0,2 = 600 reais.'],
+['Qual é a despesa total da empresa?',3840,'Bruto, mais FGTS, mais patronal. O desconto da funcionária já está dentro do bruto.','3.000 + 240 + 600 = 3.840 reais.']],
+'Na mão: bruto menos descontos. Custo da empresa: bruto mais o que ela paga por fora.',
+{ass:FO,e:'O salário bruto dos empregados de uma empresa somou R$ 5.000, dos quais foram descontados R$ 500 de previdência dos próprios empregados. A empresa ainda deve recolher 8% de FGTS e 20% de contribuição patronal, ambos sobre o bruto. A despesa total da empresa com essa folha é de',o:['R$ 4.500.','R$ 5.900.','R$ 6.400.','R$ 6.900.','R$ 5.000.'],g:2,
+p:['É o que os empregados recebem na mão.','Tirou os 500 do bruto. O desconto não diminui a despesa: a empresa paga o bruto todo, só que em dois lugares.','FGTS: 5.000 × 0,08 = 400. Patronal: 5.000 × 0,2 = 1.000. Total: 5.000 + 400 + 1.000 = 6.400.','Somou os 500 de novo. Eles já estão dentro do bruto.','Faltam o FGTS e a contribuição patronal.'],
+pg:'O desconto do empregado é a isca: uns somam, outros subtraem. Ele não muda a despesa.',dica:'Comece pelo bruto. Some só o que a empresa paga por fora.'});
+
+c('p22q92',2,'gilson',CT,'Desconto de títulos','O banco me deu menos do que estava escrito no papel. Fiquei achando que era golpe. Me explica quanto era o certo?',
+'Um título de 10.000 reais vence em 3 meses. O banco adianta o dinheiro e cobra 2% por mês, sobre o valor do título, mais 50 reais de tarifa. Esse é o desconto comercial simples.',
+{t:[['Valor do título','Juros','Tarifa','Entrou no caixa'],['10.000','#2','50','#3']]},[
+['Quanto são os juros de um mês? 2% de 10.000.',200,'10.000 vezes 0,02.','10.000 × 0,02 = 200 reais.'],
+['E de três meses?',600,'200 vezes 3.','200 × 3 = 600 reais.'],
+['Quanto entrou no caixa?',9350,'10.000, menos os juros, menos a tarifa.','10.000 − 600 − 50 = 9.350 reais.'],
+['No fim do 1º mês, quanto dos juros já virou despesa?',200,'Um mês de três. 600 dividido por 3.','600 ÷ 3 = 200 reais. O resto espera o tempo passar.']],
+'Entra o valor do título menos juros e tarifa. Os juros viram despesa mês a mês.',
+{ass:FO,e:'Uma empresa descontou duplicatas de R$ 20.000, com vencimento em 4 meses, à taxa de desconto comercial simples de 1,5% ao mês. O banco cobrou ainda uma tarifa de R$ 100. O valor creditado na conta da empresa foi de',o:['R$ 18.700.','R$ 18.800.','R$ 19.600.','R$ 19.700.','R$ 21.300.'],g:0,
+p:['Juros por mês: 20.000 × 0,015 = 300. Em 4 meses: 300 × 4 = 1.200. Creditado: 20.000 − 1.200 − 100 = 18.700.','Faltou tirar a tarifa.','Contou só um mês de juros, com a tarifa.','Contou só um mês de juros e esqueceu a tarifa.','Somou juros e tarifa. No desconto, o banco tira antes de entregar.'],
+pg:'Esquecer a tarifa e contar um mês só são os dois tropeços, e os dois estão nas opções.',dica:'Juros de um mês, vezes 4. Depois tire tudo o que o banco cobrou.'});
+
+c('p22q93',0,'luzia',CT,'Estoque: o primeiro que entra','Copo de festa é tudo igual, mas cada compra teve um preço. Qual copo saiu primeiro? A regra decide.',
+'A associação comprou 10 caixas de copos por 4 reais cada e, depois, 10 caixas por 6 reais cada. Usou 15 caixas. No PEPS, o Primeiro que Entra é o Primeiro que Sai.',
+{t:[['Compra','Caixas','Preço'],['1ª','10','4'],['2ª','10','6']]},[
+['Saem primeiro as 10 da 1ª compra. Quanto valem?',40,'10 vezes 4.','10 × 4 = 40 reais.'],
+['Faltam 5 caixas, que vêm da 2ª compra. Quanto valem?',30,'5 vezes 6.','5 × 6 = 30 reais.'],
+['Qual é o custo das 15 caixas, pelo PEPS?',70,'Some os dois pedaços.','40 + 30 = 70 reais.'],
+['Pela média, cada caixa custaria 100 ÷ 20 = 5 reais. Quanto custariam as 15?',75,'15 vezes 5.','15 × 5 = 75 reais. Preço subindo: o PEPS dá custo menor e lucro maior.']],
+'PEPS: gaste primeiro as compras antigas. Média: divida tudo por tudo.',
+{ass:LI,e:'Uma loja comprou 20 unidades a R$ 10 e, depois, 30 unidades a R$ 12. Em seguida, vendeu 40 unidades. Pelo método PEPS, o custo das mercadorias vendidas foi de',o:['R$ 400.','R$ 120.','R$ 448.','R$ 480.','R$ 440.'],g:4,
+p:['Usou 10 reais para todas. Só havia 20 unidades a esse preço.','É o que ficou no estoque: 10 × 12 = 120.','É pela média: 560 ÷ 50 = 11,2, e 11,2 × 40 = 448.','Usou 12 reais para todas as 40.','As 20 primeiras: 20 × 10 = 200. As outras 20: 20 × 12 = 240. Total: 200 + 240 = 440.'],
+pg:'O valor pela média está entre as opções. Veja qual método foi pedido.',dica:'Esvazie primeiro a compra mais antiga. Quantas ainda faltam?'});
+
+c('p22q94',2,'gilson',CT,'Conciliação bancária','O livro diz um número. O extrato diz outro. Eu, no meio, sem dormir.',
+'O livro da associação mostra 1.000 reais no banco. O extrato mostra 1.280. Dois motivos: um cheque de 300 que ainda não foi descontado e uma tarifa de 20 que ninguém anotou no livro.',
+{t:[['','Livro','Extrato'],['Saldo','1.000','1.280'],['Ajuste','tarifa de 20','cheque de 300'],['Certo','#1','#2']]},[
+['O livro não sabe da tarifa. Tire a tarifa do livro.',980,'1.000 menos 20.','1.000 − 20 = 980 reais.'],
+['O banco não sabe do cheque. Tire o cheque do extrato.',980,'1.280 menos 300.','1.280 − 300 = 980 reais.'],
+['Os dois agora são…',[['iguais: está conciliado','diferentes: falta dinheiro','impossíveis de comparar'],0],'Compare 980 e 980.','Os dois dão 980. Ninguém tirou nada: um já sabia o que o outro ainda não.']],
+'O que o livro não sabe, corrija no livro. O que o banco não sabe, corrija no extrato.',
+{ass:LI,e:'O extrato bancário de uma empresa mostra saldo de R$ 5.000. Há cheques emitidos e ainda não descontados, no total de R$ 800, e um depósito de R$ 300 que o banco ainda não creditou. O saldo correto é de',o:['R$ 3.900.','R$ 4.500.','R$ 5.300.','R$ 5.500.','R$ 6.100.'],g:1,
+p:['Tirou também o depósito. Ele é dinheiro que vai entrar.','O cheque ainda vai sair, e o depósito ainda vai entrar: 5.000 − 800 + 300 = 4.500.','Só considerou o depósito.','Inverteu os sinais: somou os cheques e tirou o depósito.','Somou os dois. O cheque vai diminuir o saldo do banco.'],
+pg:'Os sinais trocados dão um número bonito, e ele está entre as opções.',dica:'Quando o cheque for descontado, o banco terá mais ou menos? E quando o depósito cair?'});
+
+c('p22q95',2,'luzia',CT,'O imposto que passa pela loja','Na compra veio imposto dentro do preço. Na venda, também. A loja só entrega ao governo a diferença. Olhe.',
+'Uma loja comprou mercadoria por 1.000 reais e vendeu tudo por 2.000. Neste exemplo, o ICMS é de 18%, já dentro dos dois preços, e a loja pode recuperar o da compra.',
+{t:[['','Compra','Venda'],['Preço','1.000','2.000'],['ICMS','#1','#2']]},[
+['Quanto de ICMS havia na compra? 18% de 1.000.',180,'1.000 vezes 0,18.','1.000 × 0,18 = 180 reais. É um direito: ICMS a recuperar.'],
+['E na venda? 18% de 2.000.',360,'2.000 vezes 0,18.','2.000 × 0,18 = 360 reais. É o que a venda deve ao governo.'],
+['Quanto a loja recolhe?',180,'O da venda menos o da compra.','360 − 180 = 180 reais.'],
+['Qual foi o custo da mercadoria, sem o imposto recuperável?',820,'1.000 menos o imposto que volta.','1.000 − 180 = 820 reais.'],
+['Venda sem o imposto, menos o custo. Qual é o lucro bruto?',820,'Venda líquida: 2.000 menos 360 dá 1.640. Agora tire 820.','1.640 − 820 = 820 reais.']],
+'Imposto recuperável não é custo. A loja paga o da venda menos o da compra.',
+{ass:FO,e:'Uma loja comprou mercadorias por R$ 5.000 e vendeu todas por R$ 8.000, com ICMS de 18% incluído nos dois valores e recuperável na compra. O valor do ICMS a recolher é de',o:['R$ 1.440.','R$ 900.','R$ 2.340.','R$ 540.','R$ 3.000.'],g:3,
+p:['É só o imposto da venda. Falta descontar o da compra.','É só o imposto da compra.','Somou os dois. O da compra abate o da venda.','Venda: 8.000 × 0,18 = 1.440. Compra: 5.000 × 0,18 = 900. A recolher: 1.440 − 900 = 540.','É a diferença entre os preços, sem calcular o imposto.'],
+pg:'O imposto da venda sozinho é a opção mais tentadora. “A recolher” pede a diferença.',dica:'Calcule o imposto de cada nota. Um é dívida e o outro é direito.'});
+
+c('p22q96',2,'gilson',CT,'Curto e longo prazo','O caminhão tem mais prestação do que roda. No balanço, onde é que eu ponho tanta parcela?',
+'Em 31 de dezembro, a associação deve 60 parcelas de 500 reais. A primeira vence em janeiro. O que vence até o fim do ano seguinte é curto prazo, o passivo circulante. O resto é longo prazo.',
+{t:[['Parte','Parcelas','Reais'],['Curto prazo','12','#2'],['Longo prazo','#3','#4'],['Total','60','#1']]},[
+['Qual é a dívida toda?',30000,'60 vezes 500.','60 × 500 = 30.000 reais.'],
+['Doze parcelas vencem no ano seguinte. Quanto é?',6000,'12 vezes 500.','12 × 500 = 6.000 reais.'],
+['Quantas parcelas ficam para depois?',48,'60 menos 12.','60 − 12 = 48 parcelas.'],
+['E quanto elas somam?',24000,'48 vezes 500. Ou o total menos o curto prazo.','30.000 − 6.000 = 24.000 reais.']],
+'Vence até o fim do próximo exercício: circulante. Depois: não circulante.',
+{ass:FO,e:'Em 31 de dezembro de um ano, uma empresa devia 36 parcelas mensais de R$ 1.000. A primeira venceria em janeiro seguinte. Desconsiderados os juros, o valor a ser apresentado no passivo não circulante nessa data era de',o:['R$ 1.000.','R$ 12.000.','R$ 24.000.','R$ 35.000.','R$ 36.000.'],g:2,
+p:['É uma parcela só.','É a parte de curto prazo: as 12 parcelas do ano seguinte.','São 36 − 12 = 24 parcelas depois do ano seguinte: 24 × 1.000 = 24.000.','Tirou só a parcela de janeiro. O curto prazo vai até o fim do ano seguinte.','É a dívida toda. Uma parte dela é de curto prazo.'],
+pg:'“Não circulante” é o longo prazo. O valor do curto prazo está entre as opções para quem ler depressa.',dica:'Separe as parcelas do ano que vem. O que sobra é a resposta.'});
 })();

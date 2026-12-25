@@ -2263,12 +2263,465 @@ es(12,'Não juntos e não ligados',PB,'Eventos mutuamente exclusivos e independe
 ['têm probabilidade da união menor que a de cada um.','A união soma as duas chances. Fica maior.']],
 'Exclusivos: não acontecem juntos. Independentes: um não muda a chance do outro. São ideias diferentes.','“Exclusivos” e “independentes” parecem sinônimos na fala. Na prova, com chances maiores que zero, um nega o outro.','Se A já aconteceu, qual é a chance de B?');}
 </script>
-<script>/* Contas do plantão: 30 aulas curtas de Raciocínio Lógico, Estatística e Contabilidade, duas por plantão nos doze, e seis no extra 8.
+<script>/* Plantões extras 21 (Raciocínio Lógico) e 22 (Contabilidade). nq como em questoes13.js: a primeira alternativa é a certa e vai para a posição g. */
+{const PL='https://www.planalto.gov.br/ccivil_03/',CC=PL+'leis/2002/l10406compilada.htm',LSA=PL+'leis/l6404compilada.htm',L82=PL+'leis/l8212cons.htm',L80=PL+'leis/l8036consol.htm',ITG='https://www1.cfc.org.br/sisweb/SRE/docs/ITG2000(R1).pdf';
+const RL='Raciocínio Lógico',CT='Contabilidade',AR='Argumentos e quantificadores',NU='Números, equações e funções',FI='Sequências, medidas e matrizes',LI='Livros, contas e lançamentos',FO='Folha, juros e tributos';
+const nq=(id,mat,tema,ass,art,link,g,e,L,f,pg,dica)=>{const M=L.slice(1);M.splice(g,0,L[0]);QUESTOES[id]={mat,tema,ass,selo:'treino',art,link,e,o:M.map(x=>x[0]),p:M.map(x=>x[1]),g,f,pg,dica};};
+const rl=(n,tema,ass,art,g,...r)=>nq('p21q'+n,RL,tema,ass,art,'',g,...r),ct=(n,...r)=>nq('p22q'+n,CT,...r);
+
+/* ---------- 21: Raciocínio Lógico ---------- */
+rl(1,'O que é um argumento válido',AR,'Lógica de argumentação',2,
+'Em lógica, um argumento é válido quando',
+[['é impossível que as premissas sejam verdadeiras e a conclusão seja falsa.','A lógica confere o encaixe. Se as frases de partida fossem verdadeiras, a conclusão teria de ser.'],
+['todas as premissas e a conclusão são verdadeiras.','Pode haver só frases verdadeiras sem que uma puxe a outra. Validade é encaixe, não verdade.'],
+['a conclusão é verdadeira, ainda que as premissas sejam falsas.','Conclusão verdadeira por sorte não faz o argumento valer.'],
+['as premissas tratam do mesmo assunto que a conclusão.','O assunto não importa. Importa a forma.'],
+['as premissas foram todas confirmadas por testemunhas ou por documentos juntados.','Conferir os fatos é trabalho da investigação. A lógica só olha a ligação entre as frases.']],
+'Premissas são as frases de partida. Válido: se elas fossem todas verdadeiras, a conclusão não poderia ser falsa.','A banca troca “válido” por “verdadeiro”. São ideias diferentes.','Pense em trilhos: eles podem estar bem encaixados mesmo que o trem tenha saído da estação errada.');
+rl(2,'Molhou, então choveu?',AR,'Lógica de argumentação: falácia',0,
+'Considere as premissas: “Se a loja foi arrombada, então a porta está danificada” e “A porta está danificada”. A partir delas, é correto afirmar que a conclusão “A loja foi arrombada”',
+[['não decorre das premissas, pois a porta pode ter sido danificada de outro modo.','O arrombamento garante o dano. O dano não garante o arrombamento: pode ter sido o vento.'],
+['decorre das premissas, pois a porta está danificada.','Isso é andar na contramão da seta. A regra vai do arrombamento ao dano, e não o contrário.'],
+['é necessariamente falsa, pois não há testemunhas.','Ela pode ser verdadeira. Só não dá para garantir com essas duas frases.'],
+['decorre das premissas, pois a primeira equivale à sua recíproca.','A recíproca troca os lados: se a porta está danificada, a loja foi arrombada. Não é a mesma coisa.'],
+['contradiz as premissas, pois ambas falam somente da porta.','Não há contradição. Uma loja arrombada cabe nas duas frases.']],
+'“Se A, então B” e aconteceu B: nada se conclui sobre A.','Parece natural, porque na vida a gente chuta a causa pelo efeito. Na lógica, isso é falácia.','O que mais poderia estragar uma porta?');
+rl(3,'A seta de trás para a frente',AR,'Lógica de argumentação: modus tollens',4,
+'Considere verdadeiras as premissas: “Se Valdemar vendeu a caixa, então há recibo no caderno” e “Não há recibo no caderno”. É correto concluir que',
+[['Valdemar não vendeu a caixa.','Se tivesse vendido, haveria recibo. Não há. Então, não vendeu.'],
+['Valdemar vendeu a caixa sem dar recibo.','A primeira frase não deixa: vendeu, tem recibo.'],
+['Valdemar perdeu o caderno.','Nenhuma das frases fala em perder o caderno.'],
+['nada se pode afirmar sobre a venda.','Dá, sim. Negar o fim da seta obriga a negar o começo.'],
+['a caixa foi levada por outra pessoa.','É uma hipótese da história, não uma conclusão das frases.']],
+'“Se A, então B” e não houve B: logo, não houve A.','“Nada se pode afirmar” serve para o caso anterior, em que B aconteceu. Aqui, B não aconteceu.','Suponha que ele vendeu. O que teria de estar no caderno?');
+rl(4,'Uma porta ou outra',AR,'Lógica de argumentação: silogismo disjuntivo',1,
+'Considere verdadeiras as afirmações: “A caixa está na prateleira ou está no depósito”; “A caixa não está no depósito”; “Se a caixa está na prateleira, então Valdemar a guardou”. É correto concluir que',
+[['Valdemar guardou a caixa.','Fora do depósito, sobra a prateleira. Na prateleira, foi Valdemar quem guardou.'],
+['Valdemar não guardou a caixa.','É o contrário do que a corrente mostra.'],
+['a caixa não está na prateleira.','Uma das duas tem de ser verdadeira. O depósito caiu fora, então fica a prateleira.'],
+['a caixa está na prateleira, mas não se sabe quem a guardou.','A terceira frase diz quem foi.'],
+['a caixa saiu da loja.','Contraria a primeira frase: ou prateleira, ou depósito.']],
+'“A ou B” e não é B: então é A. Depois, siga a corrente.','A opção que para no meio do caminho é meia verdade. Use todas as frases.','Comece pela frase mais simples: onde a caixa não está?');
+rl(5,'Todo, algum e o desenho',AR,'Diagramas lógicos',3,
+'Considere verdadeiras as premissas: “Todo aprendiz da loja tem chave” e “Algumas pessoas que têm chave moram na travessa”. A partir delas, é correto afirmar que',
+[['pode não haver aprendiz da loja que more na travessa.','A roda da travessa toca a roda das chaves, mas talvez não toque a dos aprendizes. Pode ser, pode não ser.'],
+['todo aprendiz da loja mora na travessa.','Só se sabe que os aprendizes têm chave.'],
+['algum aprendiz da loja mora na travessa.','É a armadilha. “Alguns com chave” podem ser outras pessoas, e não aprendizes.'],
+['todas as pessoas que têm chave são aprendizes.','A frase vai do aprendiz para a chave. A volta não está garantida.'],
+['nenhum aprendiz da loja mora na travessa.','As frases não proíbem isso.']],
+'Desenhe rodas. “Todo A é B”: roda A dentro da B. “Algum”: as rodas se tocam, sem dizer onde.','Quando a conclusão usa “algum”, veja se o desenho permite que não haja nenhum. Se permite, ela não é certa.','Tente desenhar a roda da travessa sem encostar na dos aprendizes. Dá?');
+rl(6,'O contrário de “algum”',AR,'Negação de quantificadores',0,
+'A negação da proposição “Alguma testemunha viu a caixa” é',
+[['“Nenhuma testemunha viu a caixa”.','Para derrubar “pelo menos uma viu”, é preciso que nenhuma tenha visto.'],
+['“Alguma testemunha não viu a caixa”.','As duas podem ser verdadeiras juntas: uma viu, outra não. Então, uma não nega a outra.'],
+['“Todas as testemunhas viram a caixa”.','Se todas viram, alguma viu. Isso confirma a frase.'],
+['“Nem todas as testemunhas viram a caixa”.','Ainda deixa espaço para alguma ter visto.'],
+['“Alguma testemunha viu outra caixa”.','Trocou a caixa. Negar não é mudar de assunto.']],
+'Negar “algum” dá “nenhum”. Negar “todo” dá “algum não”.','Só pôr “não” na frase quase nunca basta quando há “todo” ou “algum”.','A negação e a frase original nunca podem ser verdadeiras ao mesmo tempo.');
+rl(7,'Cada um com o seu, ou um para todos',AR,'Lógica de primeira ordem',2,
+'Considere: (I) “Para toda gaveta, existe uma chave que a abre” e (II) “Existe uma chave que abre todas as gavetas”. É correto afirmar que',
+[['se II é verdadeira, então I é verdadeira, mas I não garante II.','A chave-mestra resolve cada gaveta. Mas cada gaveta ter a sua chave não cria uma chave-mestra.'],
+['I e II dizem a mesma coisa com palavras diferentes.','A ordem muda tudo. Em I, a chave pode ser outra a cada gaveta.'],
+['se I é verdadeira, então II é verdadeira, mas II não garante I.','Está invertido. A frase mais forte é a da chave única.'],
+['I é a negação de II, pois a ordem foi trocada.','As duas podem ser verdadeiras juntas. Então, uma não nega a outra.'],
+['nenhuma das duas pode ser verdadeira se houver mais de uma gaveta.','As duas podem: basta haver uma chave-mestra.']],
+'“Para todo… existe” é mais fraco que “existe… para todo”. O segundo garante o primeiro.','As mesmas palavras em outra ordem parecem dizer o mesmo. Repare no que vem primeiro.','Imagine três gavetas com três chaves diferentes. Qual das frases é verdadeira?');
+rl(8,'A frase em símbolos',AR,'Lógica de primeira ordem',4,
+'Considere A(x): “x é aprendiz” e C(x): “x tem chave”. Os símbolos ∀ e ∃ significam, respectivamente, “para todo” e “existe”. A sentença “Todo aprendiz tem chave” é representada por',
+[['∀x (A(x) → C(x)).','Para qualquer pessoa: se é aprendiz, então tem chave.'],
+['∀x (A(x) ∧ C(x)).','O sinal ∧ é “e”. Isso diria que todas as pessoas do mundo são aprendizes e têm chave.'],
+['∃x (A(x) ∧ C(x)).','Isso diz só que existe um aprendiz com chave. É o “algum”.'],
+['∀x (C(x) → A(x)).','A seta virou. Agora diz que todo mundo que tem chave é aprendiz.'],
+['∃x (A(x) → C(x)).','Trocou “todo” por “existe”. Com “existe”, o par certo é o “e”.']],
+'“Todo” anda com a seta: ∀ e →. “Algum” anda com o “e”: ∃ e ∧.','A opção com ∀ e ∧ é a favorita da banca. Leia em voz alta e veja o exagero.','Leia cada opção como frase. Qual delas não fala de quem não é aprendiz?');
+rl(9,'De que família é o número',NU,'Conjuntos numéricos',1,
+'A respeito dos conjuntos numéricos, é correto afirmar que o número 0,333…, com infinitos algarismos 3, é',
+[['racional, pois pode ser escrito como 1/3.','Racional é todo número que vira fração de dois inteiros. A casa que se repete para sempre também vira.'],
+['irracional, pois tem infinitas casas decimais.','Infinitas casas não bastam. No irracional, elas nunca entram em repetição, como em √2.'],
+['inteiro, pois a sua parte repetida é inteira.','Inteiro não tem parte quebrada: 0, 1, 2, −5.'],
+['natural, pois é maior que zero.','Naturais são os de contar: 0, 1, 2, 3.'],
+['real, mas não pertence a nenhum outro conjunto.','É real, sim. Mas também é racional.']],
+'Naturais: contar. Inteiros: com negativos. Racionais: viram fração. Irracionais: casas infinitas sem repetição.','“Infinitas casas” assusta e leva ao irracional. Pergunte se há repetição.','Divida 1 por 3 e veja o que aparece.');
+rl(10,'O sinal que vira',NU,'Inequações do 1º grau',3,
+'O conjunto dos números reais que satisfazem a inequação 10 − 2x > 4 é formado pelos valores de x',
+[['menores que 3.','Tire 10 dos dois lados: −2x > −6. Ao dividir por −2, o sinal vira: x < 3.'],
+['maiores que 3.','Aqui o sinal não foi virado. Teste x = 4: 10 − 8 = 2, e 2 não é maior que 4.'],
+['menores que −3.','A conta com os sinais saiu errada. −6 dividido por −2 é 3 positivo.'],
+['maiores que 7.','Somou 10 e 4 em vez de subtrair. Teste x = 8: 10 − 16 = −6.'],
+['maiores que −3.','Errou o sinal do número e o sentido.']],
+'Dividiu ou multiplicou por número negativo? Vire o sinal da inequação.','A opção com o sinal sem virar está sempre lá. Teste um número fácil, como o zero.','Troque x por zero: 10 é maior que 4? Então o zero tem de estar na resposta.');
+rl(11,'Dá para multiplicar?',FI,'Matrizes: produto',0,
+'A matriz A tem 2 linhas e 3 colunas, e a matriz B tem 3 linhas e 4 colunas. É correto afirmar que o produto A·B',
+[['existe e tem 2 linhas e 4 colunas.','As 3 colunas de A casam com as 3 linhas de B. Sobram as pontas: 2 e 4.'],
+['existe e tem 3 linhas e 3 colunas.','Os números do meio servem para casar e depois somem. Ficam os das pontas.'],
+['existe e tem 4 linhas e 2 colunas.','As pontas estão na ordem trocada. Primeiro linhas de A, depois colunas de B.'],
+['não existe, pois as matrizes têm tamanhos diferentes.','Tamanho igual é exigência da soma. No produto, basta o meio casar.'],
+['não existe, pois nenhuma das matrizes é quadrada.','Não precisa ser quadrada. Isso é exigido para o determinante.']],
+'Escreva lado a lado: 2×3 e 3×4. O meio é igual? Existe. O resultado são as pontas: 2×4.','A banca mistura a regra da soma com a do produto.','Ponha os tamanhos em fila e compare os dois números do meio.');
+rl(12,'A planta e o chão',FI,'Escala e área',2,
+'Em uma planta na escala 1:100, uma sala retangular mede 5 cm por 4 cm. A área real dessa sala é igual a',
+[['20 m².','Cada centímetro vale 100 cm, ou 1 m. A sala tem 5 m por 4 m: 5 × 4 = 20.'],
+['2.000 m².','Multiplicou 20 por 100 e chamou de metro quadrado. As unidades se perderam no caminho.'],
+['200 m².','Sobrou um zero. Passe os lados para metros antes da conta.'],
+['2 m².','Faltou um zero. São 5 m por 4 m.'],
+['18 m².','18 é a volta da sala: 5 + 4 + 5 + 4. A pergunta é da área.']],
+'Passe primeiro cada lado para o tamanho real. Só depois calcule a área.','Aplicar a escala na área pronta engana, porque a escala vale para cada lado.','Na escala 1:100, 1 cm do papel é quanto no chão?');
+
+/* ---------- 22: Contabilidade ---------- */
+ct(1,'A lista de todas as contas',LI,'ITG 2000 (R1), item 4',ITG,1,
+'A respeito do plano de contas, é correto afirmar que ele',
+[['é adaptado a cada entidade e pode trazer a função de cada conta.','É a lista das contas com a explicação de uso. Uma padaria e um hospital têm listas diferentes.'],
+['é único e obrigatório para todas as empresas do país.','A norma não impõe um modelo geral. Só há padrão quando um órgão regulador exige.'],
+['mostra o lucro obtido pela empresa no período, conta por conta, com valores.','Quem mostra o lucro é a demonstração do resultado.'],
+['registra os fatos do dia, em ordem de data.','Esse é o livro Diário.'],
+['deve conter somente as contas de bens e de dívidas.','Também entram patrimônio líquido, receitas e despesas.']],
+'Plano de contas: a lista das contas, com função e modo de usar. Cada entidade faz o seu.','“Único e obrigatório para todas” é exagero. Só um regulador pode exigir padrão.','Um hospital e uma banca de frutas usariam a mesma lista?');
+ct(2,'As contas que zeram',LI,'Lei 6.404/1976, arts. 178 e 187; técnica contábil',LSA,3,
+'No fim do exercício, são encerradas, para a apuração do lucro ou do prejuízo, as contas de',
+[['receitas e despesas.','São as contas de resultado. Elas contam o filme do ano e recomeçam do zero no ano seguinte.'],
+['ativo e passivo.','São contas patrimoniais. O dinheiro e a dívida não somem na virada do ano.'],
+['caixa e estoques.','São bens. O saldo passa para o ano seguinte.'],
+['fornecedores e capital social.','Uma é dívida e a outra é patrimônio líquido. As duas continuam.'],
+['receitas e fornecedores.','Receita zera. Fornecedores, que é dívida, continua.']],
+'Contas de resultado zeram no fim do ano. Contas patrimoniais passam o saldo adiante.','A opção mista tem uma certa e uma errada. Confira as duas metades.','No dia 1º de janeiro, o que recomeça do zero: a dívida ou as vendas do ano?');
+ct(3,'O livro que não pode faltar',LI,'Código Civil, art. 1.180; ITG 2000 (R1), item 14',CC,0,
+'O livro em que as operações da empresa são registradas em ordem cronológica, dia a dia, considerado indispensável pelo Código Civil, é o',
+[['Diário.','O nome ajuda: um dia depois do outro.'],
+['Razão.','O Razão organiza por conta, e não por data.'],
+['Caixa.','É livro auxiliar. Só mostra entrada e saída de dinheiro.'],
+['de registro de duplicatas.','Ele cuida das duplicatas emitidas, e não de todas as operações.'],
+['de atas das assembleias.','É livro da vida da sociedade: guarda o que foi decidido nas reuniões.']],
+'Diário: por data, tudo o que aconteceu. Razão: por conta, o que aconteceu com cada uma.','Diário e Razão vêm sempre juntos nas opções. Data é Diário, conta é Razão.','Procure no enunciado a palavra que diz como os registros são organizados.');
+ct(4,'Só o que mexeu no caixa',LI,'ITG 2000 (R1), itens 9 e 14; técnica contábil',ITG,4,
+'Para verificar, em um só lugar, todos os débitos, os créditos e o saldo da conta Fornecedores, o contador deve consultar o livro',
+[['Razão, que organiza os registros por conta.','Cada conta tem a sua página. É só abrir a de Fornecedores.'],
+['Diário, que organiza os registros por conta.','O Diário organiza por data. Seria preciso garimpar dia por dia.'],
+['Razão, que organiza os registros por data, sem separar as contas.','O livro está certo e a explicação está errada.'],
+['Caixa, que reúne as dívidas da empresa.','O Caixa só mostra o dinheiro que entrou e saiu.'],
+['de inventário, que reúne os saldos das contas.','O de inventário lista os estoques.']],
+'Razão: uma página por conta. O desenho em T, chamado razonete, é a versão simples dele.','Aqui a banca acertou o nome em duas opções. A diferença está na explicação.','A pergunta é sobre uma conta só. Qual livro separa por conta?');
+ct(5,'Errou no livro, e agora?',LI,'ITG 2000 (R1), itens 31 a 36; Código Civil, art. 1.183',ITG,2,
+'Um lançamento foi feito por engano no Diário e precisa ser totalmente anulado. O procedimento adequado é',
+[['fazer um lançamento inverso ao errado, chamado estorno.','O estorno desfaz o erro à vista de todos, com o motivo no histórico.'],
+['riscar o lançamento e escrever o certo por cima, com assinatura.','O livro não pode ter rasura nem emenda.'],
+['arrancar a folha e refazer a página.','A folha é numerada. Uma folha a menos levanta suspeita e tira a confiança do livro.'],
+['usar corretivo e anotar a data da correção.','Corretivo também é rasura, ainda que com data.'],
+['deixar como está até o fim do exercício.','O erro deve ser corrigido, com registro.']],
+'Estorno anula. Transferência troca a conta. Complementação ajusta o valor. Rasura, nunca.','“Anotar a data” tenta fazer a rasura parecer séria. Continua proibida.','No livro contábil não se apaga nada. Então, como se desfaz?');
+ct(6,'Um débito, dois créditos',LI,'ITG 2000 (R1), item 6; técnica contábil',ITG,1,
+'Uma associação comprou mesas por R$ 1.000: pagou R$ 400 em dinheiro e ficou devendo R$ 600. Esse lançamento, feito de uma só vez, tem',
+[['um débito e dois créditos, e é de segunda fórmula.','Débito: mesas, 1.000. Créditos: caixa, 400, e fornecedores, 600.'],
+['um débito e um crédito, e é de primeira fórmula.','O pagamento se dividiu em dois: dinheiro e dívida.'],
+['dois débitos e um crédito, e é de terceira fórmula.','Está invertido. O que entrou é um só. O que saiu ou ficou devendo são dois.'],
+['dois débitos e dois créditos, e é de quarta fórmula.','Só uma conta foi debitada: a das mesas.'],
+['um débito e dois créditos, e é de terceira fórmula.','A contagem está certa, mas o nome não. Terceira é o contrário: vários débitos e um crédito.']],
+'1ª: um e um. 2ª: um débito, vários créditos. 3ª: vários débitos, um crédito. 4ª: vários e vários.','Duas opções contam certo e só uma dá o nome certo.','Conte primeiro o que entrou. Depois, de onde veio.');
+ct(7,'O desconto que não é seu',FO,'Lei 8.212/1991, art. 30, I, a e b',L82,4,
+'A contribuição previdenciária do empregado, descontada do salário dele pela empresa, deve ser registrada pela empresa, até ser recolhida, como',
+[['uma obrigação a pagar, no passivo.','A empresa segurou um dinheiro que tem de entregar. Até entregar, é dívida dela.'],
+['uma nova despesa, somada ao salário bruto.','O salário bruto já inclui essa parte. Somar de novo conta duas vezes.'],
+['uma receita, pois ficou no caixa da empresa.','O dinheiro só está de passagem. Não é da empresa.'],
+['um bem, pois será compensado no mês seguinte.','Não há nada a receber. Há algo a entregar.'],
+['um aumento do capital social.','Capital é o que os sócios põem na empresa.']],
+'O que a empresa desconta do empregado para entregar a outro é dívida, não despesa nova.','A despesa é o salário bruto inteiro. O desconto só muda para quem uma parte vai.','A empresa segurou o dinheiro de alguém e vai repassar. Isso é o quê?');
+ct(8,'Quem paga o FGTS',FO,'Lei 8.036/1990, art. 15',L80,0,
+'A respeito do depósito mensal do Fundo de Garantia do Tempo de Serviço (FGTS), é correto afirmar que, para a empresa, ele representa',
+[['uma despesa a mais, que não é descontada do salário do empregado.','Quem deposita é o empregador, com dinheiro dele: em regra, 8% da remuneração.'],
+['um valor descontado do salário, sem despesa para a empresa.','O FGTS não sai do salário. A lei manda o empregador depositar.'],
+['uma despesa dividida, metade paga pela empresa e metade pelo empregado.','Não há divisão. O depósito é todo do empregador.'],
+['uma dívida do empregado com a empresa.','O empregado não deve nada. O depósito é em favor dele.'],
+['um empréstimo da empresa ao empregado.','Não há empréstimo. O empregado não devolve.']],
+'FGTS: a empresa paga por fora do salário. Contribuição do empregado: sai de dentro do salário.','Os dois aparecem na folha, um perto do outro. Um pesa na empresa e o outro, no empregado.','Olhe um contracheque: o FGTS diminui o valor que a pessoa recebe?');
+ct(9,'O dinheiro antes da hora',FO,'Lei 6.404/1976, art. 177 (competência); técnica contábil',LSA,3,
+'Uma empresa levou ao banco duplicatas que só venceriam em três meses e recebeu o dinheiro antes, com o desconto dos juros. No momento da operação, os juros cobrados adiantado devem ser registrados como',
+[['encargos a transcorrer, que virarão despesa com o passar do tempo.','Os juros pagam três meses de espera. A cada mês que passa, um pedaço vira despesa.'],
+['despesa financeira do dia da operação, desde logo e pelo valor total.','Os três meses ainda não passaram. Pela competência, a despesa entra aos poucos.'],
+['receita financeira, pois o dinheiro entrou.','Quem ganhou com os juros foi o banco.'],
+['redução do capital social.','A operação não mexe no que os sócios puseram.'],
+['custo das mercadorias vendidas.','O custo da mercadoria é o que se pagou por ela. Juros são do dinheiro.']],
+'Juros pagos adiantado: ficam a transcorrer e viram despesa mês a mês.','“O valor saiu, então é despesa já” mistura caixa com competência.','Os juros pagam o tempo. O tempo já passou?');
+ct(10,'De quem é o risco',FO,'Lei 6.404/1976, art. 180; técnica contábil',LSA,2,
+'Na contabilidade atual, em um desconto de duplicatas em que a empresa continua responsável caso o cliente não pague, a conta Duplicatas Descontadas é apresentada no',
+[['passivo, porque a operação funciona como um empréstimo.','Se o cliente falhar, a empresa devolve o dinheiro ao banco. Enquanto isso, é uma obrigação.'],
+['ativo, porque é um dinheiro a receber do banco.','O dinheiro do banco já entrou. O que ficou foi o compromisso.'],
+['patrimônio líquido, porque aumenta a riqueza dos sócios.','Entrou dinheiro e nasceu obrigação do mesmo tanto, fora os juros. Ninguém ficou mais rico.'],
+['resultado, como receita de vendas.','A venda já tinha sido registrada antes. Descontar o título não é vender de novo.'],
+['resultado, como despesa administrativa.','Despesa são os juros, com o tempo, e a tarifa. A conta principal é uma obrigação.']],
+'Continuou responsável pelo calote? Então é obrigação: passivo.','Livros antigos tratavam a conta como redução do ativo. O entendimento atual é passivo.','Se o cliente não pagar, quem devolve o dinheiro ao banco?');
+ct(11,'Da venda bruta à venda líquida',FO,'Lei 6.404/1976, art. 187, I',LSA,4,
+'Para chegar à receita líquida de vendas, devem ser retirados da receita bruta',
+[['as devoluções, os abatimentos e os impostos sobre as vendas.','É o que a lei manda tirar logo no começo, antes do custo da mercadoria.'],
+['os salários, o aluguel e a conta de luz.','São despesas. Entram mais abaixo, depois do lucro bruto.'],
+['o custo das mercadorias vendidas e as devoluções.','A devolução entra, mas o custo só sai no degrau seguinte.'],
+['os juros pagos ao banco por atraso.','São despesas financeiras, mais abaixo na conta.'],
+['os impostos sobre as vendas e os salários dos vendedores.','O imposto entra, mas o salário é despesa com vendas.']],
+'Bruta, menos devoluções, abatimentos e impostos da venda: líquida. Menos o custo: lucro bruto.','Nas opções mistas, uma parte é do degrau certo e a outra não.','Tire só o que nunca foi da loja: o que voltou, o que foi abatido e o que é do governo.');
+ct(12,'Curto e longo prazo',FO,'Lei 6.404/1976, art. 180',LSA,1,
+'Em 31 de dezembro, uma empresa com exercício de janeiro a dezembro deve um financiamento em 60 parcelas mensais, que começam a vencer em janeiro. No balanço dessa data, a dívida deve aparecer',
+[['dividida: as 12 primeiras parcelas no passivo circulante, e as demais no não circulante.','O que vence até o fim do ano seguinte é curto prazo. O resto é longo prazo.'],
+['toda no passivo circulante, porque a primeira parcela vence em janeiro.','Só a parte que vence no ano seguinte é circulante.'],
+['toda no passivo não circulante, porque termina em cinco anos.','As parcelas do primeiro ano são de curto prazo.'],
+['somente em notas, até o vencimento de cada parcela.','A dívida já existe. Tem de estar no balanço.'],
+['dividida: metade no circulante e metade no não circulante.','O corte é pela data do vencimento, não pela metade.']],
+'Vence até o fim do exercício seguinte: circulante. Depois disso: não circulante.','Um só contrato pode aparecer em dois lugares do balanço.','Quantas parcelas vencem no ano que vem?');
+ct(13,'O saldo do banco não bate',LI,'ITG 2000 (R1), itens 26 a 28; técnica contábil',ITG,3,
+'Na conciliação bancária, o saldo do extrato pode ser maior que o saldo do livro da empresa quando',
+[['um cheque emitido pela empresa ainda não foi descontado.','No livro, o dinheiro já saiu. No banco, ainda está lá.'],
+['o banco cobrou uma tarifa que a empresa ainda não registrou.','Aí é o contrário: o extrato fica menor que o livro.'],
+['a empresa registrou um depósito que o banco ainda não creditou.','O livro já somou, e o banco ainda não. O extrato fica menor.'],
+['o banco debitou uma conta de luz que a empresa não registrou.','O banco já tirou o dinheiro, e o livro ainda não. O extrato fica menor.'],
+['a empresa registrou duas vezes o mesmo depósito.','O livro ficaria inflado, maior que o extrato.']],
+'Conciliar é achar o que um já anotou e o outro ainda não.','Diferença entre livro e extrato não prova desvio. Muitas vezes é só questão de dias.','Em qual caso o livro já tirou o dinheiro, e o banco ainda não?');}
+</script>
+<script>/* Plantões extras 23 (Informática) e 24 (Legislação Estadual). nq como em questoes13.js: a primeira alternativa é a certa e vai para a posição g.
+ As leis foram lidas no portal da Assembleia Legislativa de Pernambuco, no texto atualizado. */
+{const MS='https://support.microsoft.com/pt-br/',AL='https://legis.alepe.pe.gov.br/',CE=AL+'texto.aspx?id=4937&tipo=TEXTOATUALIZADO',ES=AL+'?lo61231968',PC=AL+'?lc1372008',DE=AL+'?lc3172015',NIST='https://csrc.nist.gov/pubs/sp/800/145/final';
+const IN='Informática',LE='Legislação Estadual',WE='Word e Excel',SW='Windows, slides e nuvem',SV='Servidor de Pernambuco',SP='Segurança pública e carreira em PE';
+const nq=(id,mat,tema,ass,art,link,g,e,L,f,pg,dica)=>{const M=L.slice(1);M.splice(g,0,L[0]);QUESTOES[id]={mat,tema,ass,selo:'treino',art,link,e,o:M.map(x=>x[0]),p:M.map(x=>x[1]),g,f,pg,dica};};
+const it=(n,...r)=>nq('p23q'+n,IN,...r),le=(n,...r)=>nq('p24q'+n,LE,...r);
+
+/* ---------- 23: Informática ---------- */
+it(1,'Apagou sem passar pela Lixeira',SW,'Microsoft, ajuda do Windows',MS+'windows',2,
+'No Windows, um arquivo guardado no disco do computador foi selecionado e apagado com as teclas Shift + Delete. Nesse caso, o arquivo',
+[['não foi para a Lixeira e não pode ser restaurado por ela.','O Shift pula a Lixeira. Só um backup ou um programa de recuperação poderia trazê-lo de volta.'],
+['foi para a Lixeira e volta com a opção Restaurar.','Isso acontece com o Delete sozinho.'],
+['foi para a área de transferência e volta com as teclas Ctrl + V.','Quem usa a área de transferência é copiar e recortar.'],
+['ficou oculto na mesma pasta.','Arquivo oculto é outra configuração. Aqui ele foi apagado.'],
+['foi para a pasta Documentos.','Apagar não muda o arquivo de pasta.']],
+'Delete: vai para a Lixeira. Shift + Delete: apaga sem passar por ela.','A diferença está em uma tecla só. Leia o atalho até o fim.','O que o Shift faz com o caminho até a Lixeira?');
+it(2,'Onde muda o tamanho da tela',SW,'Microsoft, ajuda do Windows: Configurações',MS+'windows',0,
+'No Windows 11, a resolução da tela e a imagem de segundo plano da área de trabalho são alteradas, nas Configurações, respectivamente, em',
+[['Sistema, opção Tela, e Personalização.','Resolução é da tela, que fica em Sistema. Segundo plano é enfeite, e fica em Personalização.'],
+['Personalização e Sistema, opção Tela.','Está invertido. “Respectivamente” cobra a ordem.'],
+['Contas e Personalização.','Contas trata de usuário, senha e entrada.'],
+['Acessibilidade e Aplicativos.','Aplicativos serve para instalar, remover e escolher programas padrão.'],
+['Rede e Internet e Sistema, opção Tela.','Rede e Internet cuida da conexão.']],
+'Tamanho e nitidez: Sistema, Tela. Aparência, como fundo, cores e tela de bloqueio: Personalização.','A opção invertida é a primeira a tentar quem lê depressa.','Resolução é uma característica da tela ou um enfeite?');
+it(3,'O sumário que se faz sozinho',WE,'Microsoft, ajuda do Word: estilos e sumário',MS+'word',3,
+'No Word, para que o sumário automático reconheça os títulos dos capítulos de um documento, o caminho usual é',
+[['aplicar aos títulos os estilos de título, como Título 1.','O estilo é uma etiqueta. O sumário procura as etiquetas, e não as letras grandes.'],
+['digitar os títulos em negrito e em letra maior.','Fica bonito, mas o Word não sabe que aquilo é um título.'],
+['colocar cada título em uma quebra de página.','A quebra muda de página. Não marca título.'],
+['escrever os títulos no cabeçalho do documento.','O cabeçalho se repete no alto das páginas. Não alimenta o sumário por esse caminho.'],
+['salvar o documento como modelo.','Modelo serve para criar outros documentos iguais.']],
+'Estilo Título 1 nos capítulos. Depois, Referências, Sumário. Mudou o texto? Atualize o sumário.','Negrito grande parece título para você, mas não para o Word.','O Word não enxerga tamanho de letra. Ele enxerga etiquetas.');
+it(4,'A capa sem cabeçalho',WE,'Microsoft, ajuda do Word: cabeçalhos e rodapés',MS+'word',1,
+'Em um documento do Word com uma só seção, deseja-se que o cabeçalho apareça em todas as páginas, menos na capa, que é a primeira. O recurso adequado é',
+[['marcar a opção Primeira Página Diferente.','Ela separa o cabeçalho da primeira página. Basta deixá-lo vazio.'],
+['apagar o cabeçalho da capa com a tecla Delete, sem mudar opções.','Na mesma seção, apagar em uma página apaga em todas.'],
+['mudar a orientação da capa para paisagem.','Orientação é deitar a folha. O cabeçalho continuaria lá.'],
+['inserir uma nota de rodapé na capa.','A nota fica embaixo e explica uma palavra. Não mexe no cabeçalho.'],
+['exibir o documento no Layout da Web.','Só muda como você vê na tela.']],
+'Cabeçalho se repete na seção inteira. Para a capa ficar sem: Primeira Página Diferente.','“Apagar só da capa” parece simples, mas o cabeçalho é um só para a seção.','O cabeçalho é um carimbo repetido. Como dizer que a primeira folha tem outro?');
+it(5,'A tabela que passa de página',WE,'Microsoft, ajuda do Word: tabelas',MS+'word',4,
+'Uma tabela do Word ocupa três páginas. Para que a primeira linha, com os nomes das colunas, apareça no alto da tabela em todas elas, deve-se usar o recurso',
+[['Repetir Linhas de Cabeçalho.','Fica nas ferramentas de layout da tabela. A linha de títulos volta sozinha a cada página.'],
+['Mesclar Células.','Mesclar junta células em uma só.'],
+['Primeira Página Diferente.','Trata do cabeçalho do documento, e não da tabela.'],
+['Dividir Tabela.','Cria duas tabelas. Os títulos não se repetem sozinhos.'],
+['AutoAjuste de Conteúdo.','Só acerta a largura das colunas.']],
+'Cabeçalho do documento é uma coisa. Linha de cabeçalho da tabela é outra.','A palavra “cabeçalho” aparece nos dois recursos. Veja se a questão fala da página ou da tabela.','O que se repete aqui: algo da folha ou uma linha da tabela?');
+it(6,'Trocar uma palavra na planilha',WE,'Microsoft, função SUBSTITUIR',MS+'excel',2,
+'No Excel, a célula A1 contém o texto Rua do Sol. A fórmula =SUBSTITUIR(A1;"Sol";"Farol") tem como resultado',
+[['Rua do Farol.','A função procura “Sol” no texto e põe “Farol” no lugar.'],
+['Farol.','A função troca só o pedaço. O resto do texto continua.'],
+['Rua do Sol Farol.','Ela troca, não acrescenta.'],
+['Rua do Sol.','Seria assim se “Sol” não existisse no texto.'],
+['#VALOR!.','Os três argumentos estão certos: onde, o que sai e o que entra.']],
+'SUBSTITUIR(onde; o que sai; o que entra).','A ordem importa. Primeiro sai o velho, depois entra o novo.','Leia a fórmula como frase: em A1, troque isto por aquilo.');
+it(7,'Procurar o preço na tabela',WE,'Microsoft, função PROCV',MS+'excel',0,
+'Em uma planilha do Excel, a coluna A tem nomes de livros e a coluna C tem os preços. Para achar o preço exato do livro cujo nome está em F1, uma fórmula correta é',
+[['=PROCV(F1;A:C;3;FALSO).','Procura F1 na primeira coluna do intervalo e devolve a terceira, que é a C. FALSO pede o valor exato.'],
+['=PROCV(F1;A:C;1;FALSO).','A coluna 1 é a dos nomes. Devolveria o próprio nome.'],
+['=PROCV(A:C;F1;3;FALSO).','Trocou a ordem. Primeiro vem o que se procura.'],
+['=PROCV(F1;A:C;C;FALSO).','O terceiro argumento é o número da coluna no intervalo, e não a letra.'],
+['=PROCV(F1;C:A;0;VERDADEIRO).','Não existe coluna zero, e VERDADEIRO pede busca aproximada.']],
+'PROCV(o que procuro; onde; número da coluna; FALSO para exato).','A letra da coluna no lugar do número é o erro mais comum.','Conte as colunas do intervalo: A é 1, B é 2, C é…');
+it(8,'Ordenar sem misturar as linhas',WE,'Microsoft, ajuda do Excel: classificar dados',MS+'excel',3,
+'Uma planilha tem nomes na coluna A e telefones na coluna B. Um usuário selecionou só a coluna A, mandou classificar de A a Z e escolheu continuar com a seleção atual, sem expandir. O resultado é que',
+[['os nomes mudaram de lugar, mas os telefones não.','Só a coluna A foi mexida. Agora cada nome está ao lado do telefone de outra pessoa.'],
+['as linhas inteiras foram ordenadas pelos nomes.','Isso aconteceria com a opção de expandir a seleção.'],
+['os telefones foram ordenados do menor para o maior.','A coluna B não foi selecionada.'],
+['as linhas repetidas foram apagadas.','Quem faz isso é Remover Duplicatas.'],
+['nada mudou, pois o Excel impede essa operação.','Ele avisa, mas deixa seguir.']],
+'Classificar: expanda a seleção para a linha inteira andar junto.','O Excel pergunta antes. Quem clica sem ler embaralha a lista.','Se só uma coluna anda, o que acontece com a do lado?');
+it(9,'Linha vira coluna',WE,'Microsoft, ajuda do Excel: transpor dados',MS+'excel',1,
+'Os meses de janeiro a junho estão digitados em seis células de uma mesma coluna do Excel. Para copiá-los para seis células de uma mesma linha, o recurso adequado é',
+[['Colar Especial, com a opção Transpor.','Transpor gira a tabela: o que estava em pé fica deitado.'],
+['Mesclar e Centralizar.','Junta células. Ficaria um mês só.'],
+['Quebrar Texto Automaticamente.','Só faz o texto descer dentro da própria célula.'],
+['Congelar Painéis.','Prende linhas ou colunas na tela enquanto você rola.'],
+['Texto para Colunas.','Separa o conteúdo de uma célula em várias. Aqui já há seis células.']],
+'Transpor: linha vira coluna, e coluna vira linha.','“Texto para Colunas” tem a palavra certa e a função errada: ele reparte o texto de uma célula.','Você quer girar a tabela. Qual desses nomes fala em trocar de posição?');
+it(10,'O gráfico das fatias',WE,'Microsoft, tipos de gráficos disponíveis no Office',MS+'excel',4,
+'Para mostrar, em uma planilha do Excel, que parte do total de leitores prefere cada um de quatro gêneros de livro, em um único momento, o gráfico mais indicado é o de',
+[['pizza.','Ele divide um todo em fatias. Funciona bem com poucas categorias.'],
+['dispersão.','Compara dois conjuntos de números, como idade e altura.'],
+['linhas.','Mostra mudança no tempo. Aqui há um momento só.'],
+['radar.','Compara vários aspectos em torno de um centro. Não é feito para partes do todo.'],
+['ações.','Mostra preços de abertura, alta, baixa e fechamento.']],
+'Partes de um todo: pizza. Tempo: linhas. Comparar categorias: colunas. Dois números: dispersão.','Leia a finalidade no enunciado. “Parte do total” é a senha da pizza.','Quatro pedaços que juntos formam o total. Que desenho é esse?');
+it(11,'O mesmo desenho em todos os slides',SW,'Microsoft, O que é um slide mestre',MS+'powerpoint',2,
+'Em uma apresentação do PowerPoint com 40 slides baseados no mesmo mestre, para colocar um desenho no mesmo lugar de todos eles, de uma só vez, deve-se inserir o desenho',
+[['no slide mestre.','O que se põe no mestre aparece nos slides que dependem dele.'],
+['no primeiro slide, com uma transição.','Transição é o efeito de passar de um slide para outro.'],
+['nas anotações do orador.','Só quem apresenta lê as anotações.'],
+['no modo Classificação de Slides.','Esse modo mostra as miniaturas, para trocar a ordem.'],
+['no Painel de Animação.','Ele organiza os movimentos dos objetos de um slide.']],
+'Slide mestre: mudou nele, mudou em todos os que dependem dele.','Transição, animação e mestre aparecem juntos nas opções. Só um deles repete conteúdo.','Procure o slide que manda nos outros.');
+it(12,'Todos os slides na mesa',SW,'Microsoft, ajuda do PowerPoint: modos de exibição',MS+'powerpoint',0,
+'No PowerPoint, o modo de exibição mais indicado para ver as miniaturas de todos os slides lado a lado e trocar a ordem deles é',
+[['Classificação de Slides.','É como espalhar as cartas na mesa e arrumar a sequência.'],
+['Modo de Leitura.','Apresenta os slides dentro de uma janela.'],
+['Anotações.','Mostra um slide com as notas de quem vai falar.'],
+['Modo do Apresentador.','Mostra a quem fala as notas e o próximo slide, durante a apresentação.'],
+['Estrutura de Tópicos.','Mostra só o texto dos slides, em lista.']],
+'Arrumar a ordem vendo tudo: Classificação de Slides.','A Estrutura de Tópicos também mostra vários slides, mas só o texto, sem as miniaturas lado a lado.','Pense em cartas espalhadas na mesa.');
+it(13,'A janela que não guarda histórico',SW,'Ajuda dos navegadores: navegação anônima ou InPrivate',MS+'microsoft-edge',3,
+'Um usuário navegou em uma janela anônima, chamada InPrivate no Edge, baixou um arquivo e fechou a janela. É correto afirmar que',
+[['o histórico não ficou no navegador, mas o arquivo continua no computador.','A janela esquece por onde você andou. O que foi baixado fica na pasta.'],
+['o histórico e o arquivo baixado foram apagados do computador.','O arquivo baixado não é apagado.'],
+['o provedor de internet e a rede do trabalho não puderam ver os acessos.','A janela só esconde de quem usa o mesmo navegador. A rede ainda pode registrar.'],
+['o computador ficou protegido contra vírus durante a navegação.','Anônimo não é antivírus.'],
+['os sites visitados não puderam identificar o endereço IP do usuário.','O IP continua o mesmo. Para trocá-lo, seria preciso outro recurso, como uma VPN.']],
+'Janela anônima: não guarda histórico no aparelho. Não esconde da rede e não apaga downloads.','O nome “anônima” promete mais do que entrega. A banca vive disso.','Ela esquece por onde você andou. Mas e o que você trouxe para casa?');
+it(14,'O programa que mora na internet',SW,'NIST SP 800-145',NIST,1,
+'Uma escola usa um editor de textos pelo navegador, sem instalar nada e sem cuidar de servidor ou de sistema. Na computação em nuvem, esse modelo de serviço é chamado de',
+[['SaaS, software como serviço.','A escola só usa o programa pronto. O resto é problema do fornecedor.'],
+['IaaS, infraestrutura como serviço.','Nele se alugam máquinas, armazenamento e rede. O cliente ainda cuida do sistema.'],
+['PaaS, plataforma como serviço.','É para quem cria e publica os próprios programas.'],
+['nuvem privada.','Isso diz de quem é a nuvem, e não o tipo de serviço.'],
+['nuvem híbrida.','É a combinação de duas ou mais nuvens.']],
+'SaaS: uso o programa. PaaS: publico o meu. IaaS: alugo a máquina.','Privada, pública e híbrida respondem “de quem é”. SaaS, PaaS e IaaS respondem “o que eu recebo”.','A escola recebe uma máquina, um lugar para programar ou um programa pronto?');
+it(15,'A rede só de casa',SW,'Conceitos de redes de computadores; NIST, glossário: intranet','https://csrc.nist.gov/glossary/term/intranet',4,
+'Uma rede restrita aos funcionários de um órgão, que usa navegador, páginas e protocolos iguais aos da Internet, é denominada',
+[['intranet.','É a tecnologia da Internet, com a porta fechada para quem é de fora.'],
+['extranet.','A extranet abre uma parte da rede a pessoas de fora, como fornecedores.'],
+['internet.','A Internet é pública e mundial.'],
+['deep web.','É a parte da web que os buscadores não mostram. Não é nome de rede de órgão.'],
+['nuvem pública.','É um serviço oferecido ao público por um provedor.']],
+'Intranet: só os de dentro. Extranet: os de dentro e alguns convidados. Internet: todo mundo.','Intranet e extranet usam os mesmos protocolos. A diferença é quem pode entrar.','“Intra” quer dizer dentro.');
+
+/* ---------- 24: Legislação Estadual ---------- */
+le(1,'Os órgãos da segurança em Pernambuco',SP,'Constituição de Pernambuco, art. 101 (EC 70 e EC 71, de 2026)',CE,1,
+'De acordo com a Constituição do Estado de Pernambuco, são órgãos da segurança pública, entre outros,',
+[['a Polícia Civil, a Polícia Penal e as Guardas Municipais.','As três estão na lista do art. 101. As Guardas Municipais entraram em maio de 2026.'],
+['a Polícia Civil, a Defensoria Pública e a Polícia Militar.','A Defensoria defende quem não pode pagar advogado. Não é órgão de segurança pública.'],
+['a Polícia Militar, o Ministério Público e o Corpo de Bombeiros Militar.','O Ministério Público não está na lista.'],
+['a Polícia Penal, as Guardas Municipais e o Tribunal de Justiça.','Tribunal julga. Não faz segurança pública.'],
+['a Polícia Civil, as Guardas Municipais e as empresas de vigilância.','A lista só tem órgãos públicos.']],
+'Lista atual: Polícia Civil, Militar, Bombeiros, Polícia Penal, Guardas Municipais e órgãos de trânsito da segurança viária.','Material antigo mostra uma lista menor. Em 2026 entraram as Guardas e os órgãos de trânsito.','Corte a opção que tem alguém que julga, acusa ou defende.');
+le(2,'Quem dirige a Polícia Civil',SP,'Constituição de Pernambuco, art. 103',CE,3,
+'Conforme a Constituição do Estado de Pernambuco, a Polícia Civil é dirigida por',
+[['Delegado de Polícia ocupante do último nível da carreira.','O texto pede as duas coisas: ser delegado e estar no topo da carreira.'],
+['Delegado de Polícia de qualquer nível, à escolha do Governador.','Falta o último nível.'],
+['bacharel em Direito, ainda que de fora da carreira policial.','Não basta ser formado. Tem de ser delegado de carreira.'],
+['perito criminal ocupante do último nível da carreira.','Perito ou médico-legista dirige o órgão de perícia, e não a Polícia Civil.'],
+['oficial da ativa do último posto da corporação.','É a regra para os Comandantes da PM e dos Bombeiros.']],
+'Polícia Civil: delegado do último nível. Perícia: perito criminal ou médico-legista do último nível.','A banca troca o cargo e mantém o “último nível”, ou faz o contrário.','São duas exigências juntas: o cargo e o nível.');
+le(3,'A perícia não recebe ordem de resultado',SP,'Constituição de Pernambuco, art. 103, § 2º',CE,0,
+'De acordo com a Constituição do Estado de Pernambuco, o órgão responsável pelas perícias criminais e médico-legais',
+[['tem plena independência técnica e científica.','Ninguém pode mandar no resultado do laudo.'],
+['é subordinado tecnicamente ao delegado que pede o laudo.','O delegado pede a perícia, mas não manda na conclusão.'],
+['é dirigido por delegado do último nível da carreira.','A direção é só de médico-legista ou perito criminal do último nível.'],
+['é dirigido por pessoa de livre escolha, sem exigência de carreira.','Há exigência de cargo e de nível.'],
+['não pode participar do Conselho de Defesa Social.','Pelo contrário: quem dirige o órgão participa obrigatoriamente.']],
+'Perícia: independência técnica e científica, com direção de médico-legista ou perito criminal do último nível.','Identificação civil e criminal tem regra diferente: livre escolha entre policiais civis de nível superior.','O laudo diz o que a prova mostra. Quem poderia mandar mudar?');
+le(4,'O município é obrigado?',SP,'Constituição de Pernambuco, art. 105-A',CE,4,
+'Segundo o art. 105-A da Constituição do Estado de Pernambuco, os municípios',
+[['poderão constituir guardas municipais para proteger seus bens, serviços e instalações.','O verbo é “poderão”. O município escolhe se cria.'],
+['deverão constituir guardas municipais para proteger seus bens, serviços e instalações.','Trocou “poderão” por “deverão”. Não é obrigação.'],
+['poderão constituir guardas municipais, vedada a prevenção.','O artigo fala em prevenção, proteção e preservação.'],
+['deverão constituir guardas municipais se tiverem Polícia Civil na cidade.','O texto não traz essa condição.'],
+['poderão constituir guardas municipais, dispensada a lei federal.','O texto manda observar a lei federal.']],
+'Guarda municipal: o município pode criar, seguindo a lei federal.','“Poderão” e “deverão”: uma palavra muda o gabarito.','Compare os verbos das opções antes de ler o resto.');
+le(5,'O cargo de delegado',SP,'LC 317/2015, art. 2º',DE,2,
+'De acordo com a Lei Complementar estadual n.º 317/2015, para ingressar no cargo de Delegado de Polícia são exigidos diploma de bacharel em Direito e',
+[['três anos, no mínimo, de atividade jurídica ou policial, comprovados na posse.','Vale atividade jurídica ou policial. E o momento da prova é a posse.'],
+['três anos, no mínimo, de atividade jurídica, comprovados na inscrição.','Faltou a atividade policial, e o momento está errado.'],
+['cinco anos, no mínimo, de atividade policial, comprovados na posse.','São três anos, e a atividade jurídica também serve.'],
+['aprovação em concurso só de provas, sem participação da OAB.','O concurso é de provas e títulos, com a participação da OAB.'],
+['idade mínima de trinta anos, comprovada na posse.','A lei não traz essa idade.']],
+'Delegado: Direito, 3 anos de atividade jurídica ou policial, comprovados na posse, e concurso com a OAB.','Duas trocas costumam aparecer: “jurídica” sem “policial” e “inscrição” no lugar de “posse”.','Veja quanto tempo, de que atividade e em que momento.');
+le(6,'Tirar o delegado do lugar',SP,'LC 317/2015, art. 3º',DE,1,
+'Conforme a Lei Complementar estadual n.º 317/2015, a remoção do Delegado de Polícia',
+[['só pode ocorrer por ato devidamente fundamentado.','Quem remove tem de escrever o motivo. Isso evita que a remoção seja castigo.'],
+['pode ocorrer por ordem verbal, em caso de urgência.','A lei exige ato fundamentado.'],
+['depende de ordem de juiz.','A lei não pede decisão judicial.'],
+['é proibida em qualquer hipótese.','Pode haver remoção, desde que explicada.'],
+['depende sempre da concordância do próprio delegado.','A lei não exige concordância. Exige fundamento.']],
+'Remoção de delegado: permitida, com motivo escrito.','“Proibida em qualquer hipótese” e “depende sempre” são exageros.','A lei não proíbe. O que ela exige de quem assina?');
+le(7,'Voltar depois da demissão ilegal',SV,'Lei 6.123/1968, arts. 66 e 22, parágrafo único',ES,3,
+'Uma servidora estadual efetiva foi demitida, e a Justiça declarou que a demissão foi ilegal. De acordo com o Estatuto dos Servidores de Pernambuco, a volta dela ao cargo ocorre por',
+[['reintegração, com o ressarcimento das vantagens do cargo.','Demitiram errado: ela volta e recebe o que deixou de ganhar.'],
+['reversão, com o ressarcimento das vantagens do cargo.','Reversão é a volta de quem estava aposentado.'],
+['aproveitamento, sem ressarcimento.','Aproveitamento é a volta de quem estava em disponibilidade.'],
+['reintegração, sem direito a valores do período afastado.','O nome está certo, mas a lei garante o ressarcimento.'],
+['nova nomeação, com nova posse.','Não há nova nomeação. E a lei diz que não há posse na reintegração.']],
+'Reintegração: demissão ilegal. Reversão: aposentado. Aproveitamento: disponibilidade.','Três palavras com “volta” no sentido. Descubra de onde a pessoa está voltando.','Ela não estava aposentada nem em disponibilidade. Estava demitida.');
+le(8,'E quem estava no lugar dela?',SV,'Lei 6.123/1968, art. 68',ES,0,
+'Com a reintegração de uma servidora, o servidor que ocupava a vaga dela, de acordo com a Lei estadual n.º 6.123/1968,',
+[['pode ser reconduzido ao cargo anterior, sem direito a indenização.','É uma das saídas da lei. As outras são a exoneração ou, se ele for estável e o cargo antigo não existir mais, a disponibilidade.'],
+['é demitido, por ter ocupado vaga alheia.','Ele não fez nada errado. Demissão é castigo.'],
+['pode ser reconduzido ao cargo anterior, com indenização.','A lei diz que é sem indenização.'],
+['permanece no cargo, e a servidora aguarda outra vaga.','O cargo é dela. Quem ocupava é que sai.'],
+['é aposentado com proventos proporcionais.','A lei não manda aposentar quem ocupava a vaga.']],
+'Quem ocupava a vaga sai sem indenização: exonerado, reconduzido ou, em certos casos, em disponibilidade.','Demissão é punição. Exoneração é saída sem castigo. A banca troca uma pela outra.','Ele não tem culpa. Mas a lei dá dinheiro a ele por isso?');
+le(9,'Posse e exercício',SV,'Lei 6.123/1968, arts. 28 e 33',ES,4,
+'De acordo com a Lei estadual n.º 6.123/1968, no caso de nomeação e sem prorrogação, os prazos para a posse e para o início do exercício são, respectivamente, de',
+[['30 dias da publicação do ato e 30 dias da posse.','Dois relógios. O segundo só começa quando a posse acontece.'],
+['30 dias da posse e 30 dias da publicação do ato.','Os pontos de partida estão trocados.'],
+['15 dias da publicação do ato e 30 dias da posse.','O prazo da posse é de 30 dias.'],
+['30 dias da publicação do ato e 15 dias da posse.','O prazo do exercício também é de 30 dias. Quinze é a regra do servidor federal.'],
+['60 dias da publicação do ato e 30 dias da posse.','Não são 60. E, se houver justa causa, pode haver prorrogação.']],
+'Pernambuco: 30 dias para a posse, 30 para o exercício. Na reintegração não há posse.','O prazo de 15 dias é da lei federal. Não misture.','Posse é assumir o compromisso. Exercício é começar a trabalhar. O que vem primeiro?');
+le(10,'Três anos à prova',SV,'Lei 6.123/1968, art. 43',ES,2,
+'Segundo a Lei estadual n.º 6.123/1968, com a redação vigente, o estágio probatório do servidor nomeado para cargo efetivo dura',
+[['três anos de efetivo exercício.','É o tempo em que se avalia se a pessoa tem aptidão para o cargo.'],
+['dois anos de efetivo exercício.','Era a redação antiga. Foi alterada.'],
+['três anos contados da aprovação no concurso.','Conta-se o efetivo exercício, ou seja, trabalhando.'],
+['cinco anos de efetivo exercício.','O prazo é de três anos.'],
+['dois anos contados da posse.','Erra o tempo e o ponto de partida.']],
+'Estágio probatório: 3 anos de efetivo exercício.','O texto antigo, de dois anos, ainda aparece riscado na lei. Leia a redação nova.','Só conta o tempo trabalhando. E são quantos anos?');
+le(11,'Quem pode demitir',SV,'Lei 6.123/1968, art. 208, I',ES,1,
+'Pela Lei estadual n.º 6.123/1968, a competência para aplicar a pena de demissão a servidor do Estado é',
+[['privativa do Governador.','O mesmo vale para cassar aposentadoria ou disponibilidade.'],
+['dos Secretários de Estado e do Governador.','Os Secretários aplicam as outras penas, menos demissão e cassação.'],
+['do diretor da repartição em que o servidor trabalha.','O diretor só vai até repreensão e suspensão de até oito dias.'],
+['da comissão que conduziu o inquérito administrativo.','A comissão apura e faz o relatório. Não aplica a pena.'],
+['privativa do Secretário de Administração.','A lei reserva ao Governador.']],
+'Demitir ou cassar aposentadoria: só o Governador.','O Secretário pode quase tudo, e esse “quase” é a questão.','A pena mais pesada fica com a autoridade mais alta.');
+le(12,'Dois cargos, boa-fé',SV,'Lei 6.123/1968, art. 192',ES,3,
+'Em processo administrativo, ficou provado que um servidor estadual acumulava dois cargos de forma proibida, mas de boa-fé. De acordo com a Lei estadual n.º 6.123/1968, ele',
+[['escolherá um dos cargos.','Errou sem malícia: fica com um só, o que preferir.'],
+['perderá os dois cargos.','Isso acontece se for provada a má-fé.'],
+['ficará com o cargo mais antigo, por força da lei.','A escolha é dele.'],
+['poderá manter os dois cargos, já que agiu de boa-fé.','A boa-fé evita o castigo maior, mas não torna permitido o que é proibido.'],
+['será suspenso por trinta dias e manterá os dois cargos.','A lei manda optar por um.']],
+'Acumulação proibida: boa-fé, escolhe um. Má-fé, perde todos.','Tudo gira em torno de uma palavra: boa ou má.','Boa-fé merece uma segunda chance. Qual seria ela?');
+le(13,'Outro emprego, pode?',SP,'LC 137/2008, art. 3º, parágrafo único',PC,0,
+'De acordo com a Lei Complementar estadual n.º 137/2008, os cargos de natureza policial civil são',
+[['incompatíveis com qualquer outra atividade, pública ou privada, salvo as exceções previstas em lei.','A regra é não poder. A exceção precisa estar na lei.'],
+['compatíveis com qualquer atividade privada, desde que exercida fora do horário de serviço.','O horário não é a exceção que a lei traz nesse artigo.'],
+['incompatíveis apenas com outros cargos públicos.','A regra também alcança a atividade privada.'],
+['incompatíveis com qualquer outra atividade, sem exceção.','A lei ressalva as exceções previstas em lei.'],
+['compatíveis com qualquer atividade autorizada pelo chefe imediato.','Não é o chefe quem cria a exceção. É a lei.']],
+'Cargo policial civil: dedicação ao cargo, salvo exceção prevista em lei.','Uma opção tira a ressalva, outra a aumenta. A certa traz a regra com a exceção.','Procure a opção que tem a regra e também a ressalva.');
+le(14,'Subir na carreira',SP,'LC 137/2008, art. 5º, XII e XIII',PC,2,
+'Pela Lei Complementar estadual n.º 137/2008, a passagem do policial civil de uma faixa para a imediatamente superior, dentro da mesma classe, é denominada progressão',
+[['horizontal.','Mesma classe, mesmo andar. Só anda para o lado, para a faixa seguinte.'],
+['vertical.','Vertical é trocar de classe: da última faixa de uma para a primeira da outra.'],
+['por elevação de nível de qualificação.','Essa vem da formação, como uma pós-graduação.'],
+['por reintegração.','Reintegração é a volta de quem foi demitido ilegalmente.'],
+['por antiguidade absoluta.','Esse nome não está na lei.']],
+'Classe é o andar. Faixa é a porta no corredor. Horizontal: muda de porta. Vertical: muda de andar.','Decore pelo desenho: faixa anda, classe sobe.','Continuou no mesmo andar ou subiu a escada?');}
+</script>
+<script>/* Contas do plantão: 44 aulas curtas de Raciocínio Lógico, Estatística e Contabilidade, duas por plantão nos doze, e seis no extra 8, oito no 9 e seis no 10.
  c(id, cena depois da qual aparece, quem pede, matéria, assunto, fala, situação, desenho, passos, regra, questão)
  passo: [pergunta, resposta, dica, por quê]; resposta = número ou lista de opções com a posição da certa. No desenho, #1 vira a resposta do passo 1.
  As questões são criadas para treino. Conferência: node ../confere_contas.js */
 window.CONTAS={};
-(()=>{const RL='Raciocínio Lógico',ES='Estatística',CT='Contabilidade',GR='Gráficos e formato dos dados',AM='Amostragem',PB='Probabilidade';
+(()=>{const RL='Raciocínio Lógico',ES='Estatística',CT='Contabilidade',GR='Gráficos e formato dos dados',AM='Amostragem',PB='Probabilidade',NU='Números, equações e funções',FI='Sequências, medidas e matrizes',LI='Livros, contas e lançamentos',FO='Folha, juros e tributos';
 const c=(id,cena,de,mat,tema,fala,sit,des,passos,mem,q)=>{const pl=+id.slice(1).split('q')[0];CONTAS[id]={pl,cena,de,mat,tema,fala,sit,des,passos,mem};QUESTOES[id]={mat,tema,conta:1,selo:'treino',art:'',link:'',f:mem,...q};};
 
 /* ---------- Plantão 1 ---------- */
@@ -2628,6 +3081,171 @@ c('p20q96',4,'naira',ES,'Juntando “sabendo que” com “ou”','Agora as duas
 {ass:PB,e:'Considere P(A) = 0,6, P(B) = 0,5 e a probabilidade de B ocorrer, sabendo que A ocorreu, igual a 0,3. A probabilidade de ocorrer A ou B é',o:['0,18.','0,3.','0,8.','0,92.','1,1.'],g:3,
 p:['É a chance de ocorrerem os dois: 0,6 × 0,3 = 0,18. Faltou somar e tirar.','É só o número dado, a chance de B sabendo que A ocorreu.','Aqui se tirou 0,3. Mas 0,3 é a chance dentro de A, e não a dos dois juntos.','Os dois juntos: 0,6 × 0,3 = 0,18. A soma: 0,6 + 0,5 = 1,1. E 1,1 − 0,18 = 0,92.','Probabilidade nunca passa de 1. Falta tirar o que foi contado em dobro.'],
 pg:'“Sabendo que” não é o mesmo que “os dois ao mesmo tempo”. Antes de tirar, multiplique.',dica:'30% de quem? De A. Ache esse pedaço primeiro.'});
+
+/* ---------- Plantão extra 9 ---------- */
+c('p21q91',0,'caique',RL,'Equação do 1º grau','Achei um recibo com um borrão no meio. Dá para descobrir o número escondido. É só desfazer a conta de trás para a frente.',
+'Três caixas iguais de linha e mais 5 reais de fita deram 26 reais. O preço da caixa está borrado. Vamos chamar esse preço de x: 3 vezes x, mais 5, dá 26.',
+{t:[['Caixas','Fita','Total'],['3 vezes x','5','26']]},[
+['Tire a fita do total. Quanto sobra para as 3 caixas?',21,'26 menos 5.','26 − 5 = 21. Tudo o que se soma de um lado sai do outro.'],
+['As 3 caixas custam 21. Quanto custa uma?',7,'Reparta 21 por 3.','21 ÷ 3 = 7. O número escondido é 7.'],
+['Confira: 3 vezes 7, mais 5, dá quanto?',26,'Primeiro 3 vezes 7. Depois some 5.','3 × 7 + 5 = 26. Bateu com o recibo.']],
+'Para achar o x, desfaça na ordem contrária: primeiro a soma, depois a multiplicação.',
+{ass:NU,e:'O quíntuplo de um número, diminuído de 8, é igual ao triplo desse número, aumentado de 10. Esse número é igual a',o:['1.','9.','10.','18.','24.'],g:1,
+p:['Aqui se subtraiu 8 de 10. Ao passar para o outro lado, o 8 soma.','5x − 8 = 3x + 10. Tirando 3x dos dois lados: 2x − 8 = 10. Então 2x = 18, e 18 ÷ 2 = 9.','É só o número que aparece na frase.','18 é o dobro do número. Faltou dividir por 2.','Confira: 5 × 24 = 120, longe do outro lado. Só uma conta por vez.'],
+pg:'A opção 18 espera quem para uma linha antes do fim.',dica:'Quíntuplo é 5 vezes, triplo é 3 vezes. Junte os x de um lado só.'});
+
+c('p21q92',0,'valdemar',RL,'Duas contas ao mesmo tempo','Vendi botões e zíperes. Lembro quantas peças foram e quanto deu. Só não lembro quanto de cada. Acontece com todo mundo.',
+'Foram 10 peças, entre botões de 2 reais e zíperes de 5 reais. Ao todo, 32 reais. Um truque: finja que tudo era botão e veja quanto falta.',
+{t:[['Peça','Preço','Quantas'],['Botão','2','#4'],['Zíper','5','#3'],['Total','32','10']]},[
+['Se as 10 peças fossem botões, quanto daria?',20,'10 vezes 2.','10 × 2 = 20 reais.'],
+['O total foi 32. Quantos reais faltaram?',12,'32 menos 20.','32 − 20 = 12 reais.'],
+['Trocar um botão por um zíper acrescenta 3 reais. Quantas trocas fazem 12?',4,'Divida 12 por 3.','12 ÷ 3 = 4 zíperes.'],
+['E os botões?',6,'São 10 peças ao todo.','10 − 4 = 6 botões. Confira: 6 × 2 + 4 × 5 = 32.']],
+'Duas informações, dois números escondidos. Finja que tudo é de um tipo e corrija a diferença.',
+{ass:NU,e:'Em um estacionamento há 30 veículos, entre carros, com 4 rodas, e motos, com 2 rodas. Ao todo, são 86 rodas. O número de carros é igual a',o:['26.','21.','17.','13.','11.'],g:3,
+p:['É quanto falta de rodas: 86 − 60 = 26. Cada troca vale 2 rodas, então ainda falta dividir.','Confira: 21 carros e 9 motos dariam 84 + 18 = 102 rodas.','17 é o número de motos: 30 − 13 = 17.','Se tudo fosse moto: 30 × 2 = 60. Faltam 26. Cada carro põe mais 2: 26 ÷ 2 = 13.','Confira: 11 carros e 19 motos dariam 44 + 38 = 82 rodas.'],
+pg:'O número de motos também está entre as opções. Veja qual foi pedido.',dica:'Finja que os 30 são motos. Quantas rodas faltam?'});
+
+c('p21q93',1,'josue',RL,'De tanto em tanto: progressão aritmética','As caixas da prateleira seguem um pulo certo. Eu sei porque fui eu que numerei. Quer achar a décima sem contar uma por uma?',
+'As caixas têm os números 4, 7, 10, 13… O número cresce sempre o mesmo tanto. Isso se chama progressão aritmética, ou PA.',
+{fila:['4','7','10','13','?']},[
+['De quanto é o pulo?',3,'7 menos 4.','7 − 4 = 3. O pulo se chama [b]razão[/b].'],
+['Da 1ª até a 10ª caixa, quantos pulos são?',9,'Entre dois dedos há um espaço só. Entre dez dedos em fila…','10 − 1 = 9 pulos.'],
+['Qual é o número da 10ª caixa?',31,'Comece no 4 e some 9 pulos de 3.','4 + 9 × 3 = 31.']],
+'PA: o primeiro mais os pulos. O número de pulos é sempre um a menos que a posição.',
+{ass:FI,e:'O primeiro termo de uma progressão aritmética é 5, e a razão é 4. A soma dos dez primeiros termos dessa progressão é igual a',o:['230.','41.','45.','210.','460.'],g:0,
+p:['O 10º termo: 5 + 9 × 4 = 41. A soma: 5 + 41 = 46, vezes 10, dividido por 2. E 46 × 10 ÷ 2 = 230.','É o 10º termo. A pergunta é a soma dos dez.','Usou 10 pulos em vez de 9: 5 + 10 × 4 = 45.','Confira o último termo: ele é 41, e não 37.','Faltou dividir por 2: 46 × 10 = 460.'],
+pg:'O último termo e a soma sem dividir por 2 ficam entre as opções.',dica:'Ache o último termo. Depois: primeiro mais último, vezes a quantidade, dividido por 2.'});
+
+c('p21q94',1,'lucia',RL,'Dobrando sempre: progressão geométrica','O boato correu a rua assim: cada um contou para mais dois. Você vai ver como cresce depressa.',
+'Na 1ª hora, 3 pessoas souberam do boato. A cada hora, o número de pessoas novas dobra: 3, 6, 12… Quando se multiplica sempre pelo mesmo número, é uma progressão geométrica, ou PG.',
+{fila:['3','6','12','?','?']},[
+['Por quanto se multiplica de uma hora para a outra?',2,'De 3 para 6.','3 × 2 = 6. Esse número é a [b]razão[/b] da PG.'],
+['Quantas pessoas novas na 4ª hora?',24,'O dobro de 12.','12 × 2 = 24.'],
+['E na 5ª hora?',48,'O dobro de 24.','24 × 2 = 48.'],
+['Somando as cinco horas, quantas pessoas souberam?',93,'3, 6, 12, 24 e 48. Some aos poucos.','3 + 6 + 12 + 24 + 48 = 93.']],
+'PA soma sempre o mesmo. PG multiplica sempre pelo mesmo.',
+{ass:FI,e:'Em uma progressão geométrica, o primeiro termo é 5 e a razão é 3. O quinto termo dessa progressão é igual a',o:['17.','60.','135.','1.215.','405.'],g:4,
+p:['Tratou como PA: 5 + 4 × 3 = 17. Aqui se multiplica.','Multiplicou os números uma vez só: 5 × 4 × 3 = 60.','É o quarto termo: 5 × 3 × 3 × 3 = 135.','É o sexto termo, com uma multiplicação a mais.','São 4 multiplicações por 3: 5 × 3 × 3 × 3 × 3 = 405.'],
+pg:'Um termo antes e um termo depois estão sempre entre as opções. Conte as multiplicações.',dica:'Do 1º ao 5º termo são 4 multiplicações. Escreva uma por uma.'});
+
+c('p21q95',1,'caique',RL,'Função do 1º grau','O entregador cobra um tanto fixo e mais um tanto por quilômetro. Isso é função, só que de moto.',
+'O entregador cobra 6 reais só para sair, mais 2 reais por quilômetro. Função é isso: você dá um número, os quilômetros, e ela devolve outro, o preço.',
+{t:[['Km','Preço'],['0','6'],['5','#1'],['10','#2']]},[
+['Quanto custa uma entrega de 5 km?',16,'5 vezes 2, mais os 6 fixos.','5 × 2 + 6 = 16 reais.'],
+['E uma de 10 km?',26,'10 vezes 2, mais 6.','10 × 2 + 6 = 26 reais. Dobrou a distância, mas o preço não dobrou, por causa da parte fixa.'],
+['A entrega custou 40 reais. Tirando a parte fixa, sobra quanto?',34,'40 menos 6.','40 − 6 = 34 reais.'],
+['Então, quantos quilômetros foram?',17,'Cada quilômetro custa 2.','34 ÷ 2 = 17 km.']],
+'Função do 1º grau: parte fixa mais um tanto por unidade. O gráfico é uma reta.',
+{ass:NU,e:'O gráfico de uma função do primeiro grau passa pelos pontos (0, 8) e (4, 20). O valor dessa função para x = 10 é',o:['30.','32.','38.','50.','58.'],g:2,
+p:['Multiplicou 10 por 3 e esqueceu a parte fixa, 8.','Parou antes do 10: 3 × 8 + 8 = 32 é o valor para x = 8.','De 0 a 4, subiu 20 − 8 = 12. Cada passo vale 12 ÷ 4 = 3. Então 3 × 10 + 8 = 38.','Fez regra de três com o 20, como se não houvesse parte fixa: 20 × 2,5 = 50.','Usou 5 por passo, que é 20 ÷ 4 = 5. Antes, tire o 8 do começo.'],
+pg:'Fazer regra de três direto só vale quando a reta sai do zero. Aqui ela sai do 8.',dica:'O valor em x = 0 é a parte fixa. Quanto subiu dali até o 4?'});
+
+c('p21q96',2,'lucia',RL,'Função do 2º grau: o ponto mais alto','Joguei uma chave para o Josué lá em cima. Ela subiu, parou e desceu. A curva dela tem nome: parábola.',
+'A altura da chave, em metros, depois de x segundos, é 8 vezes x, menos 2 vezes x ao quadrado. Ela sai do chão em 0 e volta ao chão em 4 segundos.',
+{t:[['Segundos','0','1','2','3','4'],['Altura','0','#1','#3','6','0']]},[
+['Depois de 1 segundo: 8 vezes 1, menos 2 vezes 1. Qual é a altura?',6,'8 menos 2.','8 × 1 − 2 × 1 = 6 metros.'],
+['Ela sai em 0 e volta em 4. Em que segundo está no ponto mais alto?',2,'O topo fica bem no meio do caminho.','O meio entre 0 e 4: 4 ÷ 2 = 2.'],
+['Que altura ela tem nesse momento? 8 vezes 2, menos 2 vezes 4.',8,'2 ao quadrado é 4. Então 16 menos 8.','8 × 2 − 2 × 4 = 8 metros. É a altura máxima.']],
+'O topo da parábola fica no meio das duas raízes. Raiz é onde a função dá zero.',
+{ass:NU,e:'O lucro de uma loja, em reais, na venda de x peças por dia, é dado por L(x) = −x² + 20x − 36. Esse lucro é máximo quando o número de peças vendidas é igual a',o:['2.','18.','20.','10.','64.'],g:3,
+p:['2 é uma das raízes: com 2 peças, o lucro é zero.','18 é a outra raiz. O lucro também é zero.','É a soma das raízes: 2 + 18 = 20. O topo fica na metade.','As raízes são 2 e 18. O meio é 20 ÷ 2 = 10. Pela fórmula, −b dividido por 2a dá o mesmo 10.','64 é o valor do lucro máximo, em reais: 200 − 100 − 36 = 64. A pergunta é o número de peças.'],
+pg:'A banca pergunta “quando” o lucro é máximo, e põe “quanto” ele vale entre as opções.',dica:'O topo está no meio das raízes. Ou use: número do meio, 20, dividido por 2.'});
+
+c('p21q97',2,'josue',RL,'Área e volume','Vou encapar o fundo da caixa e depois enchê-la de botões. O pano se mede de um jeito. O que cabe dentro, de outro.',
+'Um baú tem 2 metros de comprimento, 1 metro de largura e meio metro de altura (0,5). Área é o que cobre. Volume é o que enche. E 1 metro cúbico guarda 1.000 litros.',
+{t:[['Comprimento','Largura','Altura'],['2 m','1 m','0,5 m']]},[
+['Qual é a área do fundo, em metros quadrados?',2,'Comprimento vezes largura.','2 × 1 = 2 metros quadrados.'],
+['Qual é o volume, em metros cúbicos?',1,'A área do fundo vezes a altura: 2 vezes 0,5.','2 × 0,5 = 1 metro cúbico.'],
+['Quantos litros são?',1000,'1 metro cúbico guarda 1.000 litros.','1 × 1.000 = 1.000 litros.']],
+'Área: dois lados multiplicados. Volume: a área do fundo vezes a altura. 1 m³ é 1.000 litros.',
+{ass:FI,e:'Um reservatório em forma de caixa tem 3 m de comprimento, 2 m de largura e 1,5 m de altura. Ele está com 60% da sua capacidade. A quantidade de água, em litros, é igual a',o:['9.','5.400.','9.000.','540.','3.600.'],g:1,
+p:['9 é o volume em metros cúbicos, com o reservatório cheio.','O volume é 3 × 2 × 1,5 = 9 metros cúbicos, ou 9.000 litros. E 9.000 × 0,6 = 5.400.','É a capacidade inteira, em litros. Faltou calcular os 60%.','Errou a passagem para litros. Cada metro cúbico tem 1.000 litros.','É a parte vazia: 40% de 9.000.'],
+pg:'A parte vazia e a capacidade total estão entre as opções. A pergunta é a água que há dentro.',dica:'Volume em metros cúbicos, depois litros, depois a porcentagem.'});
+
+c('p21q98',2,'caique',RL,'Determinante','A prateleira virou uma tabela de números. A Lúcia disse que dá para tirar um número só dela. Parece mágica, mas é um X.',
+'Uma matriz é uma tabela. Na de 2 por 2, o determinante é: multiplica em uma diagonal, multiplica na outra e subtrai.',
+{t:[['','Coluna 1','Coluna 2'],['Linha 1','5','2'],['Linha 2','3','4']]},[
+['Diagonal que desce da esquerda: 5 vezes 4.',20,'5 vezes 4.','5 × 4 = 20.'],
+['A outra diagonal: 2 vezes 3.',6,'2 vezes 3.','2 × 3 = 6.'],
+['Primeira menos segunda. Qual é o determinante?',14,'20 menos 6.','20 − 6 = 14.']],
+'Determinante 2 por 2: diagonal principal menos a outra.',
+{ass:FI,e:'Uma matriz quadrada tem, na primeira linha, os números k e 6 e, na segunda linha, os números 2 e 3. Para que essa matriz não tenha inversa, o valor de k deve ser igual a',o:['4.','0.','1.','9.','12.'],g:0,
+p:['Sem inversa, o determinante é zero: 3k − 12 = 0. Então 3k = 12, e 12 ÷ 3 = 4.','Com k zero, o determinante seria −12, que não é zero. A inversa existiria.','Com k = 1, o determinante seria 3 − 12, que não é zero.','Aqui se somaram os números 6 e 3. O determinante se faz com produtos.','12 é o produto 6 × 2 = 12. Falta dividir por 3.'],
+pg:'Quem precisa ser zero é o determinante, e não o k.',dica:'Matriz sem inversa tem determinante zero. Monte a conta em X com o k.'});
+
+/* ---------- Plantão extra 10 ---------- */
+c('p22q91',1,'luzia',CT,'Folha de pagamento','Todo mundo confunde o que a pessoa recebe com o que ela custa. São três números diferentes. Vamos separar.',
+'Uma empresa tem uma funcionária com salário bruto de 3.000 reais. Dele se descontam 250 de previdência. Por fora, a empresa paga 8% de FGTS e, neste exemplo, 20% de previdência patronal.',
+{t:[['O quê','Reais'],['Salário bruto','3.000'],['Ela recebe','#1'],['FGTS','#2'],['Patronal','#3'],['Custo total','#4']]},[
+['Quanto ela recebe na mão?',2750,'Bruto menos o desconto dela.','3.000 − 250 = 2.750 reais.'],
+['Quanto a empresa deposita de FGTS?',240,'8% de 3.000: 3.000 vezes 0,08.','3.000 × 0,08 = 240 reais. Não sai do salário.'],
+['Quanto a empresa paga de previdência patronal?',600,'20% de 3.000: 3.000 vezes 0,2.','3.000 × 0,2 = 600 reais.'],
+['Qual é a despesa total da empresa?',3840,'Bruto, mais FGTS, mais patronal. O desconto da funcionária já está dentro do bruto.','3.000 + 240 + 600 = 3.840 reais.']],
+'Na mão: bruto menos descontos. Custo da empresa: bruto mais o que ela paga por fora.',
+{ass:FO,e:'O salário bruto dos empregados de uma empresa somou R$ 5.000, dos quais foram descontados R$ 500 de previdência dos próprios empregados. A empresa ainda deve recolher 8% de FGTS e 20% de contribuição patronal, ambos sobre o bruto. A despesa total da empresa com essa folha é de',o:['R$ 4.500.','R$ 5.900.','R$ 6.400.','R$ 6.900.','R$ 5.000.'],g:2,
+p:['É o que os empregados recebem na mão.','Tirou os 500 do bruto. O desconto não diminui a despesa: a empresa paga o bruto todo, só que em dois lugares.','FGTS: 5.000 × 0,08 = 400. Patronal: 5.000 × 0,2 = 1.000. Total: 5.000 + 400 + 1.000 = 6.400.','Somou os 500 de novo. Eles já estão dentro do bruto.','Faltam o FGTS e a contribuição patronal.'],
+pg:'O desconto do empregado é a isca: uns somam, outros subtraem. Ele não muda a despesa.',dica:'Comece pelo bruto. Some só o que a empresa paga por fora.'});
+
+c('p22q92',2,'gilson',CT,'Desconto de títulos','O banco me deu menos do que estava escrito no papel. Fiquei achando que era golpe. Me explica quanto era o certo?',
+'Um título de 10.000 reais vence em 3 meses. O banco adianta o dinheiro e cobra 2% por mês, sobre o valor do título, mais 50 reais de tarifa. Esse é o desconto comercial simples.',
+{t:[['Valor do título','Juros','Tarifa','Entrou no caixa'],['10.000','#2','50','#3']]},[
+['Quanto são os juros de um mês? 2% de 10.000.',200,'10.000 vezes 0,02.','10.000 × 0,02 = 200 reais.'],
+['E de três meses?',600,'200 vezes 3.','200 × 3 = 600 reais.'],
+['Quanto entrou no caixa?',9350,'10.000, menos os juros, menos a tarifa.','10.000 − 600 − 50 = 9.350 reais.'],
+['No fim do 1º mês, quanto dos juros já virou despesa?',200,'Um mês de três. 600 dividido por 3.','600 ÷ 3 = 200 reais. O resto espera o tempo passar.']],
+'Entra o valor do título menos juros e tarifa. Os juros viram despesa mês a mês.',
+{ass:FO,e:'Uma empresa descontou duplicatas de R$ 20.000, com vencimento em 4 meses, à taxa de desconto comercial simples de 1,5% ao mês. O banco cobrou ainda uma tarifa de R$ 100. O valor creditado na conta da empresa foi de',o:['R$ 18.700.','R$ 18.800.','R$ 19.600.','R$ 19.700.','R$ 21.300.'],g:0,
+p:['Juros por mês: 20.000 × 0,015 = 300. Em 4 meses: 300 × 4 = 1.200. Creditado: 20.000 − 1.200 − 100 = 18.700.','Faltou tirar a tarifa.','Contou só um mês de juros, com a tarifa.','Contou só um mês de juros e esqueceu a tarifa.','Somou juros e tarifa. No desconto, o banco tira antes de entregar.'],
+pg:'Esquecer a tarifa e contar um mês só são os dois tropeços, e os dois estão nas opções.',dica:'Juros de um mês, vezes 4. Depois tire tudo o que o banco cobrou.'});
+
+c('p22q93',0,'luzia',CT,'Estoque: o primeiro que entra','Copo de festa é tudo igual, mas cada compra teve um preço. Qual copo saiu primeiro? A regra decide.',
+'A associação comprou 10 caixas de copos por 4 reais cada e, depois, 10 caixas por 6 reais cada. Usou 15 caixas. No PEPS, o Primeiro que Entra é o Primeiro que Sai.',
+{t:[['Compra','Caixas','Preço'],['1ª','10','4'],['2ª','10','6']]},[
+['Saem primeiro as 10 da 1ª compra. Quanto valem?',40,'10 vezes 4.','10 × 4 = 40 reais.'],
+['Faltam 5 caixas, que vêm da 2ª compra. Quanto valem?',30,'5 vezes 6.','5 × 6 = 30 reais.'],
+['Qual é o custo das 15 caixas, pelo PEPS?',70,'Some os dois pedaços.','40 + 30 = 70 reais.'],
+['Pela média, cada caixa custaria 100 ÷ 20 = 5 reais. Quanto custariam as 15?',75,'15 vezes 5.','15 × 5 = 75 reais. Preço subindo: o PEPS dá custo menor e lucro maior.']],
+'PEPS: gaste primeiro as compras antigas. Média: divida tudo por tudo.',
+{ass:LI,e:'Uma loja comprou 20 unidades a R$ 10 e, depois, 30 unidades a R$ 12. Em seguida, vendeu 40 unidades. Pelo método PEPS, o custo das mercadorias vendidas foi de',o:['R$ 400.','R$ 120.','R$ 448.','R$ 480.','R$ 440.'],g:4,
+p:['Usou 10 reais para todas. Só havia 20 unidades a esse preço.','É o que ficou no estoque: 10 × 12 = 120.','É pela média: 560 ÷ 50 = 11,2, e 11,2 × 40 = 448.','Usou 12 reais para todas as 40.','As 20 primeiras: 20 × 10 = 200. As outras 20: 20 × 12 = 240. Total: 200 + 240 = 440.'],
+pg:'O valor pela média está entre as opções. Veja qual método foi pedido.',dica:'Esvazie primeiro a compra mais antiga. Quantas ainda faltam?'});
+
+c('p22q94',2,'gilson',CT,'Conciliação bancária','O livro diz um número. O extrato diz outro. Eu, no meio, sem dormir.',
+'O livro da associação mostra 1.000 reais no banco. O extrato mostra 1.280. Dois motivos: um cheque de 300 que ainda não foi descontado e uma tarifa de 20 que ninguém anotou no livro.',
+{t:[['','Livro','Extrato'],['Saldo','1.000','1.280'],['Ajuste','tarifa de 20','cheque de 300'],['Certo','#1','#2']]},[
+['O livro não sabe da tarifa. Tire a tarifa do livro.',980,'1.000 menos 20.','1.000 − 20 = 980 reais.'],
+['O banco não sabe do cheque. Tire o cheque do extrato.',980,'1.280 menos 300.','1.280 − 300 = 980 reais.'],
+['Os dois agora são…',[['iguais: está conciliado','diferentes: falta dinheiro','impossíveis de comparar'],0],'Compare 980 e 980.','Os dois dão 980. Ninguém tirou nada: um já sabia o que o outro ainda não.']],
+'O que o livro não sabe, corrija no livro. O que o banco não sabe, corrija no extrato.',
+{ass:LI,e:'O extrato bancário de uma empresa mostra saldo de R$ 5.000. Há cheques emitidos e ainda não descontados, no total de R$ 800, e um depósito de R$ 300 que o banco ainda não creditou. O saldo correto é de',o:['R$ 3.900.','R$ 4.500.','R$ 5.300.','R$ 5.500.','R$ 6.100.'],g:1,
+p:['Tirou também o depósito. Ele é dinheiro que vai entrar.','O cheque ainda vai sair, e o depósito ainda vai entrar: 5.000 − 800 + 300 = 4.500.','Só considerou o depósito.','Inverteu os sinais: somou os cheques e tirou o depósito.','Somou os dois. O cheque vai diminuir o saldo do banco.'],
+pg:'Os sinais trocados dão um número bonito, e ele está entre as opções.',dica:'Quando o cheque for descontado, o banco terá mais ou menos? E quando o depósito cair?'});
+
+c('p22q95',2,'luzia',CT,'O imposto que passa pela loja','Na compra veio imposto dentro do preço. Na venda, também. A loja só entrega ao governo a diferença. Olhe.',
+'Uma loja comprou mercadoria por 1.000 reais e vendeu tudo por 2.000. Neste exemplo, o ICMS é de 18%, já dentro dos dois preços, e a loja pode recuperar o da compra.',
+{t:[['','Compra','Venda'],['Preço','1.000','2.000'],['ICMS','#1','#2']]},[
+['Quanto de ICMS havia na compra? 18% de 1.000.',180,'1.000 vezes 0,18.','1.000 × 0,18 = 180 reais. É um direito: ICMS a recuperar.'],
+['E na venda? 18% de 2.000.',360,'2.000 vezes 0,18.','2.000 × 0,18 = 360 reais. É o que a venda deve ao governo.'],
+['Quanto a loja recolhe?',180,'O da venda menos o da compra.','360 − 180 = 180 reais.'],
+['Qual foi o custo da mercadoria, sem o imposto recuperável?',820,'1.000 menos o imposto que volta.','1.000 − 180 = 820 reais.'],
+['Venda sem o imposto, menos o custo. Qual é o lucro bruto?',820,'Venda líquida: 2.000 menos 360 dá 1.640. Agora tire 820.','1.640 − 820 = 820 reais.']],
+'Imposto recuperável não é custo. A loja paga o da venda menos o da compra.',
+{ass:FO,e:'Uma loja comprou mercadorias por R$ 5.000 e vendeu todas por R$ 8.000, com ICMS de 18% incluído nos dois valores e recuperável na compra. O valor do ICMS a recolher é de',o:['R$ 1.440.','R$ 900.','R$ 2.340.','R$ 540.','R$ 3.000.'],g:3,
+p:['É só o imposto da venda. Falta descontar o da compra.','É só o imposto da compra.','Somou os dois. O da compra abate o da venda.','Venda: 8.000 × 0,18 = 1.440. Compra: 5.000 × 0,18 = 900. A recolher: 1.440 − 900 = 540.','É a diferença entre os preços, sem calcular o imposto.'],
+pg:'O imposto da venda sozinho é a opção mais tentadora. “A recolher” pede a diferença.',dica:'Calcule o imposto de cada nota. Um é dívida e o outro é direito.'});
+
+c('p22q96',2,'gilson',CT,'Curto e longo prazo','O caminhão tem mais prestação do que roda. No balanço, onde é que eu ponho tanta parcela?',
+'Em 31 de dezembro, a associação deve 60 parcelas de 500 reais. A primeira vence em janeiro. O que vence até o fim do ano seguinte é curto prazo, o passivo circulante. O resto é longo prazo.',
+{t:[['Parte','Parcelas','Reais'],['Curto prazo','12','#2'],['Longo prazo','#3','#4'],['Total','60','#1']]},[
+['Qual é a dívida toda?',30000,'60 vezes 500.','60 × 500 = 30.000 reais.'],
+['Doze parcelas vencem no ano seguinte. Quanto é?',6000,'12 vezes 500.','12 × 500 = 6.000 reais.'],
+['Quantas parcelas ficam para depois?',48,'60 menos 12.','60 − 12 = 48 parcelas.'],
+['E quanto elas somam?',24000,'48 vezes 500. Ou o total menos o curto prazo.','30.000 − 6.000 = 24.000 reais.']],
+'Vence até o fim do próximo exercício: circulante. Depois: não circulante.',
+{ass:FO,e:'Em 31 de dezembro de um ano, uma empresa devia 36 parcelas mensais de R$ 1.000. A primeira venceria em janeiro seguinte. Desconsiderados os juros, o valor a ser apresentado no passivo não circulante nessa data era de',o:['R$ 1.000.','R$ 12.000.','R$ 24.000.','R$ 35.000.','R$ 36.000.'],g:2,
+p:['É uma parcela só.','É a parte de curto prazo: as 12 parcelas do ano seguinte.','São 36 − 12 = 24 parcelas depois do ano seguinte: 24 × 1.000 = 24.000.','Tirou só a parcela de janeiro. O curto prazo vai até o fim do ano seguinte.','É a dívida toda. Uma parte dela é de curto prazo.'],
+pg:'“Não circulante” é o longo prazo. O valor do curto prazo está entre as opções para quem ler depressa.',dica:'Separe as parcelas do ano que vem. O que sobra é a resposta.'});
 })();
 </script>
 <script>/* Plantão 1: Primeiro dia. Cada cena é uma função. j = motor da história.
@@ -4714,6 +5332,293 @@ async j=>{
  j.fim('As luzes da feira continuam acesas. A pesquisa nova está presa no poste, com o nome de Igor embaixo.');
 }]};
 </script>
+<script>/* Extra 9: A caixa de botões (Raciocínio Lógico). Fora da história dos doze. As contas p21q91 a p21q98 ficam em contas.js. */
+PLANTOES[21]={n:21,extra:1,nome:'A caixa de botões',questoes:Array.from({length:12},(x,i)=>'p21q'+(i+1)),
+resumo:'Sumiu do armarinho uma caixa de botões antigos. Três pessoas têm certeza de quem foi. Certeza não é prova.',
+mudou:m=>[{lista:'Valdemar pendurou uma lista na parede: o que guardou, onde e em que dia. Josué confere com ele.',filha:'Valdemar ligou para a filha. Ela vem aos sábados e arruma as prateleiras com ele.'}[m.valdemar]||''].filter(Boolean),
+fontes:[{caso:'A caixa de botões',rot:'comum',txt:'Muita coisa dada como furtada aparece guardada em outro lugar. A loja, a caixa e as pessoas são inventadas.'}],
+cenas:[
+async j=>{
+ await j.lugar('delegacia','manha','09:20');
+ j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('valdemar',2.5,8.1,90);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('Plantão extra 9','A caixa de botões','Balcão da delegacia. Nove e vinte.');
+ await j.fala('valdemar','Levaram a caixa de botões da minha mulher. Botão de madrepérola. Ela juntou por quarenta anos.');
+ await j.fala('valdemar','E eu sei quem foi. O Josué ainda tem a chave. Quem tem chave entra. Logo, foi ele.');
+ await j.narra('Não é a primeira vez que ele chega com esse nome. Caíque para de escrever no “logo”.');
+ await j.q('p21q1',{ok:async()=>{await j.fala('caique','Então eu posso perguntar se o “logo” dele tem trilho.');},x:async()=>{await j.fala('otavio','Uma coisa é a frase ser verdadeira. Outra é uma frase puxar a outra.');}});
+ await j.fala('valdemar','E a porta está arranhada! Se arrombam, a porta fica arranhada. Então, arrombaram.');
+ await j.q('p21q2',{ok:async()=>{await j.fala('valdemar','É… O carrinho de entrega também bate nela.');},x:async()=>{await j.fala('caique','O carrinho de entrega também arranha porta. Eu mesmo já arranhei uma.');}});
+ j.decide('Não escrevi o nome de Josué como suspeito só porque ele tinha a chave.');
+},
+async j=>{
+ await j.lugar('loja','manha','10:30');
+ j.poe('eu',5.5,7.2,180);j.poe('caique',6.6,7.3,180);j.poe('valdemar',7.4,1.6,0);j.poe('josue',3,3.4,140);
+ await j.titulo('10:30','O armarinho','Fitas, linhas e muitas prateleiras');
+ await j.fala('josue','Trabalhei aqui três anos. Tenho a chave porque ele nunca pediu de volta. Pode levar.');
+ await j.explora('Olhe a loja antes de ouvir mais palpites',[
+  {id:'cad',em:[8.4,2.9],alt:1.2,rot:'Caderno de vendas',faz:async()=>{await j.narra('O caderno está em dia. Nenhum recibo de botões de madrepérola, em mês nenhum.');j.pista('Sem recibo','A caixa não aparece em nenhuma venda.');j.ef({prova:4});}},
+  {id:'jos',npc:'josue',rot:'Josué',faz:async()=>{await j.fala('josue','Mais gente tem chave: eu, o entregador, a moça da limpeza. E ele troca tudo de lugar quando fica com saudade.');j.pista('Trocar de lugar','Valdemar muda as caixas de prateleira.');j.ef({prova:4});}}]);
+ await j.fala('caique','Ele anota toda venda. Se tivesse vendido sem lembrar, estaria no caderno.');
+ await j.q('p21q3',{ok:async()=>{await j.fala('caique','Então vendida ela não foi. Uma porta a menos.');}});
+ await j.fala('valdemar','Aprendiz com chave, gente da travessa com chave… Para mim, foi um aprendiz da travessa.');
+ await j.q('p21q5',{x:async()=>{await j.narra('Você desenha três rodas no verso de um papel de embrulho. Duas delas não precisam se tocar.');}});
+ await j.fala('caique','Ele acha que uma chave abre a loja inteira. É assim?');
+ await j.q('p21q7',{ok:async()=>{await j.fala('josue','Cada armário tem a sua. Chave que abre tudo, só a dele.');}});
+},
+async j=>{
+ await j.lugar('loja','tarde','14:00');
+ j.poe('eu',5.5,7.2,180);j.poe('caique',6.6,7.3,180);j.poe('valdemar',7.4,1.6,0);j.poe('lucia',3,3.4,140);
+ await j.titulo('14:00','Três vizinhos','Lúcia trouxe papel quadriculado');
+ await j.fala('lucia','Perguntei na rua. Um diz que alguém viu a caixa sair. Eu perguntei a todos. E então?');
+ await j.q('p21q6',{ok:async()=>{await j.fala('lucia','Nenhuma viu. Cinco pessoas, cinco “ouvi dizer”.');}});
+ await j.fala('caique','Dá para escrever isso em símbolo? Já vi na prova e pulei.');
+ await j.q('p21q8',{x:async()=>{await j.fala('lucia','Leia em voz alta. Símbolo é só uma frase com pressa.');}});
+ await j.fala('lucia','Agora meça comigo. A planta da loja está aqui, e as prateleiras têm números.');
+ await j.q('p21q12',{});
+ await j.q('p21q9',{ok:async()=>{await j.fala('valdemar','Um terço! É a parte da loja que eu ainda não olhei.');}});
+ j.pista('Ninguém viu','Nenhum vizinho viu a caixa sair da loja.');
+},
+async j=>{
+ await j.lugar('loja','tarde','16:10');
+ j.poe('eu',5.5,7.2,180);j.poe('caique',6.6,7.3,180);j.poe('valdemar',7.4,1.6,0);j.poe('josue',3,3.4,140);
+ await j.titulo('16:10','A prateleira do alto','Falta um terço da loja');
+ await j.fala('josue','Os armários eu já abri, um por um. No depósito também não está.');
+ await j.q('p21q4',{ok:async()=>{await j.narra('Todos olham para cima ao mesmo tempo.');},x:async()=>{await j.fala('josue','Se não está no depósito, está na prateleira. E prateleira alta, só ele mexe.');}});
+ await j.fala('caique','Cada linha da prateleira é uma linha da tabela, e cada coluna é uma cor. Que loja organizada!');
+ await j.q('p21q11',{});
+ await j.fala('caique','A escada aguenta menos de um tanto de peso. Deixa eu fazer a conta antes de subir.');
+ await j.q('p21q10',{x:async()=>{await j.fala('josue','Teste com zero, rapaz. Zero ninguém erra.');}});
+ await j.narra('Josué sobe. Atrás de um rolo de fita azul, uma caixa de lata. Em cima, um papel com a letra de Valdemar: “Aqui não esqueço”.');
+ j.pista('A caixa','Na prateleira mais alta, com um bilhete do próprio Valdemar.');
+ await j.humana('valdemar','Valdemar segura o bilhete. Reconhece a letra. Não se lembra de ter escrito.','O que você diz?',[
+  {t:'Vamos fazer uma lista na parede? O que guardou e onde.',ef:{conf:5},m:'lista',d:'Sugeri a Valdemar uma lista na parede, feita com Josué.',faz:async()=>{await j.fala('josue','Eu passo aqui às sextas e confiro com o senhor. E a chave, quer de volta?');await j.fala('valdemar','Não. Fique com ela.');}},
+  {t:'Tem alguém da família com quem o senhor queira falar?',ef:{conf:5},m:'filha',d:'Perguntei a Valdemar se queria falar com alguém da família.',faz:async()=>{await j.fala('valdemar','A minha filha. Ela diz que eu ando esquecido. Eu digo que é ela que liga pouco.');}}],'valdemar');
+ await j.fala('valdemar','Josué, eu falei o seu nome na delegacia. De novo.');
+ await j.fala('josue','Eu soube. Da próxima vez que sumir alguma coisa, o senhor me liga antes.');
+ j.fim('A caixa nunca saiu da loja. Os botões estão na vitrine, com o nome da mulher de Valdemar.');
+}]};
+</script>
+<script>/* Extra 10: A folha que falta (Contabilidade). Fora da história dos doze. As contas p22q91 a p22q96 ficam em contas.js. */
+PLANTOES[22]={n:22,extra:1,nome:'A folha que falta',questoes:Array.from({length:13},(x,i)=>'p22q'+(i+1)),
+resumo:'No livro da associação dos feirantes, a página 41 é seguida pela 43. Metade da feira já escolheu um culpado.',
+mudou:m=>[{mural:'As contas da associação agora ficam no mural, todo dia 5. Gilson é quem prega o papel.',aula:'Luzia ensina os feirantes a ler o livro, às segundas. Gilson senta na primeira fila.'}[m.gilson]||''].filter(Boolean),
+fontes:[{caso:'A folha que falta',rot:'comum',txt:'Livro mal explicado gera suspeita, mesmo sem desvio. A associação, os números e as pessoas são inventados.'}],
+cenas:[
+async j=>{
+ await j.lugar('delegacia','manha','08:40');
+ j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('joana',2.5,8.1,90);j.poe('gilson',3,9.6,70);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('Plantão extra 10','A folha que falta','Balcão da delegacia. Oito e quarenta.');
+ await j.fala('joana','O livro da associação pula da página 41 para a 43. A 42 é a do mês da festa. E o presidente é ele.');
+ await j.fala('gilson','Eu nem sabia que tinha número na página!');
+ await j.narra('O livro é de capa dura, com as pontas gastas. Cheira a café.');
+ await j.q('p22q3',{ok:async()=>{await j.fala('otavio','É o Diário. Dia após dia. Por isso um dia que falta chama atenção.');}});
+ await j.fala('joana','Alguém arrancou. Para esconder um erro. Ou coisa pior.');
+ await j.q('p22q5',{x:async()=>{await j.fala('otavio','Em livro contábil, errar pode. Apagar, não.');}});
+ j.decide('Pedi o livro inteiro para exame antes de falar em desvio.');
+ j.pista('O livro','Da página 41, passa para a 43.');
+},
+async j=>{
+ await j.lugar('delegacia','manha','10:00');
+ j.poe('eu',9,3.2,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('luzia',7.4,2.5,50);j.poe('caique',10.8,3,-140);j.poe('gilson',1.3,10,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('10:00','Luzia lê o livro','Mesa de Otávio');
+ await j.fala('luzia','Depois do caderno da padaria, fui estudar contabilidade. Posso olhar?');
+ await j.fala('luzia','Primeiro, a lista de contas que eles usam. Sem ela, a gente lê o livro no escuro.');
+ await j.q('p22q1',{});
+ await j.fala('caique','Dá para refazer a página 42 por outro caminho? Pelo outro livro?');
+ await j.q('p22q4',{ok:async()=>{await j.fala('luzia','Isso! O que falta na data aparece na conta. São dois caminhos para o mesmo lugar.');},x:async()=>{await j.fala('luzia','O Razão. O que falta na data aparece na conta.');}});
+ await j.narra('No Razão, a conta Mesas tem uma entrada de mil reais no mês da festa.');
+ await j.q('p22q6',{ok:async()=>{await j.fala('luzia','Mil de um lado, quatrocentos e seiscentos do outro. Empatou.');}});
+ await j.fala('caique','E por que as vendas da festa não aparecem mais neste ano?');
+ await j.q('p22q2',{});
+ j.pista('O outro caminho','O Razão mostra a compra de mesas feita no mês da página 42.');
+},
+async j=>{
+ await j.lugar('feira','tarde','14:20');
+ j.poe('eu',-3.4,2.8,-160);j.poe('joana',-2.2,1.2,30);j.poe('luzia',-6.4,3,120);j.poe('gilson',2.6,1.9,180);j.poe('fig2',4.4,3,-160);
+ await j.titulo('14:20','Conta por conta','A barraca da associação');
+ await j.fala('joana','E o salário da moça da limpeza? Ela recebe menos do que está no livro. Para onde vai o resto?');
+ await j.q('p22q7',{ok:async()=>{await j.fala('luzia','O resto foi para a previdência dela. Está aqui o comprovante.');}});
+ await j.q('p22q8',{x:async()=>{await j.fala('luzia','O FGTS não sai do bolso dela. Sai da associação.');}});
+ await j.explora('Procure o que ainda não bate',[
+  {id:'ext',em:[-5.5,1],alt:1.3,rot:'Pasta do banco',faz:async()=>{await j.narra('O extrato tem 300 reais a mais que o livro. No canhoto, um cheque de 300 para o eletricista.');j.pista('O cheque do eletricista','Emitido no dia 30. Ainda não foi descontado.');j.ef({prova:4});}},
+  {id:'gil',npc:'gilson',rot:'Gilson',faz:async()=>{await j.fala('gilson','Eu levo o livro para casa, para entender. Leio na cozinha, tomando café. Não entendo nada.');j.pista('O café','Gilson lê o livro na cozinha.');j.ef({prova:4});}}]);
+ await j.q('p22q13',{ok:async()=>{await j.fala('joana','Então o banco não está errado. E ele também não.');}});
+ await j.fala('joana','E a venda da festa? O livro diz um valor em cima e outro embaixo.');
+ await j.q('p22q11',{});
+},
+async j=>{
+ await j.lugar('delegacia','tarde','16:30');
+ j.poe('eu',9,6.4,180);j.poe('naira',8,8.4,150);j.poe('luzia',10.4,7.6,-150);j.poe('gilson',12.4,10.2,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('16:30','A folha','Bancada de Naira');
+ await j.fala('gilson','Para pagar o palco, eu troquei uns papéis no banco. Peguei o dinheiro antes. Isso é crime?');
+ await j.q('p22q9',{ok:async()=>{await j.fala('luzia','Não é crime. É só caro. E está anotado.');}});
+ await j.q('p22q10',{});
+ await j.fala('gilson','E o caminhão da associação? Vou pagar por cinco anos.');
+ await j.q('p22q12',{x:async()=>{await j.fala('luzia','O que vence no ano que vem fica de um lado. O resto espera do outro.');}});
+ await j.narra('Naira passa o livro por cima da luz. A página 41 é mais grossa que as outras.');
+ await j.fala('naira','Duas folhas coladas. O cheiro é de café com açúcar.');
+ await j.narra('Com vapor e paciência, a folha se abre. No canto, o número 42. Nada riscado, nada faltando.');
+ j.pista('A página 42','Estava colada na 41, com café. Os números batem com o Razão.');
+ j.decide(j.certa('p22q4','p22q6')?'Refiz a página pelo Razão antes de ela aparecer.':'A página 42 apareceu inteira, colada na 41.');
+ await j.humana('gilson','Gilson olha a mancha de café. A feira inteira ainda acha que ele roubou.','O que você sugere?',[
+  {t:'Ponha as contas no mural, todo mês, para qualquer um ler.',ef:{conf:5,leg:2},m:'mural',d:'Sugeri a Gilson publicar as contas no mural da feira.',faz:async()=>{await j.fala('gilson','Com letra grande. E longe do café.');}},
+  {t:'Peça a Luzia que ensine a turma a ler o livro.',ef:{conf:5},m:'aula',d:'Sugeri que Luzia ensinasse os feirantes a ler o livro.',faz:async()=>{await j.fala('luzia','Às segundas, que a feira é fraca. Eu levo o bolo.');}}],'gilson');
+ await j.narra('Joana está na porta. Ouviu tudo.');
+ await j.fala('joana','Gilson, eu falei alto que foi você. Amanhã eu falo alto que não foi.');
+ j.fim('A página 42 nunca saiu do livro. As contas da associação estão certas, e a capa agora é de plástico.');
+}]};
+</script>
+<script>/* Extra 11: O livro de Seu Nestor (Informática). Fora da história dos doze. */
+PLANTOES[23]={n:23,extra:1,nome:'O livro de Seu Nestor',questoes:Array.from({length:15},(x,i)=>'p23q'+(i+1)),
+resumo:'Seu Nestor escreveu as histórias da rua por três anos. Hoje o computador engoliu o livro. O lançamento é às sete.',
+mudou:m=>[{ler:'Seu Nestor leu a primeira página em voz alta. A voz falhou só no nome da rua.',igor:'Igor leu a primeira página. Seu Nestor mexia os lábios junto, sem som.'}[m.nestor]||''].filter(Boolean),
+fontes:[{caso:'O livro de Seu Nestor',rot:'comum',txt:'Muita gente acha que perdeu um arquivo que só mudou de pasta. Seu Nestor, o livro e a rua são inventados.'}],
+cenas:[
+async j=>{
+ await j.lugar('delegacia','manha','09:10');
+ j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('nestor',2.5,8.1,90);j.poe('igor',3,9.6,70);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('Plantão extra 11','O livro de Seu Nestor','Balcão da delegacia. Nove e dez.');
+ await j.fala('nestor','Quero registrar um furto. O computador levou o meu livro. Três anos de trabalho.');
+ await j.fala('igor','Seu Nestor, computador não leva. Às vezes a gente é que manda embora sem querer.');
+ await j.narra('Nestor põe um computador velho no balcão, embrulhado numa toalha de mesa.');
+ await j.q('p23q1',{ok:async()=>{await j.fala('nestor','Então eu apertei uma tecla a mais. Aí ele não perguntou de novo.');},x:async()=>{await j.fala('igor','O Shift pula a Lixeira. Mas pode haver cópia em outro lugar.');}});
+ await j.fala('igor','O senhor usava o editor pelo navegador, lembra? Eu mesmo mostrei.');
+ await j.q('p23q14',{ok:async()=>{await j.fala('igor','Então a cópia mora no serviço, e não só aqui.');}});
+ j.decide('Não registrei furto antes de procurar o arquivo.');
+ j.pista('Uma cópia na nuvem','Nestor escrevia pelo navegador. Pode haver uma versão guardada no serviço.');
+},
+async j=>{
+ await j.lugar('delegacia','manha','10:00');
+ j.poe('eu',9,6.4,180);j.poe('igor',8,8.4,150);j.poe('nestor',10.4,7.6,-150);j.poe('caique',12.4,10.2,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('10:00','O arquivo voltou','Mas voltou bagunçado');
+ await j.narra('O livro está lá, inteiro. Mas as letras são minúsculas, e a tela parece de outro tamanho.');
+ await j.q('p23q2',{ok:async()=>{await j.fala('nestor','Agora eu enxergo. Antes parecia bula de remédio.');}});
+ await j.fala('nestor','Eu fiz os títulos em letra bem grande. E o índice não aparece de jeito nenhum.');
+ await j.q('p23q3',{x:async()=>{await j.fala('igor','Para o senhor, é título. Para o Word, é só uma frase que grita.');}});
+ await j.fala('caique','E o nome da rua está em cima da capa. Capa não leva cabeçalho, leva?');
+ await j.q('p23q4',{});
+ await j.fala('nestor','No fim há uma tabela com os moradores antigos. Três folhas. Na segunda, eu já não sei qual coluna é qual.');
+ await j.q('p23q5',{ok:async()=>{await j.fala('nestor','Ah! Agora cada folha se apresenta sozinha.');}});
+ j.pista('O livro','Recuperado, com sumário, capa limpa e tabela legível.');
+},
+async j=>{
+ await j.lugar('delegacia','tarde','13:30');
+ j.poe('eu',9,3.2,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('lucia',7.4,2.5,50);j.poe('caique',10.8,3,-140);j.poe('nestor',1.3,10,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('13:30','A lista de convidados','Uma planilha de duzentas linhas');
+ await j.fala('lucia','A rua mudou de nome, e a lista tem o nome velho em duzentas linhas. Eu não vou digitar tudo.');
+ await j.q('p23q6',{ok:async()=>{await j.fala('lucia','Rua do Farol. Duzentas vezes, em um segundo.');}});
+ await j.fala('caique','Eu pus em ordem alfabética! Só que agora Dona Zuleide tem o telefone do padeiro.');
+ await j.q('p23q8',{x:async()=>{await j.fala('otavio','Ctrl + Z, rapaz. Depois ordene as duas colunas juntas.');}});
+ await j.q('p23q7',{ok:async()=>{await j.fala('lucia','Três reais o exemplar. Ele quase doou o livro.');}});
+ await j.fala('otavio','Os meses estão em pé. Na folha, só cabem deitados.');
+ await j.q('p23q9',{});
+ await j.fala('lucia','Fiz uma pesquisa com os leitores: conto, crônica, poesia e receita.');
+ await j.q('p23q10',{ok:async()=>{await j.fala('nestor','Receita ganhou? Eu escrevi um livro inteiro, e a receita ganhou?');}});
+ j.pista('A lista','Duzentos convidados, cada um com o telefone certo.');
+},
+async j=>{
+ await j.lugar('delegacia','tarde','16:00');
+ j.poe('eu',9,6.4,180);j.poe('igor',8,8.4,150);j.poe('nestor',10.4,7.6,-150);j.poe('naira',12.4,10.2,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('16:00','Quarenta slides','Três horas para o lançamento');
+ await j.fala('igor','Falta pôr o farol no canto de todos os slides. São quarenta. Vou começar pelo primeiro.');
+ await j.q('p23q11',{ok:async()=>{await j.fala('igor','Um só. Eu ia fazer quarenta.');},x:async()=>{await j.fala('naira','Existe um slide que manda nos outros. Procure por ele.');}});
+ await j.fala('nestor','A história do circo tem de vir antes da enchente. Está ao contrário.');
+ await j.q('p23q12',{});
+ await j.fala('igor','Usei o computador daqui em janela anônima, para não deixar rastro. Ninguém fica sabendo, não é?');
+ await j.q('p23q13',{ok:async()=>{await j.fala('naira','A rede sabe. E a foto do circo ficou na pasta Downloads.');}});
+ await j.fala('otavio','E a página dos avisos internos não abre na casa dele. Nem deve.');
+ await j.q('p23q15',{});
+ j.decide(j.certa('p23q1','p23q14')?'Achei a cópia do livro pensando em onde ele tinha sido escrito.':'O livro estava guardado no serviço em que foi escrito.');
+},
+async j=>{
+ await j.lugar('praca','noite','19:00',{seco:1});
+ j.poe('eu',-1.6,3.4,-140);j.poe('igor',-.4,3.6,-150);j.poe('nestor',-3,1.2,40);j.poe('lucia',-2.8,3.9,120);j.poe('zuleide',.2,2.7,-110);j.poe('beto',.9,3.9,-110);
+ await j.titulo('19:00','O lançamento','Praça da Maré Alta');
+ await j.narra('Um lençol esticado entre dois postes. Cadeiras de três casas diferentes. O farol aparece no canto de cada imagem.');
+ await j.humana('nestor','Chegou a hora de ler a primeira página. Nestor segura o livro com as duas mãos, e elas tremem.','O que você diz?',[
+  {t:'Leia no seu tempo. Ninguém tem pressa.',ef:{conf:5},m:'ler',d:'Disse a Seu Nestor que lesse no tempo dele.',faz:async()=>{await j.narra('Ele tira os óculos, limpa, põe de novo. E lê.');}},
+  {t:'Quer que Igor leia por você?',ef:{conf:5},m:'igor',d:'Ofereci que Igor lesse a primeira página.',faz:async()=>{await j.narra('Nestor entrega o livro ao rapaz e fica de pé ao lado dele.');}}],'nestor');
+ await j.fala('zuleide','A minha tapioca está na página doze! E ele escreveu que é pouca.');
+ await j.fala('nestor','Escrevi que acaba cedo. É elogio.');
+ j.fim('O livro nunca foi furtado. Há uma cópia na nuvem, uma no pendrive e duzentas nas casas da rua.');
+}]};
+</script>
+<script>/* Extra 12: De volta ao balcão (Legislação Estadual). Fora da história dos doze. */
+PLANTOES[24]={n:24,extra:1,nome:'De volta ao balcão',questoes:Array.from({length:14},(x,i)=>'p24q'+(i+1)),
+resumo:'Nilza foi demitida de uma escola estadual há quatro anos, por um erro que não era dela. A Justiça mandou que voltasse.',
+mudou:m=>[{chave:'Nilza entrou na escola sozinha, pela porta da frente. O molho de chaves ainda era o mesmo.',junto:'Lúcia esperou Nilza no portão. As duas entraram conversando, como se fosse segunda-feira.'}[m.nilza]||''].filter(Boolean),
+fontes:[{caso:'De volta ao balcão',rot:'comum',txt:'A lei prevê a volta de quem foi demitido ilegalmente. A escola, o processo e as pessoas são inventados.'}],
+cenas:[
+async j=>{
+ await j.lugar('delegacia','manha','08:20');
+ j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('nilza',2.5,8.1,90);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('Plantão extra 12','De volta ao balcão','Balcão da delegacia. Oito e vinte.');
+ await j.fala('nilza','Preciso da cópia de um boletim antigo. É a folha que faltava para eu voltar a trabalhar.');
+ await j.narra('Ela põe no balcão uma pasta azul, com elástico. Na etiqueta, a letra é caprichada: “Meu cargo”.');
+ await j.fala('nilza','Sumiu dinheiro da merenda. Eu tinha a chave. Me demitiram em três semanas. Era erro de anotação de outra pessoa.');
+ await j.q('p24q7',{ok:async()=>{await j.fala('nilza','Reintegração. Eu treinei falar essa palavra no espelho.');},x:async()=>{await j.fala('otavio','Demissão ilegal, a volta se chama reintegração. E ela recebe o que deixou de ganhar.');}});
+ await j.fala('caique','E quem demite? O diretor da escola pode?');
+ await j.q('p24q11',{});
+ j.pista('A decisão','A Justiça declarou ilegal a demissão de Nilza.');
+ j.decide('Mandei procurar o boletim antigo de Nilza.');
+},
+async j=>{
+ await j.lugar('delegacia','manha','09:30');
+ j.poe('eu',9,3.2,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('nilza',7.4,2.5,50);j.poe('caique',10.8,3,-140);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('09:30','O estatuto','Mesa de Otávio');
+ await j.fala('nilza','Tem um rapaz no meu lugar. Ele é bom. Os meninos gostam dele. O que vai acontecer com ele?');
+ await j.q('p24q8',{ok:async()=>{await j.fala('nilza','Então ele volta para onde estava. Ainda bem que não é castigo.');}});
+ await j.fala('caique','Se eu passar no concurso do Estado, quanto tempo tenho para assumir?');
+ await j.q('p24q9',{x:async()=>{await j.fala('otavio','São dois prazos, um depois do outro. E não use o relógio da lei federal.');}});
+ await j.fala('caique','E depois disso eu já sou estável?');
+ await j.q('p24q10',{ok:async()=>{await j.fala('otavio','Três anos chegando na hora. No seu caso, eu começaria a treinar hoje.');}});
+ await j.fala('nilza','O colega que errou a anotação trabalhava em dois lugares. Nem sabia que era proibido. Vivia com sono.');
+ await j.q('p24q12',{});
+ j.pista('O colega','Acumulava dois cargos e errou a anotação da merenda.');
+},
+async j=>{
+ await j.lugar('delegacia','manha','11:00');
+ j.poe('eu',15.2,3,180);j.poe('caique',13.8,3.2,140);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('nilza',1.3,10,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('11:00','Sala da delegada','Iracema interrompe a papelada');
+ await j.fala('iracema','Enquanto acham o boletim, vamos ver se vocês sabem em que casa trabalham.');
+ await j.q('p24q1',{x:async()=>{await j.fala('iracema','A lista cresceu neste ano. Livro velho não conta isso.');}});
+ await j.fala('caique','E quem manda em todas as delegacias?');
+ await j.q('p24q2',{ok:async()=>{await j.fala('iracema','Último nível. Eu ainda estou no meio da escada.');}});
+ await j.fala('caique','Um dia eu quero ser delegado. Ou agente. Ou os dois.');
+ await j.q('p24q5',{});
+ await j.fala('iracema','Já quiseram me mudar de cidade por telefone, uma vez. Pedi por escrito.');
+ await j.q('p24q6',{ok:async()=>{await j.fala('iracema','Nunca escreveram. E eu continuo aqui.');}});
+ j.decide(j.certa('p24q1','p24q2')?'Expliquei a Caíque quem é quem na segurança do Estado.':'Reli a lista dos órgãos de segurança, com as mudanças de 2026.');
+},
+async j=>{
+ await j.lugar('delegacia','tarde','14:00');
+ j.poe('eu',9,6.4,180);j.poe('naira',8,8.4,150);j.poe('jurandir',10.4,7.6,-150);j.poe('caique',12.4,10.2,180);j.poe('nilza',1.3,10,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
+ await j.titulo('14:00','O arquivo morto','Caixas até o teto');
+ await j.explora('Procure o boletim de quatro anos atrás',[
+  {id:'nai',npc:'naira',rot:'Naira',faz:async()=>{await j.fala('naira','Aqui está o laudo da época. A letra do caderno da merenda não é a de Nilza. Alguém leu isto?');j.pista('O laudo','A letra do caderno não é a de Nilza.');j.ef({prova:4});}},
+  {id:'jur',npc:'jurandir',rot:'Jurandir',faz:async()=>{await j.fala('jurandir','Achei! Estava na caixa de “Feira”, porque o ano era o mesmo. Boletim, número e data.');j.pista('O boletim','Estava guardado na caixa errada.');j.ef({prova:4});}}]);
+ await j.fala('naira','Naquele tempo pediram que eu “amaciasse” o laudo. Eu respondi com a Constituição do Estado.');
+ await j.q('p24q3',{ok:async()=>{await j.fala('naira','Independência técnica e científica. Emoldurei e pus na parede.');}});
+ await j.fala('jurandir','A escola vive pedindo guarda no portão. O prefeito diz que não é obrigado.');
+ await j.q('p24q4',{x:async()=>{await j.fala('jurandir','O verbo é “poderão”. Prefeito adora esse verbo.');}});
+ await j.fala('caique','O senhor nunca quis abrir uma lojinha nas horas vagas?');
+ await j.q('p24q13',{ok:async()=>{await j.fala('jurandir','Hora vaga? Nunca me apresentaram.');}});
+ await j.fala('caique','E como se sobe na carreira?');
+ await j.q('p24q14',{ok:async()=>{await j.fala('jurandir','Porta por porta, depois a escada. Estou no corredor há um bom tempo.');}});
+},
+async j=>{
+ await j.lugar('travessa','tarde','16:30',{seco:1});
+ j.poe('eu',1.8,3.6,-150);j.poe('nilza',-.4,2.4,60);j.poe('lucia',-3.4,2.4,60);j.poe('caique',4.4,3.4,-100);
+ await j.titulo('16:30','A caminho da escola','A pasta azul está completa');
+ await j.narra('Você entrega a cópia. Nilza confere o número, a data e o nome dela. Confere de novo.');
+ await j.fala('lucia','A sala dos professores guardou a sua caneca. Ninguém teve coragem de usar.');
+ await j.humana('nilza','Nilza está pronta para ir. Mas não sai do lugar.','O que você diz?',[
+  {t:'O cargo sempre foi seu. Pode entrar pela porta da frente.',ef:{conf:5},m:'chave',d:'Lembrei a Nilza que o cargo sempre foi dela.',faz:async()=>{await j.fala('nilza','Eu ainda tenho a chave. Nunca pediram de volta.');}},
+  {t:'Quer que Lúcia vá com você?',ef:{conf:5},m:'junto',d:'Perguntei se Nilza queria companhia até a escola.',faz:async()=>{await j.fala('nilza','Quero. Só até o portão. Está bem, até a caneca.');}}],'nilza');
+ await j.narra('No fim da travessa toca um sinal. É a hora da merenda.');
+ j.fim('Nilza voltou ao cargo por reintegração. Na pasta azul, a última folha é a cópia do boletim.');
+}]};
+</script>
 <script>/* Cidade: lugares e missões. Cada missão é um caso curto, com duas questões. Pessoas e fatos inventados. */
 window.LUGARES={
 delegacia:{nome:'Delegacia',cor:'#0f4a54',m:[36,36,28,59],luz:'manha',eu:[4.6,8.6,-120],gente:[['otavio',9,.95,0,1],['iracema',15.2,.95,0,1],['jurandir',13,7.85,0,1],['naira',15.7,12.9,90],['caique',4.9,9.4,-90]]},
@@ -5028,7 +5933,16 @@ window.AULAS={
 'Verbos, concordância e escrita':{t:'otavio',i:'O verbo obedece a quem comanda a frase, mesmo quando ele vem depois.',p:['Pergunte ao verbo: quem? Duas coisas, plural.','“Vendem-se livros”: livros são vendidos. “Precisa-se de ajuda”: há “de”, fica no singular.','“Há” é tempo que passou. “A” é tempo que vem. “Mal” é contrário de “bem”.'],ex:'“Sobraram três selos.” O que sobrou? Três selos. Por isso, plural.',c:['Qual está certa?',['Chegou duas cartas.','Chegaram duas cartas.','Chegaram uma carta.'],1,'O que chegou? Duas cartas. Verbo no plural.']},
 'Amostragem':{t:'naira',i:'Uma colher de sopa basta para provar a panela, se a panela foi bem mexida.',p:['Estratificada: um pouco de cada grupo. Conglomerado: sorteia grupos e ouve todos deles.','Sistemática: sorteia o começo e pula sempre igual. Conveniência: quem está perto, sem sorteio.','Erro padrão é o desvio dividido pela raiz do tamanho. Para cortar pela metade, quatro vezes mais gente.'],ex:'Ouvir mil pessoas só da manhã não conta nada sobre a noite.',c:['Sortearam 3 salas e ouviram todos os alunos delas. É amostragem…',['estratificada','por conglomerados','sistemática'],1,'O sorteio foi de grupos inteiros.']},
 'Gráficos e formato dos dados':{t:'naira',i:'Antes da conta, olhe o desenho. Ele mostra onde estão os muitos e onde estão os raros.',p:['Histograma: faixas de uma medida. Setores: partes do todo. Linhas: mudança no tempo.','Média maior que a mediana: em geral, cauda à direita, assimetria positiva.','A caixa do box plot guarda a metade central. Amplitude é o maior menos o menor.'],ex:'Quatro pessoas ganham 1 e uma ganha 96. A média é 20. A cauda aponta para o 96.',c:['Média 50 e mediana 30, com um só pico. A cauda fica…',['à direita','à esquerda','dos dois lados, igual'],0,'A média foi puxada pelos valores altos.']},
-'Probabilidade':{t:'naira',i:'Probabilidade é o que eu quero, dividido por tudo o que pode acontecer.',p:['“Um ou outro”: some os dois e tire uma vez o que está nos dois.','“Um e depois outro”, sem um mexer no outro: multiplique.','“Sabendo que”: o total encolhe. Conte só dentro do grupo citado.'],ex:'Dado: sair 1 ou 2 é 1/6 mais 1/6. Não há repetição, porque não saem juntos.',c:['A tem 0,5. B tem 0,3. Os dois juntos, 0,1. A ou B é…',['0,8','0,7','0,15'],1,'0,5 mais 0,3 dá 0,8. Tire 0,1: 0,7.']}
+'Probabilidade':{t:'naira',i:'Probabilidade é o que eu quero, dividido por tudo o que pode acontecer.',p:['“Um ou outro”: some os dois e tire uma vez o que está nos dois.','“Um e depois outro”, sem um mexer no outro: multiplique.','“Sabendo que”: o total encolhe. Conte só dentro do grupo citado.'],ex:'Dado: sair 1 ou 2 é 1/6 mais 1/6. Não há repetição, porque não saem juntos.',c:['A tem 0,5. B tem 0,3. Os dois juntos, 0,1. A ou B é…',['0,8','0,7','0,15'],1,'0,5 mais 0,3 dá 0,8. Tire 0,1: 0,7.']},
+'Argumentos e quantificadores':{t:'jurandir',i:'Antes de acreditar no “logo”, veja se uma frase puxa mesmo a outra.',p:['“Se A, então B.” Houve A: houve B. Não houve B: não houve A. Só saber de B não diz nada sobre A.','Válido é o encaixe das frases. Não quer dizer que elas sejam verdadeiras.','Negar “algum” dá “nenhum”. Negar “todo” dá “algum não”.'],ex:'Se chove, a rua molha. A rua está molhada. Pode ter sido um caminhão-pipa.',c:['“Se foi ele, há digital. Não há digital.” O que se conclui?',['Foi ele.','Não foi ele.','Nada.'],1,'Se fosse ele, haveria digital. Não há.']},
+'Números, equações e funções':{t:'lucia',i:'O x é só um número com vergonha. A conta serve para ele aparecer.',p:['Desfaça a conta ao contrário: o que soma, subtrai; o que multiplica, divide.','Na inequação, dividir por número negativo vira o sinal.','Função do 1º grau: parte fixa mais um tanto por unidade. Na do 2º grau, o topo fica no meio das raízes.'],ex:'O dobro de um número, mais 3, dá 11. Tire 3: 8. Divida por 2: o número é 4.',c:['4x − 2 = 10. Quanto vale x?',['2','3','8'],1,'Some 2 ao 10: 12. Divida por 4: 3.']},
+'Sequências, medidas e matrizes':{t:'lucia',i:'Aqui ganha quem escreve cada passo no papel. De cabeça, todo mundo pula um.',p:['PA soma sempre o mesmo. PG multiplica sempre pelo mesmo. Até o 10º termo são 9 pulos.','Área: lado vezes lado. Volume: área do fundo vezes altura. 1 m³ são 1.000 litros.','Produto de matrizes: o meio tem de ser igual. Determinante 2 por 2: uma diagonal menos a outra.'],ex:'Uma matriz 2×3 vezes uma 3×5: o meio bate, 3 e 3. O resultado é 2×5.',c:['PA: 2, 5, 8… Qual é o 5º termo?',['11','14','17'],1,'São 4 pulos de 3: 2 mais 12 dá 14.']},
+'Livros, contas e lançamentos':{t:'otavio',i:'Diário é por data. Razão é por conta. O resto é capricho.',p:['O Diário conta o que houve em cada dia. O Razão mostra cada conta em separado.','Livro não tem rasura. Erro se desfaz com estorno, o lançamento ao contrário.','Fórmulas: 1ª, um e um. 2ª, um débito e vários créditos. 3ª, vários débitos e um crédito. 4ª, vários e vários.'],ex:'Comprou mesa, parte à vista e parte fiado: um débito (mesa) e dois créditos (caixa e fornecedor).',c:['Quero ver só o que mexeu na conta Caixa. Abro o…',['Diário','Razão','livro de atas'],1,'O Razão separa por conta.']},
+'Folha, juros e tributos':{t:'otavio',i:'Dinheiro que só passa pela empresa não é despesa nem receita dela.',p:['Desconto do empregado: já está dentro do salário bruto. É dívida até ser entregue.','FGTS e contribuição patronal: a empresa paga por fora. São despesa a mais.','Juros pagos adiantado viram despesa mês a mês. O que vence depois do próximo ano é longo prazo.'],ex:'Bruto de 1.000, desconto de 80 e FGTS de 80. A pessoa recebe 920. Só com isso, a empresa gasta 1.080.',c:['O FGTS sai do bolso de quem?',['do empregado','da empresa','dos dois, meio a meio'],1,'O empregador deposita. Não se desconta do salário.']},
+'Word e Excel':{t:'caique',i:'O programa faz o que você marcou, e não o que você queria dizer.',p:['Sumário procura estilos de título. Capa sem cabeçalho: Primeira Página Diferente.','PROCV(o que procuro; onde; número da coluna; FALSO). SUBSTITUIR(onde; sai; entra).','Ao classificar, expanda a seleção, para a linha inteira andar junto. Transpor troca linha por coluna.'],ex:'Título em letra grande é só letra grande. Título com estilo entra no sumário.',c:['Quero trocar “Sol” por “Lua” no texto de A1. Uso…',['PROCV','SUBSTITUIR','TRANSPOR'],1,'SUBSTITUIR troca um pedaço do texto por outro.']},
+'Windows, slides e nuvem':{t:'caique',i:'Pergunte sempre: onde isso fica guardado e quem consegue ver?',p:['Delete vai para a Lixeira. Shift + Delete pula a Lixeira.','Slide mestre muda todos os que dependem dele. Classificação de Slides serve para trocar a ordem.','SaaS: uso o programa. PaaS: publico o meu. IaaS: alugo a máquina. Intranet: só os de dentro.'],ex:'A janela anônima esquece o histórico no aparelho. A rede e o site ainda podem saber.',c:['Baixei um arquivo na janela anônima e fechei. O arquivo…',['sumiu','continua no computador','foi para a nuvem'],1,'A janela só esquece o histórico. O que foi baixado fica.']},
+'Servidor de Pernambuco':{t:'iracema',i:'Para saber o nome da volta, veja de onde a pessoa está voltando.',p:['Demitida ilegalmente: reintegração. Aposentada: reversão. Em disponibilidade: aproveitamento.','30 dias para a posse, 30 para o exercício, 3 anos de estágio probatório.','Demitir é só com o Governador. Acumulação proibida: de boa-fé, escolhe um cargo; de má-fé, perde todos.'],ex:'Quem ocupava a vaga da reintegrada sai, mas não é castigo. Por isso não é demissão.',c:['O aposentado que volta ao serviço passa por…',['reintegração','reversão','aproveitamento'],1,'Reversão é a volta do aposentado.']},
+'Segurança pública e carreira em PE':{t:'iracema',i:'Em lei estadual, uma palavra decide: “poderão”, “privativo”, “último nível”.',p:['Órgãos: Polícia Civil, Militar, Bombeiros, Polícia Penal, Guardas Municipais e órgãos de trânsito.','Quem dirige a Polícia Civil é delegado do último nível. A perícia tem independência técnica e científica.','Faixa é horizontal, classe é vertical. Delegado: 3 anos de atividade jurídica ou policial, na posse.'],ex:'O município “poderá” criar guarda. Se a questão disser “deverá”, está errada.',c:['Mudar de faixa na mesma classe é progressão…',['vertical','horizontal','por titulação'],1,'Mesma classe, mesmo andar: horizontal.']}
 };
 </script>
 <script>/* Sons feitos por código (Web Audio). Nenhum arquivo externo. */
@@ -5554,7 +6468,7 @@ let tA;function aviso(h,ms=2600){const a=$('#aviso');a.innerHTML=h;a.hidden=fals
 function objetivo(t){const o=$('#obj');o.hidden=!t;o.textContent=t||'';}
 
 /* ---------- pergunta ---------- */
-function htmlQ(q,ops,o){return `<div class="cab lei"><b>${o.titulo||(q.mat==='Português'?'Como fica no papel?':q.mat==='Contabilidade'?'O que o caderno mostra?':q.mat==='Informática'?'O que o computador faz?':q.conta?'Qual é a conta?':'O que a lei permite?')}</b><span class="selo">${q.selo==='real'?'Prova real: '+esc(q.prova):'Criada para treino'}</span></div><p class="en">${tx(q.e)}</p><div class="ops" role="radiogroup">${q.o.map((t,i)=>`<button type="button" class="op${ops.includes(i)?' ja':''}" role="radio" aria-checked="false" data-i="${i}" ${ops.includes(i)?'disabled':''}><b>${LET[i]}</b><span>${tx(t)}</span></button>`).join('')}</div>`;}
+function htmlQ(q,ops,o){return `<div class="cab lei"><b>${o.titulo||(q.mat==='Português'?'Como fica no papel?':q.mat==='Contabilidade'?'O que o caderno mostra?':q.mat==='Informática'?'O que o computador faz?':q.conta?'Qual é a conta?':q.mat==='Estatística'?'O que os números dizem?':q.mat==='Raciocínio Lógico'?'O que dá para concluir?':'O que a lei permite?')}</b><span class="selo">${q.selo==='real'?'Prova real: '+esc(q.prova):'Criada para treino'}</span></div><p class="en">${tx(q.e)}</p><div class="ops" role="radiogroup">${q.o.map((t,i)=>`<button type="button" class="op${ops.includes(i)?' ja':''}" role="radio" aria-checked="false" data-i="${i}" ${ops.includes(i)?'disabled':''}><b>${LET[i]}</b><span>${tx(t)}</span></button>`).join('')}</div>`;}
 async function escolheQ(q,ja,o){abre(`<div class="folha">${htmlQ(q,ja,q.conta?{...o,titulo:'Agora, como na prova'}:o)}<div class="pe">${o.dica?`<button type="button" class="dica" ${o.dica.pode?'':'disabled'}>${o.dica.pode?'Dica de '+o.dica.nome+(o.dica.gratis?'':' (−6 Energia)'):'Sem Energia para pedir dica'}</button>`:''}<button type="button" class="ok" disabled>Responder</button></div><p class="nota">Ficou na dúvida? Marque a que parece melhor. Na sua prova, errar não tira ponto, e em branco não ganha nada.</p></div>`,'quest');
  let sel=-1;$$('.op',ui).forEach(b=>b.addEventListener('click',()=>{sel=+b.dataset.i;$$('.op',ui).forEach(x=>x.setAttribute('aria-checked',x===b));$('.ok',ui).disabled=false;}));
  const d=$('.dica',ui);d&&d.addEventListener('click',()=>{ef({ener:-6});d.outerHTML=`<p class="dicat"><b>${o.dica.nome}:</b> ${tx(q.dica)}</p>`;});
@@ -5689,10 +6603,10 @@ function telaCria(i,muda){const n=muda?{i,nome:S.nome,pron:S.pron,ap:limpaAp(S.a
  tela(`<h1>${muda?'Mudar o visual':'Quem é você?'}</h1><label class="campo">Seu nome<input id="nome" maxlength="18" autocomplete="off" placeholder="Como vão te chamar" value="${esc(n.nome)}"></label><fieldset><legend>Pronome</legend><div class="sw">${['ela','ele','elu'].map((p,j)=>`<button type="button" class="txt" data-p="${j}" aria-pressed="${j===n.pron}">${p}</button>`).join('')}</div></fieldset>${sw('roupa','Roupa')}<p class="nota">A roupa é só visual. Na história, você é da Polícia Civil, que investiga e trabalha sem farda. Quem usa farda e faz a ronda na rua é a Polícia Militar.</p>${sw('pele','Pele')}${sw('cab','Cabelo')}${sw('corCab','Cor do cabelo')}${sw('camisa','Camisa')}${sw('calca','Calça')}${sw('oculos','Óculos')}<div class="pe"><button type="button" class="ok" id="vai">${muda?'Salvar':'Começar'}</button><button type="button" class="ok sec" id="vol">Voltar</button></div>`,'cria');
  $$('[data-k]',TL).forEach(b=>b.onclick=()=>{n.ap[b.dataset.k]=b.dataset.v;$$(`[data-k=${b.dataset.k}]`,TL).forEach(x=>x.setAttribute('aria-pressed',x===b));refaz();});$$('[data-p]',TL).forEach(b=>b.onclick=()=>{n.pron=+b.dataset.p;refaz();$$('[data-p]',TL).forEach(x=>x.setAttribute('aria-pressed',x===b));});
  $('#vol').onclick=()=>{W3.olha(.86);W3.desloca(0,0);if(muda){fundo();telaPlantoes();}else telaInicio();};$('#vai').onclick=()=>{n.nome=$('#nome').value.trim().slice(0,18);if(!n.nome){$('#nome').focus();$('#nome').placeholder='Escreva um nome para começar';return;}if(muda)Object.assign(S,n);else S={...n,prim:{},quadro:{},diarios:{},feitos:{},marcas:{},cks:{}};grava();W3.olha(.86);W3.desloca(0,0);if(muda)fundo();telaPlantoes();};}
-const ROSTO=[,'caique','zuleide','naira','davi','gilson','celeste','marina','dalva','correg','caio','samira','iracema','zuleide','livia','moacir','caique','iara','nestor','celeste','lucia'];
+const ROSTO=[,'caique','zuleide','naira','davi','gilson','celeste','marina','dalva','correg','caio','samira','iracema','zuleide','livia','moacir','caique','iara','nestor','celeste','lucia','valdemar','luzia','nestor','nilza'];
 function telaPlantoes(){run=null;barra();fecha();document.body.classList.remove('jogando');if(W3.nome!=='delegacia'||!W3.atores.jurandir)fundo();const due=vencidos().length,prontos=PLANTOES.filter(Boolean),prox=(prontos.find(p=>S.cks[p.n])||prontos.find(p=>!S.feitos[p.n])||prontos[prontos.length-1]).n;
  const feitos=prontos.filter(p=>S.feitos[p.n]).length,px=PLANTOES[prox],ck0=S.cks[prox],tudo=feitos===prontos.length&&!ck0,fala=ck0?(px.extra?'O plantão extra':'O '+px.n+'º plantão')+' ficou no meio. A cadeira ainda está quente.':tudo?'Você fechou todos os plantões. Que tal uma prova com relógio?':due?'Antes do próximo plantão, dê uma olhada no quadro. Tem caso voltando.':feitos?'Bom te ver de novo. O próximo caso já está na mesa.':'Seja bem-{vindo|vinda|vinde}. Comece pelo primeiro plantão. Eu fico por perto.';
- tela(`<div class="recebe"><img src="${ret('iracema')}" alt=""><div><h1>Olá, ${esc(S.nome)}</h1><p class="diz"><b>Iracema:</b> ${tx(fala)}</p><div class="prog" role="img" aria-label="${feitos} de ${prontos.length} plantões concluídos">${prontos.map(p=>`<i class="${S.feitos[p.n]?'f':p.n===prox?'a':''}"></i>`).join('')}</div><small>${feitos} de ${prontos.length} plantões concluídos</small></div></div>${tudo?'':`<button type="button" class="chama vez" data-a="${ck0?'cont':'novo'}" data-n="${prox}"><b>${ck0?'Continuar':feitos?'Próximo plantão':'Começar'}: ${px.extra?'extra E'+(prox-12):'plantão '+prox}</b><span>${esc(px.nome)}</span></button>`}${due?`<button type="button" class="chama" data-a="quadro"><b>${due} ${due===1?'caso voltou':'casos voltaram'} ao quadro</b><span>Revise antes do próximo plantão.</span></button>`:''}<button type="button" class="chama ctb" data-a="cidade"><b>Missões na cidade</b><span>${nMis()} de ${MISSOES.length} casos fechados. Ande pelo bairro, ajude alguém e atenda o rádio.</span></button>${chamaTutor()}<button type="button" class="chama ctb" data-a="contas"><b>Contas passo a passo</b><span>${Object.keys(S.contas||{}).length} de ${Object.keys(CONTAS).length} feitas. Lógica, Estatística e Contabilidade, do zero.</span></button><div class="pls">${prontos.map(p=>{const tt=p.n===13?'<h2 class="ext">Plantões extras</h2><p class="nota">Histórias soltas, com Português, Estatística, lei penal no tempo, Contabilidade, Informática, Administrativo e Constitucional. Não mudam o final da história principal.</p>':'', ck=S.cks[p.n],d=S.diarios[p.n],ok=S.feitos[p.n],nt=d?p.questoes.filter(i=>d.prim[i]===QUESTOES[i].g).length:0;return tt+`<details class="p1"${p.n===prox?' open':''}><summary><b>${p.extra?'E'+(p.n-12):p.n}</b><img src="${ret(ROSTO[p.n])}" alt=""><span>${esc(p.nome)}<small>${d?nt+' de '+p.questoes.length+' na primeira resposta'+(ok?'':' (só questões)'):ok?'Já jogado':ck?'Continue de onde parou':'Novo'}</small></span>${ok?'<em>Concluído</em>':ck?'<em class="and">Em andamento</em>':''}</summary><p>${esc(p.resumo)}</p>${p.aviso?`<p class="nota">Aviso de tema: ${esc(p.aviso)}</p>`:''}<div class="pe">${ck?`<button type="button" class="ok" data-a="cont" data-n="${p.n}">Continuar de onde parei</button>`:''}<button type="button" class="ok${ck?' sec':''}" data-a="novo" data-n="${p.n}">${ck?'Recomeçar':ok?'Jogar de novo':'Começar o plantão'}</button><button type="button" class="ok sec" data-a="dir" data-n="${p.n}">Ir direto para as questões</button>${d?`<button type="button" class="ok sec" data-a="dia" data-n="${p.n}">Ler o diário</button>`:''}</div></details>`;}).join('')}</div><p class="nota">A história segue a ordem dos números, mas você pode abrir qualquer plantão. ${S.finais?'Finais que você já viu: '+Object.keys(S.finais).map(k=>FINAIS[k].n).join(', ')+'. Há quatro.':'A história tem quatro finais.'}</p><div class="pe"><button type="button" class="ok sec" data-a="vis">Mudar o visual</button><button type="button" class="ok sec" data-a="ini">Trocar de jogo</button><button type="button" class="ok sec" data-a="apaga">Apagar este jogo</button></div>`);doca('ini');
+ tela(`<div class="recebe"><img src="${ret('iracema')}" alt=""><div><h1>Olá, ${esc(S.nome)}</h1><p class="diz"><b>Iracema:</b> ${tx(fala)}</p><div class="prog" role="img" aria-label="${feitos} de ${prontos.length} plantões concluídos">${prontos.map(p=>`<i class="${S.feitos[p.n]?'f':p.n===prox?'a':''}"></i>`).join('')}</div><small>${feitos} de ${prontos.length} plantões concluídos</small></div></div>${tudo?'':`<button type="button" class="chama vez" data-a="${ck0?'cont':'novo'}" data-n="${prox}"><b>${ck0?'Continuar':feitos?'Próximo plantão':'Começar'}: ${px.extra?'extra E'+(prox-12):'plantão '+prox}</b><span>${esc(px.nome)}</span></button>`}${due?`<button type="button" class="chama" data-a="quadro"><b>${due} ${due===1?'caso voltou':'casos voltaram'} ao quadro</b><span>Revise antes do próximo plantão.</span></button>`:''}<button type="button" class="chama ctb" data-a="cidade"><b>Missões na cidade</b><span>${nMis()} de ${MISSOES.length} casos fechados. Ande pelo bairro, ajude alguém e atenda o rádio.</span></button>${chamaTutor()}<button type="button" class="chama ctb" data-a="contas"><b>Contas passo a passo</b><span>${Object.keys(S.contas||{}).length} de ${Object.keys(CONTAS).length} feitas. Lógica, Estatística e Contabilidade, do zero.</span></button><div class="pls">${prontos.map(p=>{const tt=p.n===13?'<h2 class="ext">Plantões extras</h2><p class="nota">Histórias soltas, com Português, Estatística, Raciocínio Lógico, lei penal no tempo, Contabilidade, Informática, Legislação Estadual, Administrativo e Constitucional. Não mudam o final da história principal.</p>':'', ck=S.cks[p.n],d=S.diarios[p.n],ok=S.feitos[p.n],nt=d?p.questoes.filter(i=>d.prim[i]===QUESTOES[i].g).length:0;return tt+`<details class="p1"${p.n===prox?' open':''}><summary><b>${p.extra?'E'+(p.n-12):p.n}</b><img src="${ret(ROSTO[p.n])}" alt=""><span>${esc(p.nome)}<small>${d?nt+' de '+p.questoes.length+' na primeira resposta'+(ok?'':' (só questões)'):ok?'Já jogado':ck?'Continue de onde parou':'Novo'}</small></span>${ok?'<em>Concluído</em>':ck?'<em class="and">Em andamento</em>':''}</summary><p>${esc(p.resumo)}</p>${p.aviso?`<p class="nota">Aviso de tema: ${esc(p.aviso)}</p>`:''}<div class="pe">${ck?`<button type="button" class="ok" data-a="cont" data-n="${p.n}">Continuar de onde parei</button>`:''}<button type="button" class="ok${ck?' sec':''}" data-a="novo" data-n="${p.n}">${ck?'Recomeçar':ok?'Jogar de novo':'Começar o plantão'}</button><button type="button" class="ok sec" data-a="dir" data-n="${p.n}">Ir direto para as questões</button>${d?`<button type="button" class="ok sec" data-a="dia" data-n="${p.n}">Ler o diário</button>`:''}</div></details>`;}).join('')}</div><p class="nota">A história segue a ordem dos números, mas você pode abrir qualquer plantão. ${S.finais?'Finais que você já viu: '+Object.keys(S.finais).map(k=>FINAIS[k].n).join(', ')+'. Há quatro.':'A história tem quatro finais.'}</p><div class="pe"><button type="button" class="ok sec" data-a="vis">Mudar o visual</button><button type="button" class="ok sec" data-a="ini">Trocar de jogo</button><button type="button" class="ok sec" data-a="apaga">Apagar este jogo</button></div>`);doca('ini');
  const vai=r=>{SOM.ini();W3.desloca(0,0);some();pronta(r);};const A={cidade:()=>telaCidade(),contas:()=>telaContas(),treino:()=>telaTreino(),prova:()=>telaProva(),painel:()=>telaPainel(),cont:n=>vai(S.cks[n]),novo:n=>vai(novoRun(n)),dir:n=>vai(novoRun(n,true)),dia:n=>diario(S.diarios[n]),quadro:()=>telaQuadro().then(telaPlantoes),ini:telaInicio,vis:()=>{fundo();telaCria(S.i,true);},apaga:(n,b)=>{if(b.dataset.c){D.slots[S.i]=null;S=null;grava();telaInicio();}else{b.dataset.c=1;b.textContent='Toque de novo para apagar tudo';}}};
  $$('[data-a]',TL).forEach(b=>b.onclick=()=>A[b.dataset.a](+b.dataset.n,b));ligaTutor(telaPlantoes);}
 const vencidos=()=>Object.entries(S.quadro).filter(([i,c])=>QUESTOES[i]&&c.niv<3&&c.venc<=dia()).map(x=>x[0]);
@@ -5703,7 +6617,7 @@ async function contaSolta(id){const Q=QUESTOES[id];if(!await aula(id,h=>{tela(h)
  let sel=-1;tela(`<div class="folha">${htmlQ(Q,[],{titulo:'Agora, como na prova'})}<div class="pe"><button type="button" class="ok" id="resp" disabled>Responder</button></div></div>`);$$('.op',TL).forEach(b=>b.onclick=()=>{sel=+b.dataset.i;$$('.op',TL).forEach(x=>x.setAttribute('aria-checked',x===b));$('#resp').disabled=false;});
  $('#resp').onclick=()=>{const ok=anota(id,sel);grava();SOM.ef(ok?'certo':'erro');tela(`<div class="folha">${explica(Q,sel,true)}${ok?'':'<p class="nota">Ela foi para os Casos em Aberto e volta amanhã.</p>'}<div class="pe"><button type="button" class="ok" id="vol">Voltar às contas</button></div></div>`);$('#vol').onclick=telaContas;};}
 /* ---------- revisão: treino, prova e painel ---------- */
-const CHR='plantao24h-reais',ASS=['','Lei processual e direitos do preso','Inquérito policial','Provas e perícia','Crimes contra o patrimônio','Flagrante','Casa, buscas e prova ilícita','Violência doméstica','Teoria do crime e legítima defesa','Crimes contra a Administração','Crime organizado e drogas','Prisões cautelares e fiança','ECA, armas, trânsito e Juizado','Português','Lei penal no tempo e no espaço','Contabilidade','Informática','Direito Administrativo','Organização do Estado e Constituição','Verbos, concordância e escrita','Amostragem'],MATS=['Português','Direito Constitucional','Direito Penal','Processo Penal','Legislação Especial','Legislação Estadual','Raciocínio Lógico','Estatística','Contabilidade','Informática','Direito Administrativo'];
+const CHR='plantao24h-reais',ASS=['','Lei processual e direitos do preso','Inquérito policial','Provas e perícia','Crimes contra o patrimônio','Flagrante','Casa, buscas e prova ilícita','Violência doméstica','Teoria do crime e legítima defesa','Crimes contra a Administração','Crime organizado e drogas','Prisões cautelares e fiança','ECA, armas, trânsito e Juizado','Português','Lei penal no tempo e no espaço','Contabilidade','Informática','Direito Administrativo','Organização do Estado e Constituição','Verbos, concordância e escrita','Amostragem','Argumentos e quantificadores','Livros, contas e lançamentos','Word e Excel','Servidor de Pernambuco'],MATS=['Português','Direito Constitucional','Direito Penal','Processo Penal','Legislação Especial','Legislação Estadual','Raciocínio Lógico','Estatística','Contabilidade','Informática','Direito Administrativo'];
 const plDe=i=>i[0]==='m'?0:QUESTOES[i].selo==='real'?QUESTOES[i].pl:+i.slice(1).split(/[qm]/)[0],assDe=i=>{const q=QUESTOES[i];return q.ass?q.ass:q.conta?q.mat:q.mural||q.mat==='Legislação Estadual'?'Legislação de Pernambuco':ASS[plDe(i)];};
 const nReais=()=>Object.keys(QUESTOES).filter(i=>QUESTOES[i].selo==='real').length;
 function poeReais(d){if(!d||d.app!=='plantao24h-reais'||!d.q||typeof d.q!=='object')return 0;const s=x=>typeof x==='string',L=Object.entries(d.q).filter(([i,q])=>/^r_\w+$/.test(i)&&q&&s(q.e)&&s(q.prova)&&s(q.tema)&&s(q.ass)&&s(q.f)&&MATS.includes(q.mat)&&Array.isArray(q.o)&&q.o.length===5&&q.o.every(s)&&Array.isArray(q.p)&&q.p.length===5&&q.p.every(s)&&Number.isInteger(q.g)&&q.g>=0&&q.g<5);
@@ -5773,7 +6687,7 @@ function telaMapa(){const onde=id=>{for(const s of W3.SALAS)if(id.x>=s.b[0]&&id.
 {const mm=$('#mini'),c=mm.querySelector('canvas'),x=c.getContext('2d'),K=c.width/24;mm.onclick=()=>$('#bmapa').click();
 setInterval(()=>{const v=W3.nome==='delegacia'&&TL.hidden&&ui.hidden&&document.body.classList.contains('anda')&&document.body.classList.contains('jogando');mm.hidden=!v;if(!v||!W3.atores.eu)return;x.fillStyle='#e9dcbd';x.fillRect(0,0,c.width,c.height);const eu=W3.onde('eu');let onde='Corredor';W3.SALAS.forEach(s=>{const b=s.b,d=eu.x>=b[0]&&eu.x<b[2]&&eu.z>=b[1]&&eu.z<b[3];if(d)onde=s.nome;x.fillStyle=s.cor;x.globalAlpha=d?1:.62;x.fillRect(b[0]*K+1.5,b[1]*K+1.5,(b[2]-b[0])*K-3,(b[3]-b[1])*K-3);});x.globalAlpha=1;const p=(q,r,f)=>{x.beginPath();x.arc(q.x*K,q.z*K,r,0,7);x.fillStyle=f;x.fill();x.lineWidth=2.5;x.strokeStyle='#fff6e0';x.stroke();};Object.keys(W3.atores).forEach(a=>a!=='eu'&&p(W3.onde(a),5,'#0b333b'));p(eu,8,'#e9b949');$('#mini b').textContent=onde;},180);}
 let passeando=false;
-const DICAS={iracema:i=>['Direito Constitucional','Legislação Estadual'].includes(QUESTOES[i].mat),otavio:i=>[2,5,11,13,15,17,19].includes(plDe(i)),naira:i=>[3,20].includes(plDe(i)),jurandir:i=>QUESTOES[i].mat==='Direito Penal',caique:i=>[1,12,16].includes(plDe(i))};
+const DICAS={iracema:i=>['Direito Constitucional','Legislação Estadual'].includes(QUESTOES[i].mat),otavio:i=>[2,5,11,13,15,17,19,22].includes(plDe(i)),naira:i=>[3,20].includes(plDe(i)),jurandir:i=>QUESTOES[i].mat==='Direito Penal',caique:i=>[1,12,16,21,23].includes(plDe(i))};
 /* ---------- cidade: lugares, missões e chamados do rádio ---------- */
 const nMis=()=>MISSOES.filter(m=>(S.missoes||{})[m.id]).length,proxMis=()=>MISSOES.find(m=>!(S.missoes||{})[m.id]);
 const FAMA=[[0,'Rosto novo no bairro'],[2,'Já chamam pelo nome'],[4,'Gente de casa'],[6,'Referência do bairro'],[9,'A rua pergunta por você'],[12,'Voz da Maré Alta'],[16,'Lenda da Maré Alta']];
