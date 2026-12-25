@@ -55,12 +55,14 @@ async j=>{
  await j.lugar('delegacia','noite','Dia 4, 20:10');
  j.poe('eu',9,7.85,0,{senta:1});j.poe('samira',11.4,6.2,-120);j.poe('heitor',21.6,14.15,180,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',6.85,12.7,90,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
  await j.titulo('Dia 4','O telefone da família','Chove como no primeiro dia');
- await j.narra('O telefone da equipe toca. É uma moça. Diz que é filha de Heitor. Não pergunta do caso. Pergunta se ele está tomando o remédio da pressão.');
- await j.narra('Você confere: está. Diz a ela. Do outro lado, alguém respira. Samira está no corredor, guardando papéis.');
+ await j.toca('eu',{txt:'É o telefone da equipe.'});
+ await j.voz('Boa noite. Eu sou filha do Heitor. Não liguei por causa do caso. Ele está tomando o remédio da pressão?');
+ await j.fala('eu','Está. Tomou às oito, está anotado aqui.');
+ await j.narra('Do outro lado, alguém respira. Samira está no corredor, guardando papéis.');
  await j.humana('samira','A família de Heitor ligou preocupada. Samira ainda não sabe.','O que você faz?',[
-  {t:'Conto a Samira agora.',ef:{conf:4},m:'contou',d:'Contei a Samira que a família de Heitor ligou.',faz:async()=>{j.poe('eu',10,6.4,60);await j.fala('samira','Obrigada. Você não precisava. Vou ligar para ela.');await j.narra('Ela dá dois passos e volta. “Nem todo mundo aqui me contaria.”');}},
-  {t:'Anoto o recado, com hora, e ponho na pasta.',ef:{leg:1,conf:1},m:'anotou',d:'Anotei o recado da família de Heitor na pasta.',faz:async()=>{await j.narra('20h14. Filha. Remédio da pressão: tomou às oito. Você assina. Amanhã, Samira vai ler e saber que alguém conferiu.');}},
-  {t:'Passo o número de Samira para a moça.',ef:{conf:3},m:'pediu',d:'Passei à filha de Heitor o contato da advogada dele.',faz:async()=>{await j.narra('Meio minuto depois, o telefone de Samira toca no corredor. Ela olha para você enquanto atende.');}}
+  {t:'Conto a Samira agora.',ef:{conf:4},m:'contou',d:'Contei a Samira que a família de Heitor ligou.',faz:async()=>{j.desliga();j.poe('eu',10,6.4,60);await j.fala('samira','Obrigada. Você não precisava. Vou ligar para ela.');await j.narra('Ela dá dois passos e volta. “Nem todo mundo aqui me contaria.”');}},
+  {t:'Anoto o recado, com hora, e ponho na pasta.',ef:{leg:1,conf:1},m:'anotou',d:'Anotei o recado da família de Heitor na pasta.',faz:async()=>{j.desliga();await j.narra('20h14. Filha. Remédio da pressão: tomou às oito. Você assina. Amanhã, Samira vai ler e saber que alguém conferiu.');}},
+  {t:'Passo o número de Samira para a moça.',ef:{conf:3},m:'pediu',d:'Passei à filha de Heitor o contato da advogada dele.',faz:async()=>{await j.voz('Já anotei. Obrigada, viu? De verdade.');j.desliga();await j.narra('Meio minuto depois, o telefone de Samira toca no corredor. Ela olha para você enquanto atende.');}}
  ],'samira');
  await j.explora('Último dia inteiro. Quem ainda tem uma ideia?',[
   {id:'cai',npc:'caique',rot:'Caíque',faz:async()=>{await j.fala('caique','Eu queria que o crime fosse hediondo. Sabe por quê? Para ter mais tempo. É feio pensar isso, né?');

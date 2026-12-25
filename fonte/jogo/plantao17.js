@@ -70,7 +70,9 @@ async j=>{
  await j.q('p17q16',{});
  await j.fala('otavio','E isto me tira o sono. Deixei vencer uma caixa de reagentes. Foi descuido. Vou responder por improbidade?');
  await j.q('p17q15',{ok:async()=>{await j.fala('otavio','Vou contar o que houve e repor a caixa. Mas durmo hoje.');},x:async()=>{await j.fala('iracema','Otávio, você quis causar o prejuízo? Então comece a resposta por aí.');}});
- await j.narra('O telefone toca. É Iara. O pedido de conserto foi recebido, com número e tudo. Ela pergunta se pode deixar o cavalete na calçada, desta vez.');
+ await j.toca('eu',{nome:'Iara'});
+ await j.voz('Receberam o meu pedido de conserto, com número e tudo! E o cavalete, posso deixar na calçada? Só desta vez.','iara');
+ j.desliga();
  j.decide(j.certa('p17q13')?'Expliquei a Iara quem paga e o que ela precisa mostrar.':'Quase mandei Iara cobrar da pessoa errada.');
  j.fim('Iara cobrou de quem devia, e Jurandir contou a verdade. A porta nova foi pintada de amarelo.');
 }]};

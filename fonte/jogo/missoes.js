@@ -37,7 +37,7 @@ cena:async j=>{await j.lugar('loja','manha','08:20');j.poe('eu',5.5,7.2,180);j.p
  await j.fala('wagner','Quebrou tudo. Isso é violência. É roubo, põe roubo.');
  await j.q('m2q1',{ok:async()=>{await j.fala('wagner','O vidro não é gente. Está bem, está bem.');},x:async()=>{await j.fala('valdemar','Mas eu estava dormindo em casa…');}},{marca:'a'});
  await j.conduta('m2');
- await j.narra('O telefone toca. Uma equipe achou as caixas de linha a duas ruas dali. O homem que as vendia confessou tudo.');
+ await j.toca('eu',{nome:'Equipe da rua'});await j.voz('Achamos as caixas de linha a duas ruas daí. O homem que vendia confessou tudo.');j.desliga();
  await j.fala('wagner','Pronto. Confessou, acabou. Pode varrer, Valdemar.');
  await j.q('m2q2',{ok:async()=>{await j.fala('caique','Ninguém varre! Já liguei para Naira.');},x:async()=>{await j.narra('A vassoura passa. Naira chega vinte minutos depois e olha para o chão limpo sem dizer nada.');}},{marca:'b'});}},
 

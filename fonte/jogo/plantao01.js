@@ -145,7 +145,7 @@ async j=>{
  await j.titulo('17:30','Custódia','Uma prisão por ordem do juiz');
  await j.fala('jurandir','[[mandado de prisão|Mandado]] cumprido, sem correria. O nome dele é Tadeu. Estou de pé desde as cinco.');
  await j.fala('tadeu','Minha irmã busca meu filho na escola quando eu não apareço. Alguém pode avisar que eu estou aqui?');
- await j.q('p1q8',{ok:async()=>{await j.narra('Você disca. Do outro lado, alguém solta o ar que estava prendendo.');await j.fala('tadeu','Ela vai buscar o menino?');await j.fala('eu','Vai. E o juiz também já foi avisado.');},x:async()=>{await j.narra('O telefone fica no gancho. Às seis, uma mulher entra correndo na recepção. Ela já passou por dois hospitais.');await j.fala('tadeu','Era só uma ligação…');}});
+ await j.q('p1q8',{ok:async()=>{await j.toca('eu',{nome:'Irmã de Tadeu',disca:1});await j.fala('eu','Aqui é da delegacia da Maré Alta. O seu irmão está bem. Ele pediu para avisar que está aqui.');await j.narra('Do outro lado, alguém solta o ar que estava prendendo.');await j.voz('Obrigada por ligar. Eu busco o menino.');j.desliga();await j.fala('tadeu','Ela vai buscar o menino?');await j.fala('eu','Vai. E o juiz também já foi avisado.');},x:async()=>{await j.narra('O telefone fica no gancho. Às seis, uma mulher entra correndo na recepção. Ela já passou por dois hospitais.');await j.fala('tadeu','Era só uma ligação…');}});
  await j.fala('tadeu','E o senhor que me trouxe, como se chama?');
  await j.fala('jurandir','Para que você quer saber?');
  await j.narra('Jurandir não falou com maldade. Falou com sono. Mesmo assim, os dois olham para você.');

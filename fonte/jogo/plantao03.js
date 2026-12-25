@@ -57,7 +57,8 @@ async j=>{
  await j.lugar('delegacia','noite','03:05');
  j.poe('eu',9,8.7,0,{senta:1});j.poe('caique',11,9.4,-60);j.poe('jurandir',13.05,13.6,-90,{senta:1});j.poe('otavio',9,.95,0,{senta:1});
  await j.titulo('03:05','O telefonema da madrugada','Segunda ocorrência');
- await j.narra('O telefone toca duas vezes. Do outro lado, uma mulher fala baixo, como se houvesse gente dormindo perto.');
+ await j.toca('eu');
+ await j.narra('Do outro lado, uma mulher fala baixo, como se houvesse gente dormindo perto.');
  await j.fala('renata','Desculpe a hora. Meu avô morreu às onze e meia, na rua, sozinho. Levaram para o exame e dizem que ainda não começaram. Esqueceram dele?');
  await j.q('p3q9',{ok:async()=>{await j.fala('eu','Não esqueceram. A lei pede uma espera, para haver certeza. Ele está sendo cuidado.');await j.fala('renata','Então é cuidado. Não é demora.');await j.narra('Ela repete a frase para alguém ao lado.');},x:async()=>{await j.fala('renata','A moça de lá me disse outra coisa. Agora não sei em quem acreditar.');await j.narra('Você ouve a respiração dela. Vai precisar ligar para a perícia e consertar isso.');}});
  if(j.m('pulou')!=='sim')await j.humana('caique','Renata não desliga. Fala que o avô gostava de assobiar antes do café.','O que você faz com o telefone na mão?',[
@@ -65,6 +66,7 @@ async j=>{
   {t:'Digo o nome de quem vai ligar para ela de manhã.',ef:{conf:3},m:'nome',d:'Dei a Renata um nome e um horário para a próxima ligação.',faz:async()=>{await j.fala('renata','Obrigada. Um nome ajuda.');}},
   {t:'Fico na linha até ela querer desligar.',ef:{conf:3,ener:-2},m:'linha',d:'Fiquei na linha com Renata até ela desligar.',faz:async()=>{await j.narra('Quatro minutos quase sem palavras. No fim, ela diz boa noite, e já é quase dia.');}}
  ],'renata');
+ j.desliga();
  await j.explora('Caíque ainda está acordado',[{id:'cai',npc:'caique',rot:'Caíque',faz:async()=>{
   await j.fala('caique','Sabe o que eu fico pensando? E se um dia não tiver a Naira? Nem nenhum perito?');
   await j.q('p3q8',{ok:async()=>{await j.fala('caique','Duas pessoas, com diploma e compromisso. Minha tia bióloga ia adorar.');},x:async()=>{await j.fala('caique','Humm. Minha tia bióloga disse que uma vez chamaram ela. Ela e mais uma pessoa.');}});}},...j.livres()]);

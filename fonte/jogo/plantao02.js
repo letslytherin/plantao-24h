@@ -96,13 +96,15 @@ async j=>{
  await j.lugar('delegacia','tarde','16:45');
  j.poe('eu',15.6,3.1,180);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('wagner',12.6,5.6,60);j.poe('jurandir',13,7.85,0,{senta:1});
  await j.titulo('16:45','O telefonema de cima','Segunda ocorrência');
- await j.narra('O telefone de Iracema toca. Ela ouve alguns segundos, faz sinal para você fechar a porta e liga o viva-voz.');
+ await j.toca('iracema',{nome:'Gabinete de um superior',viva:1});
+ await j.narra('Iracema ouve alguns segundos, faz sinal para você fechar a porta e liga o viva-voz.');
  await j.fala('fausto','Doutora, esse inquérito do galpão está em mãos muito ocupadas. Passe para outra unidade ainda hoje. Nem precisa de papel.');
  await j.narra('Iracema cobre o fone com a mão. Pergunta baixinho, como quem confere uma receita.');
  await j.fala('iracema','Diga você. Ele pode?');
  await j.q('p2q10',{ok:async()=>{await j.fala('iracema','Terei prazer em obedecer. Assim que chegar o despacho, com o motivo e a sua assinatura.');await j.narra('Do outro lado, um silêncio comprido.');},x:async()=>{await j.fala('iracema','Quase. Presta atenção em como eu respondo.');await j.fala('iracema','Terei prazer em obedecer. Assim que chegar o despacho, com o motivo e a sua assinatura.');}},{ok:{leg:6,prova:2,conf:3},x:{leg:-6,prova:-2,conf:-3}});
  await j.fala('fausto','Então arquive. É uma carta sem nome, doutora. Quem vai reclamar?');
  await j.q('p2q9',{ok:async()=>{await j.fala('iracema','Isso eu não posso fazer. E não é falta de vontade de agradar. É o artigo 17.');await j.narra('Ela desliga com cuidado, como quem fecha um livro emprestado.');},x:async()=>{await j.fala('iracema','Nem se eu quisesse. O artigo 17 não deixa, e ainda bem.');await j.narra('Ela desliga. Você anota o número do artigo na mão.');}});
+ j.desliga();
  j.pista('O telefonema','Alguém de cima quer tirar o caso do galpão de Iracema. Não quis pôr no papel.');
  await j.fala('iracema','Engraçado. Abri esse inquérito às dez e quarenta. Contei para quem está nesta casa. E para mais ninguém.');
  await j.narra('Pelo vidro, você vê Wagner no corredor. Ele guarda o celular no bolso.');

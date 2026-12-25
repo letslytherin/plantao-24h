@@ -14,14 +14,24 @@ async j=>{
  await j.titulo('Plantão 7','A ligação das três da manhã','Três e sete. Só a chuva trabalha.');
  const p=await j.aviso('Este plantão fala de violência doméstica. Nada é mostrado. A história começa quando a pessoa já está em segurança.');if(p)j.poeM('pulou','sim');
  if(!p){
- await j.narra('O telefone toca. Primeiro, silêncio. Depois, uma voz muito baixa: “Boa noite. Eu queria uma pizza”.');
+ await j.toca('eu',{txt:'São três e sete da manhã.'});
+ await j.fala('eu','Delegacia da Maré Alta, boa noite.');
+ await j.voz('…');
+ await j.voz('Boa noite. Eu queria uma pizza.');
  await j.fala('caique','Pizza? A essa hora? É trote.');
  await j.narra('Você levanta a mão e pede silêncio. Quem passa trote ri. Essa voz não está rindo.');
  await j.fala('eu','Entendi. Vou fazer umas perguntas, e a senhora só responde sim ou não. A senhora está em perigo?');
- await j.narra('“Sim. Grande, por favor.”');
+ await j.voz('Sim. Grande, por favor.');
  await j.fala('eu','Fique na linha, se puder. Me diga o endereço da entrega.');
- await j.narra('Ela diz a rua e o número, devagar. Você escreve. Caíque já chamou a ronda pelo rádio. Ele não está mais sorrindo.');
- await j.narra('Seis minutos depois, a voz da cabo Dandara no rádio: “Ela saiu andando. Está com a gente. Está bem”.');
+ await j.narra('Ela diz a rua e o número, devagar. Você escreve e vira o papel para Caíque. Ele não está mais sorrindo.');
+ await j.radio('caique','Maré Alta para a ronda. Mulher em perigo dentro de casa. Vou passar o endereço. É urgente.');
+ await j.radio('caique','Ronda na escuta. Estamos a caminho.',undefined,'Cabo Dandara');
+ await j.fala('eu','A sua pizza já saiu. Pode deixar o telefone ligado, sem falar nada. Eu fico aqui.');
+ await j.voz('…obrigada.');
+ j.passa(340);
+ await j.narra('Seis minutos. Você não desliga. Ninguém na sala fala.');
+ await j.radio('caique','Ela saiu andando. Está com a gente. Está bem.',undefined,'Cabo Dandara');
+ j.desliga();
  j.pista('O pedido de pizza','Era um pedido de ajuda. A viatura chegou em seis minutos.');
  }
  await j.fala('caique','Eu ia desligar, {nome}. Eu ia mesmo desligar.');

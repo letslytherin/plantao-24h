@@ -45,9 +45,11 @@ async j=>{
  await j.q('p9q1',{ok:async()=>{await j.fala('iracema','Pediu. Não exigiu. Uma palavra de diferença, outro artigo.');},x:async()=>{await j.fala('iracema','Volte ao verbo. Ele exigiu, pediu ou só deixou de fazer?');}});
  await j.fala('iracema','Já sei o que vão dizer: que avisar não era função dele. Que era só um favor.');
  await j.q('p9q2',{ok:async()=>{await j.fala('iracema','O cargo abria a porta. Ele cobrava a entrada.');},x:async()=>{await j.fala('iracema','É o que ele vai alegar. O STJ já respondeu. Leia comigo.');}});
- await j.narra('O telefone da mesa toca. Ela põe no viva-voz sem perguntar.');
+ await j.toca('iracema',{nome:'Gabinete de um superior',viva:1});
+ await j.narra('Ela põe no viva-voz sem perguntar.');
  await j.fala('fausto','Iracema, esse caso do galpão já deu. Mande para outra unidade e tire o seu pessoal. É um pedido de amigo.');
  await j.fala('iracema','Então o amigo me manda por escrito, com o motivo. Até lá, a pasta fica comigo. Boa noite.');
+ j.desliga();
  await j.narra('Ela desliga. A mão demora a sair do telefone.');
  await j.fala('iracema','Faz seis anos, uma voz igual a essa me pediu a mesma coisa. Eu obedeci. Escrevi numa folha o que faria diferente. Está nesta gaveta.');
  await j.humana('iracema',contou?'Você se lembra do primeiro dia. As chaves, o sobrinho, a câmera. Você contou tudo a Wagner na calçada.':'Você se lembra da pergunta sobre o mandado. Do telefone na rua do Farol. Você percebeu antes e não contou a ninguém.','O que você faz com isso?',[

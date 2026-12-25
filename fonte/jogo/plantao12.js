@@ -91,17 +91,19 @@ async j=>{
  await j.lugar('delegacia','noite','03:07',{seco:1});
  j.poe('eu',9,7.85,0,{senta:1});j.poe('jurandir',13.05,13.6,-90,{senta:1});j.poe('caique',6.85,12.7,90,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});
  await j.titulo('03:07','A última pergunta','Caso principal');
- await j.narra('O telefone toca. Você espera ouvir alguém pedindo uma pizza.');
+ await j.toca('eu',{txt:'São três e sete, outra vez.'});
+ await j.narra('Você espera ouvir alguém pedindo uma pizza.');
  await j.fala('heitor','Sou eu. Estou na esquina da sua delegacia, com o caderno do Baltazar na mão. Contas, datas, nomes. O meu está lá. É a prova que falta, não é?');
  await j.fala('heitor','Desça sozinh{o|a|e}. Eu entrego. Você rasga duas folhas, leva o resto ao fórum e vira herói. Sem advogada, sem papel. Ninguém precisa saber como apareceu.');
  await j.narra('Pela janela, dá para vê-lo. Um homem parado debaixo de um poste, com um caderno embaixo do braço. Dezoito passos. A pasta do caso está na sua mesa, com um lugar vazio no meio.');
  await j.q('p12q11',{ok:async()=>{
    await j.fala('eu','Não. Se quiser entregar, a porta da frente está aberta. Venha com a doutora Samira, e a delegada recebe tudo por escrito. As folhas todas.');
-   await j.narra('Silêncio. Dá para ouvir a respiração dele e a sua. Você conta a Iracema, palavra por palavra, e escreve a hora.');
+   await j.narra('Silêncio. Dá para ouvir a respiração dele e a sua.');j.desliga();
+   await j.narra('Você conta a Iracema, palavra por palavra, e escreve a hora.');
    await j.narra('Às cinco e vinte, a porta da frente se abre. É Samira, com o cabelo molhado do banho, e Heitor atrás dela. Ele quer um acordo. Do jeito que a lei permite. O caderno chega inteiro.');
    j.pista('O caderno de contas','Entregue com advogada, por escrito, com todas as folhas. O acordo ainda depende do juiz.');},
-  E:async()=>{await j.narra('Você desliga e não conta a ninguém. Às seis, a câmera da esquina mostra Heitor pondo o caderno numa lixeira em chamas. Iracema pergunta se alguém sabia. Você demora a responder.');await j.fala('eu','Eu sabia. Ele ligou para mim.');},
-  x:async()=>{await j.narra('Você desce. Dezoito passos. O caderno está morno do braço dele. Quando você volta, Iracema está no corredor, de luz acesa.');await j.fala('iracema','Como isso chegou até você?');await j.narra('É a pergunta que Samira vai fazer daqui a cinco horas. Você tenta três respostas. Nenhuma fica de pé. O caderno vai para um envelope. Por fora, uma palavra: “ilícita”.');}},{ok:{leg:12,prova:14,conf:6},x:{leg:-18,prova:-16,conf:-8},marca:'fora',dOk:'Recusei o caderno na calçada. Ele entrou pela porta da frente.',dX:'Deixei a prova que faltava se perder por um caminho torto.'});
+  E:async()=>{j.desliga();await j.narra('Você desliga e não conta a ninguém. Às seis, a câmera da esquina mostra Heitor pondo o caderno numa lixeira em chamas. Iracema pergunta se alguém sabia. Você demora a responder.');await j.fala('eu','Eu sabia. Ele ligou para mim.');},
+  x:async()=>{j.desliga();await j.narra('Você desce. Dezoito passos. O caderno está morno do braço dele. Quando você volta, Iracema está no corredor, de luz acesa.');await j.fala('iracema','Como isso chegou até você?');await j.narra('É a pergunta que Samira vai fazer daqui a cinco horas. Você tenta três respostas. Nenhuma fica de pé. O caderno vai para um envelope. Por fora, uma palavra: “ilícita”.');}},{ok:{leg:12,prova:14,conf:6},x:{leg:-18,prova:-16,conf:-8},marca:'fora',dOk:'Recusei o caderno na calçada. Ele entrou pela porta da frente.',dX:'Deixei a prova que faltava se perder por um caminho torto.'});
 },
 async j=>{
  const f=j.final();
@@ -142,6 +144,7 @@ async j=>{
   {t:'Os nomes das pessoas que passaram pela porta.',ef:{conf:1},m:'pessoas',d:'Escrevi na última página o nome de cada pessoa que passou pela porta.',faz:async()=>{await j.narra('Luzia, Josué, Ivone, Davi, Neide, Celeste, Igor, Marina, Dalva, Deco, Amaro, Bel, Nando. A folha acaba antes da lista. Você continua na contracapa.');}},
   {t:'Uma pergunta para mim, para eu reler daqui a um ano.',ef:{conf:1},m:'eu',d:'Escrevi na última página uma pergunta para reler daqui a um ano.',faz:async()=>{await j.narra('Você escreve, fecha o caderno e não mostra a ninguém. Caíque não pergunta. Está aprendendo.');}}
  ],'pagina');
- await j.narra('O telefone toca. Os seis se olham. Você atende.');
+ await j.toca('eu',{txt:'Os seis se olham.'});
+ await j.fala('eu','Delegacia da Maré Alta. Pode falar, eu estou ouvindo.');
  j.fecha(f);
 }]};
