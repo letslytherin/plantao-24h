@@ -57,7 +57,7 @@ async j=>{
 /* 2 — armarinho */
 async j=>{
  await j.lugar('delegacia','manha','10:30');
- j.poe('eu',9,6.9,0);j.poe('wagner',11,6.6,-60);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',9.4,5.4,180);j.poe('caique',12.4,10.2,180);j.poe('otavio',9,.95,0,{senta:1});
+ j.poe('eu',9,6.9,0);j.poe('wagner',11,6.6,-60);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',9.4,5.4,0);j.poe('caique',12.4,10.2,180);j.poe('otavio',9,.95,0,{senta:1});
  await j.titulo('10:30','O dinheiro do caixa','Caso principal');
  await j.fala('iracema','Sumiu dinheiro do Armarinho Aurora. O dono acusa um ex-funcionário. {nome}, o caso é seu. Comece pelo lugar.');
  await j.fala('wagner','Eu vou junto. Wagner, da outra unidade. Vim emprestado e já me sinto em casa.');
@@ -101,7 +101,7 @@ async j=>{
  await j.q('p1q6',{
   ok:async()=>{await j.fala('eu','Aqui está a intimação, com o dia e a hora. O senhor pode vir com advogado. Se não quiser responder a alguma pergunta, é um direito seu.');await j.fala('josue','Hoje mesmo, às quatro. Eu vou. Só não queria sair daqui como ladrão.');},
   A:forca,C:forca,D:forca,
-  E:async()=>{await j.narra('Você dá um passo para dentro. O rádio da cozinha para. Josué responde olhando para o corredor, onde a mãe dorme.');await j.lugar('delegacia','tarde','14:20');j.poe('eu',9,6.9,0);j.poe('samira',10.3,6.4,-70);j.poe('iracema',9.2,5.2,180);await j.fala('samira','Meu cliente foi interrogado dentro de casa, sem saber que podia ficar calado. Vou pedir que isso saia do caso.');await j.fala('iracema','E vai sair. A doutora está certa.');}
+  E:async()=>{await j.narra('Você dá um passo para dentro. O rádio da cozinha para. Josué responde olhando para o corredor, onde a mãe dorme.');await j.lugar('delegacia','tarde','14:20');j.poe('eu',9,6.9,0);j.poe('samira',10.3,6.4,-70);j.poe('iracema',9.2,5.2,0);await j.fala('samira','Meu cliente foi interrogado dentro de casa, sem saber que podia ficar calado. Vou pedir que isso saia do caso.');await j.fala('iracema','E vai sair. A doutora está certa.');}
  },{ok:{leg:8,prova:8,conf:6},x:{leg:-15,prova:-20,conf:-12},marca:'porta',dOk:'Na porta de Josué, entreguei a intimação e respeitei o tempo dele.',dX:'Na porta de Josué, passei por cima do que a lei permite.'});
  if(j.m('porta')==='ok')await j.humana('josue','Josué pega o papel, mas não fecha a porta. A vizinha continua atrás da cortina.','O que você diz antes de ir?',[
   {t:'“Obrigad{o|a|e} por me atender. Até as quatro.”',ef:{conf:3},m:'gentil',d:'Agradeci a Josué na porta, para a rua ouvir.',faz:async()=>{await j.fala('josue','Até as quatro.');await j.narra('Ele fala um pouco mais alto do que precisava. A cortina se fecha.');}},

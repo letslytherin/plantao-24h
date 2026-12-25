@@ -10,7 +10,7 @@ fontes:[
 cenas:[
 async j=>{
  await j.lugar('delegacia','manha','07:40');
- j.poe('eu',11,6.3,60);j.poe('wagner',12.6,6.4,-60);j.poe('iracema',11.8,5,180);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',8,12,0);
+ j.poe('eu',11,6.3,60);j.poe('wagner',12.6,6.4,-60);j.poe('iracema',11.8,5,0);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',8,12,0);
  await j.titulo('Plantão 5','Preso na hora','Sábado de feira. Sete e quarenta.');
  await j.fala('wagner','Achei o homem dos celulares. É simples: eu ligo e encomendo dez. Ele traz, a gente prende. Antes do almoço.');
  await j.narra('Jurandir ri. Caíque quase bate palmas. Iracema não diz nada e olha para você.');

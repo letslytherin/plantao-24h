@@ -55,7 +55,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','noite','22:30');
- j.poe('eu',9,6.4,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',12.4,10.2,180);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',11.4,5,180);j.poe('zuleide',1.3,10,0,{senta:1});
+ j.poe('eu',9,6.4,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',12.4,10.2,180);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',11.4,5,0);j.poe('zuleide',1.3,10,0,{senta:1});
  await j.titulo('22:30','A câmera 4','As imagens chegaram');
  await j.narra('Na tela, a praça embaçada. Uma capa amarela atravessa o quadro empurrando o carrinho. Junto do vídeo, veio um texto da central.');
  await j.q('p13q13',{ok:async()=>{await j.fala('iracema','Isso. “Alguém”. Se você escrevesse “o ladrão”, eu devolvia o papel.');},x:async()=>{await j.fala('iracema','Onde está escrito isso? Mostre com o dedo. O papel só diz o que diz.');}});

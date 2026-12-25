@@ -50,7 +50,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','tarde','16:30');
- j.poe('eu',10.4,6.6,-40);j.poe('pmrui',12.2,6.4,-90);j.poe('iracema',11.4,4.6,180);j.poe('caique',9,8.4,30);j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ j.poe('eu',10.4,6.6,-40);j.poe('pmrui',12.2,6.4,-90);j.poe('iracema',11.4,4.6,0);j.poe('caique',9,8.4,30);j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
  await j.titulo('16:30','Cada um no seu lugar','Sala da equipe');
  await j.fala('pmrui','Eu fiquei na rua acalmando o povo. Vocês foram atrás do áudio. Está certo assim?');
  await j.q('p18q15',{ok:async()=>{await j.fala('pmrui','Rua comigo, investigação com vocês. Está escrito.');}});
