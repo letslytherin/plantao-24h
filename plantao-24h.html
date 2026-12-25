@@ -78,6 +78,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;back
 @media(min-width:721px) and (orientation:landscape){.mapa{aspect-ratio:auto;height:clamp(300px,calc(100vh - 262px),560px)}#tela.larga .papel{padding-top:30px;padding-bottom:18px}#tela.larga h1{margin-bottom:2px}.mapa b{padding:1px 2px}}@media(min-width:721px) and (max-height:700px){.mapa img{width:42px;height:42px}.mapa button{gap:2px}}
 #segue{white-space:nowrap}@media(max-width:480px){#doca button{font-size:.62rem}#segue{padding:0 22px}}
 #mini{position:fixed;left:12px;top:122px;z-index:4;width:176px;background:#0b333be8;border:2px solid var(--ambar);border-radius:16px;padding:4px 7px 7px;color:#f6ead2;text-align:left}#mini b{display:block;font-size:.84rem;font-weight:650;padding:0 3px 2px}#mini canvas{width:100%;display:block;border-radius:8px}#mini[hidden]{display:none}@media(max-width:720px),(orientation:portrait){#mini{top:200px;width:138px}}@media(max-width:480px){#mini{top:204px}}@media(max-height:480px){#mini{display:none}}
+.cta{background:#7a5a12}.ditos{margin:12px 0 0;padding:0 0 0 24px;color:var(--deb)}.ditos li{padding:2px 0}.ditos b{color:var(--ink)}.agora{margin-top:12px;padding:12px 14px 14px;border-radius:16px;background:#f8edd2;border:2px solid var(--ambar)}.agora .per{margin:0 0 8px;font-size:1.08rem}.agora .op.h{border-color:#d9bd72}.agora .op:disabled{opacity:.45}.fb{background:#fffdf7;border-left:5px solid var(--lei);border-radius:8px;padding:8px 12px;margin:0 0 10px}.fb.vi{border-color:var(--ok)}
+.visor{display:flex;gap:10px}.visor output{flex:1;min-width:0;min-height:50px;border-radius:12px;background:#fffdf7;border:2px solid var(--lin);font:700 1.5rem/46px Georgia,serif;text-align:center}.tecl{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:9px}.tecl button{min-height:48px;border-radius:12px;background:#fffdf7;border:2px solid var(--lin);font-size:1.2rem;font-weight:700;color:var(--ink)}.tecl button:active{background:var(--ambar)}
+.nv{color:#0f5a3a}.falta{color:var(--lei)}.dsa,.dco{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}.dsa>div{background:var(--papel2);border-radius:14px;padding:8px 12px}.dsa span{font-weight:700;font-size:.9rem}.dsa p{display:flex;gap:8px;margin:6px 0 0}.dsa i{font-style:normal;width:62px;height:62px;border-radius:14px 14px 26px 26px;background:#c9a06e;border-top:7px solid #8c6535;display:grid;place-items:center;font-size:1.15rem}.dsa .nv,.dsa .falta{color:#2a1c0c}
+.ddz{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}.ddz i{font-style:normal;min-height:46px;border-radius:9px;background:var(--papel2);display:grid;place-items:center;border:2px solid transparent}.ddz .s{background:#f0b9a4;border-color:var(--lei)}.ddz b{color:var(--ink);font-size:.95rem}.dfi{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.dfi i{font-style:normal;font-weight:700;min-width:48px;padding:10px 8px;text-align:center;border-radius:11px;background:var(--papel2);border:2px solid transparent}.dfi .s{background:#fbe3ae;border-color:var(--ambar)}
+.dta,.dco table{border-collapse:separate;border-spacing:0;background:#fffdf7;border:2px solid var(--lin);border-radius:12px;overflow:hidden;margin-top:12px}.dco table{flex:1 1 210px;margin:0}.dta th,.dta td,.dco th,.dco td{padding:6px 12px;text-align:left;border-top:1px solid var(--lin)}.dta tr:first-child th,.dco tr:first-child th{border-top:0;background:var(--papel2);font-size:.9rem}
+.dve{display:grid;grid-template-columns:1fr 1fr;max-width:330px;margin:12px auto 0;text-align:center;font-weight:700;font-size:.9rem}.dve div{grid-column:1/-1;position:relative;height:130px;display:grid;grid-template-columns:1fr .7fr 1fr;place-items:center;font-size:1.25rem}.dve div:before,.dve div:after{content:"";position:absolute;top:0;width:62%;height:100%;border-radius:50%;border:3px solid #14555f;background:#3f9aa033}.dve div:before{left:0}.dve div:after{right:0;border-color:var(--lei);background:#e2704a2b}.dve i{font-style:normal;z-index:1}
+.ctb{border:2px solid var(--ambar);margin-top:14px}.lct{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px}.lct button{text-align:left;background:var(--papel2);border-radius:14px;padding:11px 14px;min-height:62px;border-left:7px solid var(--lin);color:var(--ink)}.lct .f{border-color:var(--ok);background:#e2ecdc}.lct small{display:block;color:var(--deb)}
 </style></head><body>
 <canvas id="cv" aria-label="Cenário em 3D"></canvas><div id="marcas"></div>
 <header id="topo" hidden><div id="hora"></div><div id="med"></div><div id="fitas"></div><button type="button" id="bcad">Caderno <b id="ncad">0</b></button></header>
@@ -158,6 +165,11 @@ luzia:{nome:'Luzia',cargo:'Atendente de padaria',cor:'#8a5a86',ap:{pele:'#4f3021
 };
 window.FL={mp138: "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=483963", prazo: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2024/14112024-Medidas-protetivas-da-Lei-Maria-da-Penha-devem-ser-aplicadas-sem-prazo-determinado.aspx", fora: "https://noticias.stf.jus.br/postsnoticias/lei-maria-da-penha-medidas-protetivas-se-aplicam-fora-do-contexto-domestico-decide-stf/", honra: "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=511556", corr: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias-antigas/2018/2018-10-04_08-01_Corrupcao-passiva-e-consumada-mesmo-que-o-ato-seja-estranho-as-atribuicoes-do-servidor.aspx", confis: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2024/28082024-Terceira-Secao-fixa-teses-sobre-admissao-de-confissoes-feitas-a-policia-no-momento-da-prisao.aspx", estat: "https://www.stf.jus.br/arquivo/informativo/documento/informativo1090.htm", infil: "https://noticias.stf.jus.br/postsnoticias/2a-turma-anula-provas-decorrentes-de-infiltracao-policial-realizada-sem-autorizacao-da-justica/", escuta: "https://www.stf.jus.br/arquivo/informativo/documento/informativo1047.htm", maconha: "https://noticias.stf.jus.br/postsnoticias/stf-define-40-gramas-de-maconha-como-criterio-para-diferenciar-usuario-de-traficante/", temp: "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=481715", eca: "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=419324", fuga: "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=453269"};
 window.GLOSSARIO={
+'abolitio criminis':'Quando uma lei nova diz que um fato deixou de ser crime.',
+'ubiquidade':'Vale o lugar onde a pessoa agiu e também o lugar onde veio o resultado.',
+'tipicidade material':'O fato feriu de verdade aquilo que a lei protege. Não basta caber na letra da lei.',
+'arrependimento posterior':'Em crime sem violência, devolver a coisa por vontade própria até o recebimento da denúncia. Diminui a pena.',
+'fato misto':'Fato que, ao mesmo tempo, troca elementos do patrimônio e muda o patrimônio líquido.',
 'facção':'Grupo criminoso que usa violência ou ameaça para mandar em um lugar ou em uma população.',
 'violência vicária':'Ferir alguém próximo da mulher, como filho, mãe ou parente, para atingir a mulher.',
 'coabitação':'Morar na mesma casa.',
@@ -1001,6 +1013,650 @@ o:['30 dias em 12 meses.','60 dias em 12 meses.','30 dias em 6 meses.','90 dias 
 p:['Trinta é um número comum em outras regras, não nesta.','É o inciso IX: sessenta dias interpolados, no período de doze meses.','O período é de doze meses.','A lei não usa esses números.','Há um período fechado: doze meses.'],
 f:'Sessenta salteados em doze meses.',pg:'“Interpolados” quer dizer salteados. É diferente de abandono do cargo, que é outra hipótese do mesmo artigo.',dica:'São dois meses de faltas dentro de um ano.'}
 });}
+</script>
+<script>/* Plantões extras 13 a 15: Português, lei penal no tempo/insignificância e Contabilidade.
+ nq(id, matéria, tema, assunto do painel ou '', artigo, link, posição da certa, enunciado, lista de pares alternativa e motivo com a certa primeiro, regra, pegadinha, dica) */
+{const PL='https://www.planalto.gov.br/ccivil_03/',CP=PL+'decreto-lei/del2848compilado.htm',CF=PL+'constituicao/constituicao.htm',LSA=PL+'leis/l6404compilada.htm',CFC='https://www1.cfc.org.br/sisweb/SRE/docs/',EC=CFC+'NBCTGEC.pdf',ITG=CFC+'ITG2000(R1).pdf',MR='https://www.gov.br/pt-br/servicos/consultar-o-manual-de-redacao-da-presidencia-da-republica',STJ='https://scon.stj.jus.br/docs_internet/jurisprudencia/tematica/download/SU/Verbetes/VerbetesSTJ.pdf',STF='https://www.stf.jus.br/arquivo/cms/jurisprudenciaSumula/anexo/Enunciados_Sumulas_STF_1_a_736_Completo.pdf';
+const LP='Português',DP='Direito Penal',CT='Contabilidade',PI='Princípios penais e insignificância';
+const nq=(id,mat,tema,ass,art,link,g,e,L,f,pg,dica)=>{const M=L.slice(1);M.splice(g,0,L[0]);QUESTOES[id]={mat,tema,selo:'treino',art,link,e,o:M.map(x=>x[0]),p:M.map(x=>x[1]),g,f,pg,dica};if(ass)QUESTOES[id].ass=ass;};
+
+/* ---------- 13: Português ---------- */
+nq('p13q1',LP,'Pedido que se entende','','Manual de Redação da Presidência da República, capítulo I',MR,3,
+'Um agente precisa pedir à central de trânsito as imagens de uma câmera. A redação que atende à clareza, à concisão e à impessoalidade é',
+[['Solicito as imagens da câmera 4, da praça, gravadas em 4 de maio de 2026, das 18h às 20h.','Diz o que quer, de qual câmera, de que dia e de que horas. Nada sobra e nada falta.'],
+['Venho, por meio deste, com o mais elevado respeito, solicitar as imagens de que necessito.','Muita cerimônia e nenhuma informação. Quais imagens? De quando?'],
+['Preciso muito das imagens da praça, pois fiquei com pena da senhora que foi prejudicada.','O texto oficial fala em nome do órgão. A pena de quem escreve não entra.'],
+['Pessoal, mandem aí as imagens da câmera 4 da praça, de 4 de maio, das 18h às 20h.','Tem os dados, mas falta formalidade.'],
+['Solicito as imagens de câmera da praça referentes aos fatos ocorridos recentemente.','“Recentemente” não é data. Quem lê não sabe o que procurar.']],
+'Texto oficial bom responde: o quê, de onde, de quando. Sem enfeite.','Palavra bonita parece formal, mas formalidade não é enrolação. A banca põe a opção cheia de cerimônia para você escolher.','Se você trabalhasse na central, com qual pedido acharia as imagens?');
+nq('p13q2',LP,'Ofício, aviso ou memorando','','Manual de Redação da Presidência da República, 3ª edição, item 5',MR,1,
+'De acordo com a 3ª edição do Manual de Redação da Presidência da República, a comunicação escrita entre dois setores do mesmo órgão recebe o nome de',
+[['ofício.','Desde 2018 há um padrão só. O que se chamava aviso, ofício ou memorando agora se chama ofício.'],
+['memorando.','Era assim até a 2ª edição. A 3ª acabou com essa separação.'],
+['aviso.','Era o nome usado entre ministros. Também virou ofício.'],
+['circular.','Circular é um tipo de ofício: um órgão escreve para vários ao mesmo tempo.'],
+['exposição de motivos.','É o documento que um ministro dirige ao Presidente para propor ou explicar algo.']],
+'Padrão ofício: um nome só para os três antigos.','Quem estudou por material velho marca memorando. Leia a edição citada no enunciado.','A 3ª edição juntou três documentos em um.');
+nq('p13q3',LP,'Como terminar o ofício','','Manual de Redação da Presidência da República, item 5.1.7',MR,4,
+'Uma delegada escreve ao chefe da Polícia Civil, que está acima dela na hierarquia. Segundo o Manual de Redação da Presidência da República, o fecho do ofício deve ser',
+[['Respeitosamente,','É o fecho para autoridade de hierarquia superior à de quem escreve.'],
+['Atenciosamente,','É o fecho para quem tem a mesma hierarquia ou hierarquia inferior, e para os demais casos.'],
+['Cordialmente,','Comum em e-mail de empresa. O Manual não traz esse fecho.'],
+['Com protestos de elevada estima,','Fórmula antiga. O Manual reduziu os fechos a dois.'],
+['Sem mais para o momento,','É frase vazia. Também não está entre os dois fechos do Manual.']],
+'Para cima: Respeitosamente. Para os outros: Atenciosamente.','As duas palavras são educadas. O que decide é a posição de quem recebe em relação a quem escreve.','Quem recebe está acima ou não de quem escreve?');
+nq('p13q4',LP,'Vossa Senhoria e o verbo','','Manual de Redação da Presidência da República, item 4',MR,2,
+'Assinale a opção em que a concordância com o pronome de tratamento está correta.',
+[['Vossa Senhoria enviará o seu relatório amanhã.','O verbo e o possessivo ficam na 3ª pessoa: enviará, seu. Como se fosse “você”.'],
+['Vossa Senhoria enviareis o vosso relatório amanhã.','“Enviareis” e “vosso” são de vós. “Vossa Senhoria” não pede vós.'],
+['Vossa Senhoria enviará o vosso relatório amanhã.','O verbo está certo, mas “vosso” não. É “seu”.'],
+['Vossa Senhoria enviarás o teu relatório amanhã.','“Enviarás” e “teu” são de tu.'],
+['Vossa Senhoria enviareis o seu relatório amanhã.','O possessivo está certo, mas o verbo está em vós.']],
+'Vossa Senhoria se comporta como você: ele envia, o seu relatório.','O “Vossa” do nome puxa para “vosso”. É aí que a pessoa escorrega.','Troque por “você” e leia de novo.');
+nq('p13q5',LP,'A data do ofício','','Manual de Redação da Presidência da República, item 5.1.3',MR,0,
+'Segundo o Manual de Redação da Presidência da República, a data de um ofício está corretamente escrita em',
+[['Recife, 4 de maio de 2026.','Cidade sem a sigla do estado, dia sem zero, mês com letra minúscula e ponto no fim.'],
+['Recife-PE, 4 de maio de 2026.','A sigla do estado não entra depois do nome da cidade.'],
+['Recife, 04 de maio de 2026.','O dia não leva zero à esquerda.'],
+['Recife, 4 de Maio de 2026.','Mês se escreve com letra minúscula.'],
+['Recife, 04/05/2026','O mês vai por extenso, o dia vai sem zero, e falta o ponto final.']],
+'Cidade, dia sem zero, mês minúsculo por extenso, ponto final. O primeiro dia é 1º.','Cada opção errada tem um defeito pequeno. Confira quatro coisas: estado, zero, letra do mês e ponto.','Procure a única sem sigla, sem zero e sem maiúscula no mês.');
+nq('p13q6',LP,'No entanto','','Norma-padrão: conectores (oposição)','',2,
+'“O cadeado estava fechado; no entanto, o carrinho sumiu.” Sem mudar o sentido nem a correção do trecho, a expressão “no entanto” pode ser substituída por',
+[['todavia.','Todavia também mostra oposição: esperava-se uma coisa e aconteceu outra.'],
+['portanto.','Portanto indica conclusão. O cadeado fechado não explica o sumiço.'],
+['porquanto.','Porquanto quer dizer “porque”. Indica explicação.'],
+['conquanto.','Conquanto quer dizer “embora”. Pediria outra frase: “conquanto o cadeado estivesse fechado”.'],
+['por conseguinte.','Quer dizer “por isso”. Indica consequência.']],
+'Mas, porém, contudo, todavia, entretanto, no entanto: a mesma família.','Portanto, porquanto e conquanto têm som parecido e sentidos diferentes. A banca conta com a pressa.','Troque por “mas”. Funcionou? Procure o irmão do “mas”.');
+nq('p13q7',LP,'Apesar da chuva','','Norma-padrão: conectores (concessão)','',4,
+'“Apesar da chuva, o vigia viu o carrinho.” O sentido original do trecho é preservado em',
+[['A despeito da chuva, o vigia viu o carrinho.','“A despeito de” é o mesmo que “apesar de”: a chuva atrapalhava, mas não impediu.'],
+['Em virtude da chuva, o vigia viu o carrinho.','“Em virtude de” indica causa, como se ele tivesse visto por causa da chuva.'],
+['Diante da chuva, o vigia viu o carrinho.','Perde a ideia de que a chuva atrapalhava.'],
+['Graças à chuva, o vigia viu o carrinho.','Inverte tudo: a chuva passa a ajudar.'],
+['Na falta da chuva, o vigia viu o carrinho.','Agora nem choveu.']],
+'Apesar de, a despeito de, não obstante: havia um obstáculo, e ele não impediu.','“A despeito de” é pouco usada na conversa. A pessoa desconfia dela por ser estranha, e ela é a certa.','A chuva ajudou, atrapalhou ou causou?');
+nq('p13q8',LP,'Haver e fazer','','Norma-padrão: concordância verbal','',1,
+'Assinale a opção correta quanto à concordância verbal.',
+[['Faz três horas que o carrinho sumiu, e havia duas pessoas na praça.','“Faz”, com tempo, e “havia”, com sentido de existir, ficam no singular.'],
+['Fazem três horas que o carrinho sumiu, e havia duas pessoas na praça.','Fazer, quando indica tempo passado, não vai para o plural.'],
+['Faz três horas que o carrinho sumiu, e haviam duas pessoas na praça.','Haver, no sentido de existir, não vai para o plural.'],
+['Faz três horas que o carrinho sumiu, e existia duas pessoas na praça.','Existir é um verbo comum e concorda: existiam duas pessoas.'],
+['Devem fazer três horas que o carrinho sumiu, e havia duas pessoas na praça.','O auxiliar também fica no singular: deve fazer três horas.']],
+'Faz dois anos. Havia dez pessoas. Mas: existiam dez pessoas.','Haver e existir têm o mesmo sentido, mas só existir vai para o plural.','Procure dois verbos teimosos, que ficam no singular.');
+nq('p13q9',LP,'Mudar a voz sem mudar o tempo','','Norma-padrão: vozes do verbo','',3,
+'“A central enviará as imagens.” Na voz passiva, com o mesmo sentido e o mesmo tempo verbal, a frase é',
+[['As imagens serão enviadas pela central.','“Enviará” é futuro, e “serão enviadas” também. Quem recebia a ação virou sujeito.'],
+['As imagens foram enviadas pela central.','“Foram” é passado. O original fala do futuro.'],
+['As imagens seriam enviadas pela central.','“Seriam” indica condição. O original afirma que vai acontecer.'],
+['A central será enviada pelas imagens.','Trocou os papéis: agora as imagens enviam a central.'],
+['A central terá enviado as imagens.','Continua na voz ativa: a central ainda faz a ação.']],
+'Na passiva, o verbo ser fica no tempo do verbo original.','As opções mudam só o tempo do verbo ser. O sentido parece igual a quem lê depressa.','O original fala de ontem ou de amanhã?');
+nq('p13q10',LP,'A vírgula que inclui todo mundo','','Norma-padrão: orações adjetivas e pontuação','',0,
+'Compare: (1) “Os guardas que estavam na praça ajudaram.” (2) “Os guardas, que estavam na praça, ajudaram.” Com as vírgulas, a frase 2 passa a informar que',
+[['todos os guardas de que se fala estavam na praça.','Entre vírgulas, a oração é uma explicação que vale para o grupo inteiro.'],
+['somente alguns dos guardas estavam na praça.','Esse é o sentido da frase 1, sem vírgulas: separa uma parte do grupo.'],
+['os guardas ajudaram porque estavam na praça.','Nenhuma das frases indica causa.'],
+['os guardas ajudaram apenas quando saíram da praça.','Nenhuma das frases fala de saída.'],
+['o sentido é o mesmo, pois a vírgula é opcional.','Aqui a vírgula muda quem está no grupo.']],
+'Sem vírgula, separa uma parte. Com vírgulas, explica o todo.','A banca costuma dizer que tirar a vírgula “mantém o sentido”. Nesse tipo de frase, quase nunca mantém.','Na frase 2, sobrou algum guarda fora da praça?');
+nq('p13q11',LP,'O “como” que não compara','','Norma-padrão: orações subordinadas adverbiais','',2,
+'“Como informou o vigia, o portão estava aberto.” A oração iniciada por “Como” exprime ideia de',
+[['conformidade.','Dá para trocar por “conforme” ou “segundo”: conforme informou o vigia.'],
+['causa.','Seria causa em “Como chovia, ele entrou”, com sentido de “já que”.'],
+['comparação.','Seria comparação em “corria como um atleta”.'],
+['condição.','Condição se faz com “se” ou “caso”.'],
+['finalidade.','Finalidade se faz com “para que”.']],
+'Como = conforme, conformidade. Como = já que, causa. Como = igual a, comparação.','O “como” tem vários empregos. Não decore a palavra: troque e veja qual troca cabe.','Troque por “já que” e depois por “conforme”.');
+nq('p13q12',LP,'O sentido de corroborar','','Norma-padrão: sentido das palavras','',4,
+'“As imagens corroboram o relato do vigia.” Sem mudar o sentido, a palavra “corroboram” pode ser substituída por',
+[['confirmam.','Corroborar é dar força, confirmar.'],
+['contradizem.','É o contrário: contradizer é desmentir.'],
+['completam.','Completar é acrescentar o que falta. Corroborar é reforçar o que já foi dito.'],
+['antecipam.','Antecipar é dizer ou fazer antes.'],
+['resumem.','Resumir é contar em menos palavras.']],
+'Corroborar é confirmar.','“Completam” parece caber, mas muda a ideia. Reforçar não é acrescentar.','As imagens estão do lado do vigia ou contra ele?');
+nq('p13q13',LP,'O que o texto permite concluir','','Compreensão e interpretação de textos','',1,
+'“A câmera 4 gravou a praça das 18h às 19h10. Depois, faltou energia. Às 18h52, uma pessoa de capa amarela empurra o carrinho em direção à oficina. O rosto não aparece.” É correto concluir do texto que',
+[['alguém levou o carrinho na direção da oficina antes da falta de energia.','18h52 vem antes de 19h10. E “uma pessoa” é “alguém”. Está tudo no texto.'],
+['o dono da oficina levou o carrinho.','O texto fala da direção, não de quem era a pessoa.'],
+['a energia faltou por causa da chuva.','O texto nem cita chuva. Isso é suposição.'],
+['a câmera 4 é a única instalada na praça.','O texto fala da câmera 4. Não diz quantas existem.'],
+['a pessoa de capa amarela cobriu o rosto de propósito.','O rosto não aparece. O motivo não é informado.']],
+'Na interpretação, a certa é a que você aponta com o dedo no texto.','Quatro opções são possíveis na vida real. Nenhuma delas está escrita.','Para cada opção, pergunte: em que linha está isso?');
+nq('p13q14',LP,'Crase','','Norma-padrão: crase','',3,
+'Assinale a opção em que o sinal indicativo de crase foi empregado corretamente.',
+[['Zuleide voltou à praça na manhã seguinte.','Voltar pede “a”, e “praça” aceita “a”. A mais a dá à. Teste: voltou ao parque.'],
+['O carrinho foi levado à partir das 18h52.','“Partir” é verbo. Antes de verbo não há crase.'],
+['O vigia entregou o carrinho à ela.','“Ela” não aceita artigo. Não há crase.'],
+['O vigia foi à pé até a oficina.','“Pé” é palavra masculina. É “a pé”.'],
+['O guarda não contou nada à ninguém.','“Ninguém” não aceita artigo. É “a ninguém”.']],
+'Troque por palavra masculina. Virou “ao”? Tem crase.','Verbo, palavra masculina, “ela” e “ninguém” não aceitam o artigo “a”.','Troque a palavra seguinte por uma masculina.');
+
+/* ---------- 14: lei penal no tempo e no espaço, princípios ---------- */
+nq('p14q1',DP,'A lei ficou mais dura depois','','CF, art. 5º, XL; CP, art. 2º',CF,2,
+'Um homem comete um crime em março. Em maio, uma lei nova aumenta a pena desse crime. Ele é julgado em agosto. O juiz deve aplicar',
+[['a lei de março, porque a mais dura não volta no tempo.','A lei penal só volta no tempo para beneficiar o réu. A de maio piora, então não alcança o fato de março.'],
+['a lei de maio, porque é a que vale no dia do julgamento.','O que conta é a lei do dia do fato, a menos que a nova seja melhor para o réu.'],
+['a lei de maio, porque o processo ainda não tinha acabado.','O andamento do processo não permite aplicar lei mais dura a fato antigo.'],
+['uma pena no meio das duas, para ser justo.','O juiz não cria pena. Ele aplica uma das leis.'],
+['as partes mais leves de cada lei, somadas.','Juntar pedaços criaria uma terceira lei. O STJ proíbe essa mistura na Súmula 501, sobre a lei de drogas.']],
+'Lei pior só vale para a frente. Lei melhor volta.','A banca usa a data do julgamento para distrair. Olhe primeiro a data do fato.','A lei nova ajuda ou piora a vida do réu?');
+nq('p14q2',DP,'O fato deixou de ser crime','','CP, art. 2º, caput',CP,0,
+'Uma pessoa cumpre pena por um fato. Uma lei nova deixa de considerar esse fato crime. Nesse caso,',
+[['acabam a pena e os efeitos penais da condenação.','É a [[abolitio criminis]]. A lei nova alcança até quem já foi condenado de vez.'],
+['a pena continua, porque a condenação já era definitiva.','Nem a condenação definitiva impede. O art. 2º manda cessar a execução.'],
+['a pena acaba, mas a pessoa continua reincidente.','A reincidência é efeito penal, e os efeitos penais também acabam.'],
+['acabam a pena e também o dever de reparar o dano.','Os efeitos civis ficam. Quem causou prejuízo ainda pode ter de pagar.'],
+['a pena é reduzida à metade.','A lei não prevê desconto. Se não é mais crime, não há mais pena.']],
+'Deixou de ser crime: some a parte penal, fica a parte civil.','A troca clássica é dizer que somem também os efeitos civis.','Separe duas coisas: a pena e o prejuízo da vítima.');
+nq('p14q3',DP,'A lei melhor chegou depois da condenação','','CP, art. 2º, parágrafo único; Súmula 611 do STF',STF,4,
+'Um réu já foi condenado, e não cabe mais recurso. Surge uma lei que diminui a pena do crime dele. Essa lei',
+[['aplica-se ao caso, e quem decide é o juiz da execução.','A lei melhor volta mesmo após o [[trânsito em julgado]]. A Súmula 611 do STF diz qual juiz aplica.'],
+['não se aplica, porque a condenação é definitiva.','O Código diz o contrário: aplica-se ainda que já haja condenação definitiva.'],
+['aplica-se ao caso, desde que a vítima concorde.','A vontade da vítima não entra nessa regra.'],
+['aplica-se somente aos crimes cometidos depois dela.','Isso vale para a lei pior. A melhor alcança o passado.'],
+['aplica-se se o réu ainda não começou a cumprir a pena.','Não importa se já começou. A lei não faz essa exigência.']],
+'Lei melhor volta sempre, até depois da condenação definitiva.','“Definitiva” assusta e faz marcar que não se aplica.','Quem cuida da pena depois que o processo acaba?');
+nq('p14q4',DP,'A lei com data para acabar','','CP, art. 3º',CP,1,
+'Uma lei com prazo marcado, de junho a agosto, cria um crime ligado a uma emergência. Em julho, um homem o comete. Em outubro, com a lei já encerrada, ele',
+[['pode ser punido, porque o fato ocorreu na vigência da lei.','A lei temporária continua valendo para o que aconteceu enquanto ela durou.'],
+['não pode ser punido, porque o fato deixou de ser crime.','O fim do prazo não é [[abolitio criminis]]. Ninguém decidiu que o fato deixou de importar.'],
+['só pode ser punido se foi preso em flagrante.','A lei não exige prisão. Exige que o fato tenha ocorrido na vigência.'],
+['só pode ser punido se a sentença saiu até agosto.','A sentença pode vir depois. Conta a data do fato.'],
+['só pode ser punido se a lei for renovada.','Não é preciso renovar. O art. 3º já garante a aplicação.']],
+'Lei temporária acaba, mas não perdoa o que houve enquanto durou.','Se fosse diferente, bastaria enrolar o processo até a lei acabar.','Em que mês ele cometeu o fato?');
+nq('p14q5',DP,'O crime que atravessou a lei nova','','Súmula 711 do STF',STF,3,
+'De fevereiro a junho, um homem mantém escondida em um depósito uma carga que sabe ser roubada. Em abril, uma lei aumenta a pena desse crime. Aplica-se',
+[['a lei nova, porque o crime ainda acontecia quando ela entrou em vigor.','Esconder é [[crime permanente]]: ele continuou de abril a junho, já com a lei nova valendo.'],
+['a lei antiga, porque o crime começou antes da lei nova.','Conta o fim da permanência, não só o começo. É a Súmula 711.'],
+['a lei antiga, porque a mais dura nunca alcança o réu.','A lei não está voltando no tempo. O crime seguiu acontecendo com ela em vigor.'],
+['a lei antiga até abril e a nova depois, com duas penas.','O crime é um só. A pena também é uma.'],
+['a lei nova, porque toda lei penal vale para fatos passados.','Só a lei melhor vale para fatos passados. Aqui o motivo é outro: o crime não tinha acabado.']],
+'Crime permanente ou continuado: vale a lei em vigor antes de ele acabar, mesmo pior.','A opção “a mais dura nunca alcança o réu” parece a regra. Falta ver que o crime não tinha terminado.','Em abril, o crime já tinha acabado?');
+nq('p14q6',DP,'Dezessete anos e um dia depois','','CP, arts. 4º e 27',CP,0,
+'Na véspera de fazer 18 anos, um jovem envia mensagens de um golpe. Três dias depois, a vítima cai e transfere o dinheiro. Para saber se ele responde como adulto, considera-se',
+[['o dia em que ele enviou as mensagens.','O tempo do crime é o da ação, mesmo que o resultado venha depois. Naquele dia, ele tinha 17.'],
+['o dia em que a vítima transferiu o dinheiro.','Esse é o dia do resultado. O art. 4º olha para a ação.'],
+['o dia em que a vítima fez a ocorrência.','A data da ocorrência não define a idade de quem agiu.'],
+['o dia do julgamento.','Se fosse assim, a demora do processo mudaria tudo.'],
+['o dia da ação ou o do resultado, tanto faz.','Essa é a regra do lugar do crime, não a do tempo.']],
+'LUTA: Lugar, Ubiquidade; Tempo, Atividade. O tempo é o da ação.','A banca troca as duas teorias: põe a regra do lugar na pergunta sobre o tempo.','Quando foi que ele agiu?');
+nq('p14q7',DP,'Golpe que veio de fora','','CP, art. 6º',CP,4,
+'De outro país, uma pessoa envia mensagens de um golpe. A vítima, em Caruaru, perde o dinheiro. Para o Código Penal, o crime foi praticado',
+[['nos dois lugares: onde se agiu e onde veio o resultado.','É a teoria da [[ubiquidade]]. Basta uma parte ter acontecido aqui para o crime ser também do Brasil.'],
+['apenas no outro país, onde a pessoa apertou o botão.','O art. 6º não olha só para a ação.'],
+['apenas no Brasil, onde a vítima perdeu o dinheiro.','O art. 6º não olha só para o resultado.'],
+['no lugar onde a pessoa for presa.','O lugar da prisão não define o lugar do crime.'],
+['no lugar onde ficam os computadores do aplicativo.','A lei fala da ação e do resultado, não do equipamento.']],
+'Lugar do crime: onde agiu, onde aconteceu ou onde deveria acontecer.','As opções com “apenas” são metades da resposta certa.','Lugar é ubiquidade. A palavra lembra “em toda parte”.');
+nq('p14q8',DP,'Furto em alto-mar','','CP, art. 5º, § 1º',CP,2,
+'Em alto-mar, dentro de um navio mercante brasileiro, um passageiro furta o relógio de outro. Aplica-se a lei brasileira porque o navio',
+[['é considerado extensão do território nacional.','Navio brasileiro privado em alto-mar conta como um pedaço do Brasil.'],
+['é público, ainda que transporte carga.','Mercante é navio de comércio, privado. O público é o do governo.'],
+['levava pelo menos um brasileiro a bordo.','A nacionalidade dos passageiros não é o motivo.'],
+['pratica atos a serviço do governo brasileiro.','Nada indica isso. Se estivesse a serviço do governo, seria Brasil em qualquer lugar.'],
+['deve voltar a um porto brasileiro.','O destino da viagem não importa.']],
+'Navio do governo: Brasil em qualquer lugar. Navio privado brasileiro: Brasil em alto-mar.','Isso é territorialidade, não crime “fora do Brasil”. O navio conta como território.','O mar é de ninguém. E o navio, é de quem?');
+nq('p14q9',DP,'Brasileiro que cometeu crime fora','','CP, art. 7º, II, b, e § 2º',CP,1,
+'Um brasileiro comete, em outro país, um roubo contra um estrangeiro. Para que a lei brasileira possa ser aplicada, é preciso, entre outras condições, que',
+[['ele entre no território nacional e o fato também seja crime no outro país.','São duas das condições do art. 7º, § 2º. Todas têm de aparecer juntas.'],
+['a vítima seja brasileira.','A regra usada aqui é a do autor brasileiro. A vítima pode ser de qualquer lugar.'],
+['ele já tenha cumprido a pena no outro país.','É o contrário: se já cumpriu a pena lá, a lei brasileira não se aplica nesse caso.'],
+['o Presidente da República autorize o processo.','Essa autorização não existe na lei.'],
+['nada mais ocorra, pois a lei segue o brasileiro sem condição.','Sem condição, só os casos do art. 7º, I, como crime contra a vida do Presidente da República.']],
+'Brasileiro que comete crime fora: a lei brasileira pode valer, mas com condições somadas.','A banca mistura o grupo sem condições com o grupo com condições.','Ele precisa estar onde para o Brasil agir?');
+nq('p14q10',DP,'O primeiro dia da pena','','CP, arts. 10 e 11',CP,3,
+'Um homem começa a cumprir pena de prisão no dia 10 de abril, às 23 horas. Na contagem do prazo penal, o dia 10',
+[['conta como um dia inteiro.','No prazo penal, o dia do começo entra na conta, e os pedaços de dia são desprezados.'],
+['não conta, pois a contagem começa no dia 11.','Essa é a regra do prazo de processo, no Código de Processo Penal.'],
+['conta apenas por uma hora.','A lei não conta em horas a pena de prisão. Despreza as frações de dia.'],
+['conta apenas se for dia útil.','Dia útil não importa no prazo penal.'],
+['conta pela metade, por ser depois do meio-dia.','Não existe meia contagem.']],
+'Prazo penal inclui o primeiro dia. Prazo de processo não inclui.','A pessoa sabe uma regra e usa no lugar da outra. Prisão é prazo penal, e contar o dia ajuda o preso.','Contar esse dia ajuda ou prejudica quem está preso?');
+nq('p14q11',DP,'O que a insignificância faz',PI,'CP, art. 1º; critérios do STF e do STJ',CP,2,
+'Quando o juiz reconhece o princípio da insignificância, o réu é absolvido porque',
+[['o fato não chega a ser típico, por falta de lesão relevante.','O fato até cabe na letra da lei, mas não feriu de verdade o que ela protege. Falta a [[tipicidade material]].'],
+['faltam provas de que ele praticou o fato.','O fato pode estar provado. O que falta é peso para ser crime.'],
+['ele agiu em estado de necessidade.','Esse é outro motivo, com regras próprias no art. 24 do Código Penal.'],
+['ele não entendia o que fazia.','Isso trata de quem não pode responder pelo ato. É outro tema.'],
+['a vítima perdoou o fato.','O perdão da vítima não é o que define a insignificância.']],
+'Insignificância: está na lei, mas não machucou o bastante para ser crime.','A banca troca por falta de provas ou por perdão. O motivo é a atipicidade.','O fato aconteceu. O que ficou faltando?');
+nq('p14q12',DP,'Quando algo é insignificante',PI,'Critérios firmados pelo STF e aplicados pelo STJ',CP,0,
+'Para o STF, o princípio da insignificância exige quatro requisitos ao mesmo tempo. Um deles é',
+[['nenhuma periculosidade social da ação.','Os quatro: ofensa mínima, nenhum perigo social, reprovação muito pequena e lesão sem expressão.'],
+['confissão do réu na delegacia.','Confessar não está entre os quatro requisitos.'],
+['devolução da coisa antes da denúncia.','Devolver pode levar a outro benefício, o [[arrependimento posterior]].'],
+['pedido de desculpas aceito pela vítima.','A lei e os tribunais não exigem desculpas para isso.'],
+['réu com menos de 21 anos na data do fato.','A idade pode diminuir a pena, mas não torna o fato insignificante.']],
+'MARI: Mínima ofensa, Ausência de perigo, Reduzida reprovação, Inexpressiva lesão.','Preço baixo, sozinho, não basta. Os quatro requisitos andam juntos.','Lembre-se da palavra MARI.');
+nq('p14q13',DP,'Pequeno valor do cofre público',PI,'Súmula 599 do STJ',STJ,4,
+'Um servidor desvia para si 40 reais de dinheiro público que guardava por causa do cargo. Segundo a súmula do STJ sobre o tema, o princípio da insignificância',
+[['não se aplica, porque o crime é contra a administração pública.','A Súmula 599 fecha a porta. Além do dinheiro, protege-se a confiança no serviço público.'],
+['aplica-se, porque o valor é muito baixo.','Nos crimes contra a administração pública, a súmula não se guia pelo valor.'],
+['aplica-se, desde que ele devolva o valor.','Devolver pode ter outros efeitos, mas não abre essa porta.'],
+['aplica-se, desde que ele nunca tenha sido punido.','Ficha limpa não afasta a súmula.'],
+['não se aplica, porque só vale para crimes violentos.','É o contrário: com violência, os tribunais costumam negar.']],
+'Contra a administração pública, a súmula diz não. Exceção que cai: imposto não pago na entrada de mercadoria, até R$ 20 mil.','O valor baixinho está ali para dar pena. Veja primeiro contra quem é o crime.','De quem era o dinheiro?');
+nq('p14q14',DP,'Quem pode criar um crime',PI,'CP, art. 1º; CF, arts. 5º, XXXIX, e 62, § 1º, I, b',CF,1,
+'Depois de uma onda de golpes, o governo quer criar um crime novo com urgência. Isso',
+[['depende de lei, e medida provisória não pode tratar de direito penal.','Só lei cria crime, e ela só vale para fatos posteriores. A Constituição proíbe medida provisória nessa matéria.'],
+['pode ser feito por medida provisória, por causa da urgência.','Urgência não basta. O art. 62 proíbe medida provisória sobre direito penal.'],
+['pode ser feito por decreto do governador.','Decreto não cria crime. E direito penal é assunto da União.'],
+['pode ser feito pelo juiz, comparando com um crime parecido.','Seria [[analogia]] contra o réu, que é proibida.'],
+['depende de lei, que valerá também para os golpes já ocorridos.','A primeira parte está certa. Mas a lei que cria crime não volta no tempo.']],
+'Sem lei anterior não há crime. E lei é lei: não é decreto nem medida provisória.','Uma opção começa certa e termina errada. Leia até o ponto final.','São duas perguntas: quem cria e a partir de quando vale.');
+
+/* ---------- 15: Contabilidade ---------- */
+nq('p15q1',CT,'Para que serve a contabilidade','','NBC TG Estrutura Conceitual, item 1.2',EC,3,
+'O objeto de estudo e a finalidade da contabilidade são, respectivamente,',
+[['o patrimônio e o fornecimento de informação útil para decidir.','Objeto é o que ela estuda. Finalidade é para que ela serve.'],
+['o lucro e o pagamento de impostos.','Lucro é só um dos resultados que ela mede. Imposto é uma obrigação, não a finalidade.'],
+['o dinheiro em caixa e o controle das vendas.','Caixa é uma parte do patrimônio.'],
+['o fornecimento de informação útil e o patrimônio.','As respostas estão certas, mas na ordem trocada.'],
+['a empresa e a punição de quem desvia dinheiro.','Empresa é onde ela se aplica. Punir não é papel da contabilidade.']],
+'Objeto: o patrimônio. Finalidade: informar para decidir.','“Respectivamente” quer dizer “nessa ordem”. A banca inverte a dupla.','O que ela estuda? E para quê?');
+nq('p15q2',CT,'Para quem é o relatório','','NBC TG Estrutura Conceitual, itens 1.2 a 1.10',EC,1,
+'Segundo a Estrutura Conceitual, os principais usuários dos relatórios financeiros de uma empresa são',
+[['investidores e credores, atuais e possíveis.','Eles põem ou emprestam dinheiro e não podem exigir os números diretamente. Dependem do relatório.'],
+['os administradores da própria empresa.','Eles já têm os dados por dentro.'],
+['os empregados e os sindicatos.','Podem usar o relatório, mas não são os principais usuários.'],
+['a polícia e o Ministério Público.','Podem usar em um caso, mas o relatório não é feito para eles.'],
+['os fiscais de tributos.','O fisco pode exigir os dados que quiser. Não depende desse relatório.']],
+'O relatório é para quem põe ou empresta dinheiro e está do lado de fora.','“Administradores” parece natural, porque eles mandam. Mas eles já veem tudo por dentro.','Quem está de fora e precisa decidir se empresta?');
+nq('p15q3',CT,'As duas qualidades principais','','NBC TG Estrutura Conceitual, itens 2.5 a 2.19',EC,4,
+'As características qualitativas fundamentais da informação financeira são',
+[['relevância e representação fidedigna.','Relevante: faz diferença na decisão. Fidedigna: mostra o que de fato aconteceu.'],
+['comparabilidade e verificabilidade.','São qualidades de melhoria: ajudam, mas não são as fundamentais.'],
+['tempestividade e compreensibilidade.','Também são qualidades de melhoria.'],
+['relevância e comparabilidade.','A primeira é fundamental. A segunda é de melhoria.'],
+['prudência e representação fidedigna.','A segunda é fundamental. A prudência só apoia a neutralidade.']],
+'Fundamentais são duas: relevância e representação fidedigna. As outras quatro melhoram.','A banca mistura uma fundamental com uma de melhoria na mesma opção.','Informação boa precisa importar e ser fiel.');
+nq('p15q4',CT,'O que é um ativo','','NBC TG Estrutura Conceitual, itens 4.3 e 4.4',EC,0,
+'Na Estrutura Conceitual em vigor, ativo é',
+[['um recurso econômico presente, controlado pela entidade em razão de eventos passados.','Três peças: existe agora, a entidade controla e veio de algo que já aconteceu.'],
+['uma obrigação presente de transferir um recurso econômico.','Essa é a ideia de passivo.'],
+['todo bem de que a entidade tenha a propriedade no cartório.','O que conta é o controle, não o papel da propriedade.'],
+['o que sobra dos bens depois de pagas as dívidas.','Essa é a ideia de patrimônio líquido.'],
+['um recurso que a entidade pretende comprar no futuro.','Tem de ser presente. Plano de compra não é ativo.']],
+'Ativo: recurso de agora, sob controle, vindo do passado.','“Propriedade” no lugar de “controle” é a troca mais comum.','Procure três palavras: presente, controlado, passado.');
+nq('p15q5',CT,'A conta do ativo que diminui','','Lei 6.404/1976, art. 183, § 2º',LSA,2,
+'Entre as contas a seguir, tem saldo credor a conta',
+[['Depreciação acumulada.','Ela fica no ativo, mas diminui o valor dos bens. Por isso o saldo é o contrário do normal do ativo.'],
+['Caixa.','É ativo. Cresce com débito e tem saldo devedor.'],
+['Estoque de farinha.','É ativo. O saldo é devedor.'],
+['Despesa com aluguel.','Despesa também tem saldo devedor.'],
+['Clientes.','É dinheiro a receber, ou seja, ativo. O saldo é devedor.']],
+'Ativo e despesa: devedor. Passivo, patrimônio líquido e receita: credor. Conta que diminui o grupo: ao contrário.','A conta está no ativo, e isso faz pensar em saldo devedor. Ela é redutora.','Qual delas tira valor em vez de somar?');
+nq('p15q6',CT,'Comprou metade à vista','','ITG 2000 (R1), itens 5 e 6',ITG,3,
+'Uma padaria compra um forno de R$ 10 mil. Paga R$ 4 mil em dinheiro e fica devendo R$ 6 mil. O lançamento correto é',
+[['débito em Equipamentos de 10 mil; crédito em Caixa de 4 mil e em Contas a pagar de 6 mil.','O forno entrou, 10 mil. O dinheiro saiu, 4 mil. A dívida nasceu, 6 mil. E 4 + 6 = 10.'],
+['débito em Equipamentos de 4 mil; crédito em Caixa de 4 mil.','Esqueceu a parte a prazo. O forno inteiro já é da padaria.'],
+['débito em Caixa de 4 mil e em Contas a pagar de 6 mil; crédito em Equipamentos de 10 mil.','Está tudo invertido. Assim, o forno teria saído.'],
+['débito em Despesas de 10 mil; crédito em Caixa de 10 mil.','O forno vai durar anos: é um bem, não uma despesa. E só 4 mil saíram do caixa.'],
+['débito em Equipamentos de 10 mil; crédito em Caixa de 10 mil.','Só 4 mil saíram do caixa. Falta a dívida.']],
+'Bem que entra: débito. Dinheiro que sai e dívida que nasce: crédito. Os dois lados empatam.','Uma opção fecha a conta com tudo do lado trocado. Fechar não basta: veja o lado.','O que entrou? O que saiu? O que ficou devendo?');
+nq('p15q7',CT,'O que o balancete mostra','','ITG 2000 (R1); técnica contábil',ITG,1,
+'O balancete de verificação serve para',
+[['conferir se a soma dos saldos devedores é igual à dos saldos credores.','Ele lista as contas com seus saldos e testa a igualdade dos dois lados.'],
+['provar que não há nenhum erro nos lançamentos.','Ele só pega o erro que desequilibra os lados. Há erros que passam.'],
+['registrar, dia a dia, todas as operações da empresa.','Quem faz isso é o livro Diário.'],
+['mostrar somente as receitas e as despesas do ano.','Quem faz isso é a demonstração do resultado.'],
+['substituir o balanço patrimonial no fim do ano.','Ele ajuda a montar o balanço, mas não o substitui.']],
+'Balancete é a conferência: devedores de um lado, credores do outro, somas iguais.','“Provar que não há erro” é a pegadinha preferida. Fechar não prova que está tudo certo.','A palavra “verificação” responde.');
+nq('p15q8',CT,'O erro que passa pelo balancete','','ITG 2000 (R1), itens 31 a 36',ITG,4,
+'Em um balancete com somas iguais, ainda pode existir o seguinte erro:',
+[['compra lançada na conta errada, com o valor certo nos dois lados.','Os lados continuam iguais. O balancete não sabe se a conta foi bem escolhida.'],
+['débito de 500 e crédito de 50 no mesmo lançamento.','Isso deixa os lados diferentes. O balancete não fecharia.'],
+['débito registrado sem nenhum crédito.','Um lado ficaria maior. O balancete acusaria.'],
+['um único erro na soma da coluna dos devedores.','A soma errada quebraria a igualdade.'],
+['crédito lançado duas vezes e débito lançado uma vez.','Um lado ficaria maior. O balancete acusaria.']],
+'O balancete não vê: conta errada, lançamento esquecido inteiro e erro igual nos dois lados.','Quatro opções desequilibram os lados. Só uma mantém o empate.','Qual erro deixa os dois lados iguais?');
+nq('p15q9',CT,'Onde o forno entra no balanço','','Lei 6.404/1976, art. 179, IV',LSA,0,
+'No balanço patrimonial, o forno que a padaria usa todos os dias para trabalhar é classificado como',
+[['ativo não circulante, no imobilizado.','É um bem físico, usado na atividade e feito para durar.'],
+['ativo circulante, no estoque.','Estoque é o que está para vender. O forno não está à venda.'],
+['ativo não circulante, no intangível.','Intangível é o que não se toca, como marca e programa de computador.'],
+['ativo não circulante, em investimentos.','Investimento é o que não serve ao trabalho da empresa, como um terreno para alugar.'],
+['despesa do mês da compra.','Ele dura anos. A despesa aparece aos poucos, com a depreciação.']],
+'Usa no trabalho e dá para tocar: imobilizado.','As quatro casas do não circulante: longo prazo, investimentos, imobilizado e intangível.','Dá para tocar? Serve ao trabalho? Está à venda?');
+nq('p15q10',CT,'A ordem do ativo','','Lei 6.404/1976, art. 178, § 1º',LSA,3,
+'No balanço patrimonial, as contas do ativo são dispostas em ordem',
+[['decrescente de grau de liquidez.','Primeiro o que já é dinheiro ou vira dinheiro depressa. Por último, o que demora.'],
+['crescente de grau de liquidez.','É o contrário: o caixa vem no alto, não no fim.'],
+['decrescente de valor.','O tamanho do número não define a posição.'],
+['alfabética, para facilitar a consulta.','A lei escolheu outra ordem.'],
+['de data de compra, da mais antiga à mais nova.','A data da compra não define a posição.']],
+'Do mais fácil de virar dinheiro ao mais difícil: caixa no alto, forno embaixo.','Só uma palavra muda entre as duas primeiras opções: crescente ou decrescente.','Liquidez é a facilidade de virar dinheiro. O caixa fica em cima ou embaixo?');
+nq('p15q11',CT,'Lucro bruto','','Lei 6.404/1976, art. 187, I e II',LSA,2,
+'Uma loja teve vendas brutas de R$ 50 mil, devoluções e impostos sobre vendas de R$ 5 mil, custo das mercadorias vendidas de R$ 25 mil e despesas com salários de R$ 12 mil. O lucro bruto foi de',
+[['R$ 20 mil.','50 − 5 = 45 de receita líquida. 45 − 25 = 20. Os salários ainda não entram.'],
+['R$ 8 mil.','Aqui os salários já foram tirados: 20 − 12 = 8. Isso vem depois do lucro bruto.'],
+['R$ 25 mil.','Aqui se esqueceram as devoluções e os impostos: 50 − 25 = 25.'],
+['R$ 33 mil.','Aqui se tiraram os salários no lugar do custo: 45 − 12 = 33.'],
+['R$ 45 mil.','Essa é a receita líquida. Falta tirar o custo.']],
+'Venda bruta, menos deduções, dá receita líquida. Menos o custo, dá lucro bruto. Só depois vêm as despesas.','Os salários estão no enunciado para você descontar cedo demais.','Desça a escada: bruta, líquida, custo. Pare aí.');
+nq('p15q12',CT,'O que entra na DRE','','Lei 6.404/1976, art. 187',LSA,1,
+'A conta que aparece na demonstração do resultado do exercício (DRE) é',
+[['Despesa com salários.','A DRE conta a história do ano: receitas, custos e despesas.'],
+['Salários a pagar.','É uma dívida. Fica no passivo, no balanço.'],
+['Caixa.','É um bem. Fica no ativo, no balanço.'],
+['Capital social.','É do patrimônio líquido, no balanço.'],
+['Estoque de mercadorias.','É ativo. Só vira custo na DRE quando a mercadoria é vendida.']],
+'Balanço é a foto: o que tem e o que deve. DRE é o filme: o que ganhou e o que gastou.','“Despesa com salários” e “Salários a pagar” são parecidas. Uma é gasto, a outra é dívida.','Procure um gasto, não uma dívida.');
+nq('p15q13',CT,'Pagou com atraso','','Lei 6.404/1976, art. 187; técnica contábil',LSA,4,
+'Uma padaria devia R$ 1.000 a um fornecedor. Pagou com atraso, com R$ 50 de juros, ao todo R$ 1.050 em dinheiro. Esse fato',
+[['diminuiu o patrimônio líquido em R$ 50.','Saíram 1.050 do caixa e sumiu uma dívida de 1.000. Os 50 de diferença são perda. É um [[fato misto]].'],
+['diminuiu o patrimônio líquido em R$ 1.050.','Os 1.000 só trocaram dinheiro por dívida paga. Perda foram os juros.'],
+['não mudou o patrimônio líquido.','Seria assim sem os juros.'],
+['aumentou o patrimônio líquido em R$ 1.000.','Pagar dívida não deixa ninguém mais rico. O dinheiro também saiu.'],
+['aumentou o passivo em R$ 50.','O passivo diminuiu 1.000. Os juros já foram pagos.']],
+'Pagar dívida é troca. Pagar juros é perda. Os dois juntos: fato misto.','O número grande chama atenção. O que mexe no patrimônio líquido é só a diferença.','Quanto saiu? Quanto de dívida sumiu?');
+nq('p15q14',CT,'O imposto que volta','','NBC TG 16 (R2), item 11',CFC+'NBCTG16(R2).pdf',0,
+'Um mercado compra mercadorias para revender por R$ 10 mil, com R$ 1.800 de ICMS recuperável já dentro do preço. O valor registrado no estoque é de',
+[['R$ 8.200.','10.000 − 1.800 = 8.200. O imposto recuperável não é custo: vai para a conta ICMS a recuperar.'],
+['R$ 10.000.','É o total pago. Parte dele é imposto que será compensado depois.'],
+['R$ 11.800.','Aqui o imposto foi somado. Ele já estava dentro do preço.'],
+['R$ 1.800.','Esse é só o imposto, que vai para outra conta.'],
+['R$ 9.100.','Aqui se tirou só metade do imposto: 10.000 − 900.']],
+'Imposto que volta não entra no estoque.','A palavra que decide é “recuperável”. Se não fosse, entraria no custo.','Se o imposto volta para você, ele é custo?');}
+</script>
+<script>/* Contas do plantão: 24 aulas curtas de Raciocínio Lógico, Estatística e Contabilidade, duas por plantão.
+ c(id, cena depois da qual aparece, quem pede, matéria, assunto, fala, situação, desenho, passos, regra, questão)
+ passo: [pergunta, resposta, dica, por quê]; resposta = número ou lista de opções com a posição da certa. No desenho, #1 vira a resposta do passo 1.
+ As questões são criadas para treino. Conferência: node ../confere_contas.js */
+window.CONTAS={};
+(()=>{const RL='Raciocínio Lógico',ES='Estatística',CT='Contabilidade';
+const c=(id,cena,de,mat,tema,fala,sit,des,passos,mem,q)=>{const pl=+id.slice(1).split('q')[0];CONTAS[id]={pl,cena,de,mat,tema,fala,sit,des,passos,mem};QUESTOES[id]={mat,tema,conta:1,selo:'treino',art:'',link:'',f:mem,...q};};
+
+/* ---------- Plantão 1 ---------- */
+c('p1q91',1,'otavio',RL,'Dividir em partes','{nome}, me ajuda a dividir umas fichas? Eu poderia fazer sozinho. Mas aí você não aprende, e eu perco a companhia.',
+'São 60 fichas para você e Caíque. Ele escreve rápido. Para cada ficha sua, ele faz duas. É como encher saquinhos iguais: 1 saquinho para você, 2 para ele.',
+{sacos:[['Você',1],['Caíque',2]],v:2},[
+['Quantos saquinhos existem ao todo?',3,'Some os seus com os dele: 1 + 2.','1 + 2 = 3 saquinhos iguais.'],
+['As 60 fichas vão para 3 saquinhos iguais. Quantas ficam em cada um?',20,'Divida 60 por 3. Pense em 6 ÷ 3 e ponha o zero de volta.','60 ÷ 3 = 20 fichas em cada saquinho.'],
+['Caíque tem 2 saquinhos. Quantas fichas ele faz?',40,'São 2 saquinhos de 20.','2 × 20 = 40 fichas. As suas são 20. Juntas, dão 60. Confere.']],
+'Some as partes, ache quanto vale uma e depois multiplique.',
+{e:'Três equipes dividiram 360 inquéritos em partes proporcionais a 2, 3 e 4. A equipe que recebeu mais inquéritos ficou com',o:['80.','120.','144.','160.','180.'],g:3,
+p:['Essa é a equipe que recebeu menos: 2 × 40 = 80.','É a equipe do meio, 3 × 40 = 120. Também é o que daria se as partes fossem iguais.','Aqui o 4 virou 40%. Mas 4 é o número de partes, não a porcentagem.','As partes somam 2 + 3 + 4 = 9. Cada uma vale 360 ÷ 9 = 40. A maior equipe tem 4 partes: 4 × 40 = 160.','É a metade de 360. A maior equipe tem 4 partes de 9, e isso é menos que a metade.'],
+pg:'As partes 2, 3 e 4 aparecem como se fossem a resposta. Primeiro descubra quanto vale uma parte.',dica:'Quantas partes existem ao todo? Some 2, 3 e 4.'});
+
+c('p1q92',4,'caique',RL,'Porcentagem','{nome}, eu travo com porcentagem. Você me acompanha? Prometo não contar para a minha tia bióloga.',
+'Vamos inventar um caixa com R$ 800. Sumiram 30% do dinheiro. Porcentagem é o dinheiro cortado em 100 pedaços. Para facilitar, corte em 10 pedaços: cada um é 10%.',
+{dez:3,v:1},[
+['Quanto é 10% de R$ 800?',80,'Para achar 10%, divida por 10. É só tirar um zero.','800 ÷ 10 = 80. Cada quadradinho vale R$ 80.'],
+['Então quanto é 30% de R$ 800?',240,'30% são três pedaços de 10%. Faça 3 × 80.','3 × 80 = 240. Foi o que sumiu.'],
+['Quanto ficou no caixa?',560,'Tire do total o que sumiu: 800 menos 240.','800 − 240 = 560. Repare: ficou 70%, que é 100% menos 30%.']],
+'Ache 10%, monte a porcentagem e veja se a pergunta quer o que saiu ou o que ficou.',
+{e:'Havia R$ 1.500 no caixa de uma loja. Foram retirados 20% desse valor e, depois, 10% do que restou. No caixa ficaram',o:['R$ 420.','R$ 1.050.','R$ 1.080.','R$ 1.200.','R$ 1.350.'],g:2,
+p:['Isso é o que saiu: 300 + 120 = 420. A pergunta quer o que ficou.','Aqui os descontos foram somados: 30% de uma vez. Mas o segundo é só sobre o que restou.','20% de 1.500 são 300, e 1.500 − 300 = 1.200. Depois, 10% de 1.200 são 120, e 1.200 − 120 = 1.080.','É o valor depois da primeira retirada. Faltou a segunda.','Aqui só saíram 10%. Faltou a retirada de 20%.'],
+pg:'Dois descontos seguidos não se somam. O segundo é calculado sobre um valor que já diminuiu.',dica:'Faça uma retirada de cada vez. A segunda usa o que sobrou.'});
+
+/* ---------- Plantão 2 ---------- */
+c('p2q91',1,'otavio',RL,'Regra de três','Antes de guardar a pasta, uma conta rápida. Só para treinar a mão. Os números são de mentira.',
+'Imagine que em 3 noites chegam 24 caixas a um galpão, sempre no mesmo ritmo. Quantas chegam em 7 noites? O segredo é descobrir quanto chega em UMA noite.',
+{t:[['Noites','Caixas'],['3','24'],['1','#1'],['7','#2']]},[
+['Quantas caixas chegam em 1 noite?',8,'Reparta as 24 caixas pelas 3 noites.','24 ÷ 3 = 8 caixas por noite.'],
+['E em 7 noites?',56,'Cada noite traz 8. São 7 noites.','7 × 8 = 56 caixas.']],
+'Descubra quanto vale UM. Depois multiplique.',
+{e:'Em uma hora, 5 agentes conferem 120 volumes. No mesmo ritmo, 8 agentes conferem, em uma hora,',o:['75 volumes.','123 volumes.','144 volumes.','192 volumes.','240 volumes.'],g:3,
+p:['A conta foi virada ao contrário. Com mais agentes, o número de volumes tem de subir.','Aqui se somou 3, porque há 3 agentes a mais. Mas cada agente confere 24 volumes, e não 1.','Só entrou um agente a mais: 120 + 24 = 144. Entraram três.','Cada agente confere 120 ÷ 5 = 24. Oito agentes conferem 8 × 24 = 192.','É o dobro. Mas 8 não é o dobro de 5.'],
+pg:'Antes de calcular, pergunte: a resposta tem de subir ou descer? Isso já elimina opções.',dica:'Quantos volumes um agente sozinho confere?'});
+
+c('p2q92',3,'caique',RL,'Aumento e redução em porcentagem','Li numa planilha que “as ocorrências subiram”. Subiram quanto? Eu olho o número e ele olha para mim.',
+'Imagine: eram 40 ocorrências num mês. No outro, foram 50. Quanto isso representa em porcentagem? Compare o aumento com o que havia ANTES.',
+{t:[['Antes','Depois','Diferença'],['40','50','#1']]},[
+['Quantas ocorrências a mais?',10,'Depois menos antes: 50 menos 40.','50 − 40 = 10 a mais.'],
+['Quanto é 10% de 40, o número de antes?',4,'Tire um zero de 40.','40 ÷ 10 = 4. Cada 10% vale 4 ocorrências.'],
+['10 é quantos por cento de 40? Pense: 4 é 10%, 8 é 20%, e 2 é 5%.',25,'10 = 8 + 2. Some as porcentagens deles.','8 é 20% e 2 é 5%. Então, 20 + 5 = 25. Subiu 25%.']],
+'Diferença dividida pelo valor de ANTES.',
+{e:'Em uma cidade, os roubos caíram de 80 para 60 em um ano. A redução foi de',o:['20%.','25%.','33,3%.','60%.','75%.'],g:1,
+p:['20 é a diferença em número de roubos, não em porcentagem.','A diferença é 80 − 60 = 20. Antes eram 80. E 20 de 80 é a quarta parte: 25%.','Aqui se dividiu por 60, o valor de depois. O certo é comparar com o de antes, 80.','60 é quantos roubos ficaram, não uma porcentagem.','É a parte que ficou: 60 de 80. A pergunta quer a parte que caiu.'],
+pg:'A opção com a diferença pura (20) e a que divide pelo valor final (33,3%) costumam estar lá esperando.',dica:'20 é que parte de 80?'});
+
+/* ---------- Plantão 3 ---------- */
+c('p3q91',2,'caique',ES,'Média','Enquanto a gente espera a perícia: em média, quanto será que eles demoram? “Em média” quer dizer o quê, mesmo?',
+'Imagine quatro esperas: 20, 30, 40 e 50 minutos. Média é juntar tudo e repartir igual, como se todas as esperas tivessem durado o mesmo tempo.',
+{fila:['20','30','40','50']},[
+['Somando tudo, quantos minutos dá?',140,'Junte aos pares: 20 + 50 e 30 + 40.','20 + 30 + 40 + 50 = 140 minutos.'],
+['Quantas esperas foram?',4,'Conte quantos números há na fila.','São 4 esperas.'],
+['Qual é a média, em minutos?',35,'Reparta 140 por 4. A metade é 70. A metade de 70 é a resposta.','140 ÷ 4 = 35 minutos.']],
+'Some tudo e divida por quantos são.',
+{e:'Em cinco dias, a média foi de 12 ocorrências por dia. Nos quatro primeiros dias, houve 10, 14, 9 e 13. No quinto dia, houve',o:['11,5 ocorrências.','12 ocorrências.','14 ocorrências.','46 ocorrências.','60 ocorrências.'],g:2,
+p:['É a média dos quatro primeiros dias. A pergunta quer o quinto.','É a média dos cinco dias. O quinto dia não precisa ser igual a ela.','Se a média é 12 em 5 dias, o total é 12 × 5 = 60. Os quatro dias somam 10 + 14 + 9 + 13 = 46. Falta 60 − 46 = 14.','É a soma dos quatro primeiros dias.','É o total dos cinco dias.'],
+pg:'A questão dá a média e esconde um número. Faça o caminho de volta: média vezes quantidade dá o total.',dica:'Se a média é 12 e são 5 dias, qual é o total?'});
+
+c('p3q92',4,'naira',ES,'Mediana e moda','Medi cinco fragmentos. Me diga o do meio e o que mais se repete. Sem pressa. Só não vale chutar perto de mim.',
+'As medidas, em milímetros: 7, 3, 9, 3, 8. Mediana é a do meio, com a fila em ordem. Moda é a que mais aparece.',
+{fila:['3','3','7','8','9'],meio:[2],antes:['7','3','9','3','8']},[
+['Primeiro, a ordem. Qual é a menor medida?',3,'Procure o menor número da fila.','A fila em ordem fica 3, 3, 7, 8, 9.'],
+['Agora, em ordem: 3, 3, 7, 8, 9. Qual fica bem no meio?',7,'Devem sobrar dois números de cada lado.','7. Há dois antes e dois depois. Essa é a mediana.'],
+['Qual medida aparece mais vezes?',3,'Só um número se repete.','3 aparece duas vezes. Essa é a moda.'],
+['Se fossem seis medidas (3, 3, 7, 8, 9, 9), haveria dois números no meio: 7 e 8. A mediana é o ponto entre eles. Qual?',7.5,'Some 7 com 8 e divida por 2. Use a vírgula.','7 + 8 = 15. E 15 ÷ 2 = 7,5.']],
+'Mediana: ponha em ordem e pegue o meio. Moda: o que mais aparece.',
+{e:'Em seis dias, uma delegacia registrou 4, 9, 2, 7, 4 e 10 ocorrências. A mediana e a moda desses números são, respectivamente,',o:['5,5 e 4.','4,5 e 4.','6 e 4.','4 e 5,5.','5,5 e 10.'],g:0,
+p:['Em ordem: 2, 4, 4, 7, 9, 10. No meio estão 4 e 7, que somam 11. E 11 ÷ 2 = 5,5. O que mais aparece é o 4.','Aqui se pegou o meio da fila fora de ordem: 2 e 7. Antes, ordene.','6 é a média: 36 ÷ 6 = 6. A pergunta quer a mediana.','Os valores estão trocados. “Respectivamente” pede primeiro a mediana e depois a moda.','A mediana está certa. Mas 10 é o maior número, não o que mais se repete.'],
+pg:'A lista vem fora de ordem de propósito. E “respectivamente” cobra a ordem das respostas.',dica:'Reescreva a lista do menor para o maior.'});
+
+/* ---------- Plantão 4 ---------- */
+c('p4q91',4,'otavio',CT,'Ativo, passivo e patrimônio líquido','Contabilidade assusta pelo nome. No fundo, é uma pergunta só: se você pagar tudo o que deve, quanto sobra?',
+'Uma banca de feira tem R$ 300 em dinheiro e R$ 900 em mercadorias. Um freguês deve R$ 200 a ela. E ela deve R$ 500 ao fornecedor.',
+{cont:[['Tem ou vai receber','Ativo'],['Dinheiro','300'],['Mercadorias','900'],['Freguês deve','200'],['Total','#1']],dir:[['Deve','Passivo'],['Fornecedor','500'],['Sobra (PL)','#3']]},[
+['Junte tudo o que ela tem ou vai receber. Esse é o ativo. Quanto dá?',1400,'O que o freguês deve também conta: 300 + 900 + 200.','300 + 900 + 200 = 1.400. Dinheiro e mercadoria são bens. O que vai receber é direito.'],
+['Quanto ela deve? Esse é o passivo.',500,'Olhe a dívida com o fornecedor.','500. Dívida também se chama obrigação.'],
+['Pagando tudo, quanto sobra? Esse é o patrimônio líquido, o PL.',900,'Tire do ativo o passivo: 1.400 menos 500.','1.400 − 500 = 900.']],
+'Ativo (o que tem) menos passivo (o que deve) é o patrimônio líquido.',
+{e:'Uma empresa tem bens de R$ 50 mil, direitos de R$ 30 mil e obrigações com terceiros de R$ 45 mil. Seu patrimônio líquido é de',o:['R$ 5 mil.','R$ 35 mil.','R$ 45 mil.','R$ 80 mil.','R$ 125 mil.'],g:1,
+p:['Aqui faltaram os direitos. O que a empresa vai receber também é dela.','O ativo é bens mais direitos: 50 + 30 = 80. Menos as obrigações: 80 − 45 = 35.','É só a dívida, o passivo.','É o ativo inteiro. Faltou tirar o que ela deve.','Aqui a dívida foi somada. Dívida diminui o que sobra.'],
+pg:'“Direitos” parece assunto de lei, mas em Contabilidade é dinheiro a receber. Entra no ativo.',dica:'Bens e direitos ficam do mesmo lado. Obrigações, do outro.'});
+
+c('p4q92',5,'otavio',CT,'Receita, despesa e competência','Fechei o cartório, mas não fechei a cabeça. Uma última: vender fiado já é ganhar?',
+'Em março, a banca vendeu R$ 2.000. No mesmo mês, gastou R$ 1.200 com o custo do que vendeu e R$ 300 de aluguel. Parte da venda foi fiado e só será paga em abril.',
+{t:[['Março','R$'],['Receita (vendas)','2.000'],['Gastos do mês','#1'],['Resultado','#2']]},[
+['Quanto foram os gastos de março?',1500,'Some 1.200 com 300.','1.200 + 300 = 1.500.'],
+['Qual foi o resultado do mês?',500,'O que entrou de venda menos os gastos: 2.000 menos 1.500.','2.000 − 1.500 = 500. Sobrou, então é lucro. Se faltasse, seria prejuízo.'],
+['A parte fiado só será paga em abril. Em que mês essa venda conta?',[['Em março, quando vendeu','Em abril, quando recebeu'],0],'A Contabilidade olha o mês em que o fato aconteceu, não o mês do dinheiro.','Em março. Isso se chama [b]regime de competência[/b]: vale a data do fato, não a do pagamento.']],
+'Competência: conta quando acontece, não quando o dinheiro anda.',
+{e:'Em março, uma loja vendeu R$ 8 mil a prazo, para receber em abril. No mesmo mês, teve despesas de R$ 5 mil, que só pagou em abril. Pelo regime de competência, o resultado de março foi',o:['zero, pois nenhum dinheiro entrou nem saiu.','prejuízo de R$ 5 mil, pois a venda é de abril.','lucro de R$ 8 mil, pois a despesa é de abril.','lucro de R$ 13 mil, somando venda e despesa.','lucro de R$ 3 mil, pois venda e despesa são de março.'],g:4,
+p:['Isso é olhar só o dinheiro, o chamado regime de caixa. A questão pede competência.','A venda aconteceu em março. É em março que ela conta.','A despesa também aconteceu em março, mesmo paga depois.','Despesa diminui o resultado. Nunca se soma à venda.','Venda e despesa aconteceram em março: 8 − 5 = 3. A data do pagamento não importa.'],
+pg:'As datas de pagamento estão ali para distrair. Em competência, ignore quando o dinheiro andou.',dica:'Em que mês cada coisa aconteceu?'});
+
+/* ---------- Plantão 5 ---------- */
+c('p5q91',2,'jurandir',RL,'Negação de “todo” e de “e”','Ele me disse que todo celular da banca tem nota. Quantos sem nota eu preciso achar para a frase cair?',
+'A frase é: “Todo celular da banca tem nota fiscal”. São 8 celulares na toalha. Negar uma frase não é dizer o oposto exagerado. É dizer só o bastante para ela ser mentira.',
+{fila:['nota','nota','nota','nota','nota','nota','nota','?']},[
+['Quantos celulares sem nota bastam para a frase ser mentira?',1,'Ele disse TODO. Se um escapar, já não é todo.','Basta 1. Os outros 7 podem ter nota, e a frase já caiu.'],
+['Então, qual é a negação de “Todo celular tem nota”?',[['Nenhum celular tem nota','Algum celular não tem nota','Todo celular é sem nota'],1],'Você só precisou de um.','“Algum celular não tem nota.” Dizer “nenhum” é exagero: não precisa de tanto.'],
+['Agora uma frase com E: “Choveu e faltou luz”. Se choveu, mas NÃO faltou luz, a frase é…',[['verdadeira','mentira'],1],'O E promete as duas coisas.','Mentira. Com E, basta uma parte falhar.'],
+['Qual é a negação de “Choveu e faltou luz”?',[['Não choveu e não faltou luz','Não choveu ou não faltou luz','Choveu ou faltou luz'],1],'Basta uma falhar. Qual palavrinha diz “uma ou outra”?','“Não choveu [b]ou[/b] não faltou luz.” Negue as duas partes e troque o E por OU.']],
+'Todo vira “algum não”. E vira OU, com as duas partes negadas.',
+{e:'A negação da frase “Todos os agentes fizeram o curso e a prova foi adiada” é',o:['Nenhum agente fez o curso e a prova não foi adiada.','Todos os agentes fizeram o curso ou a prova foi adiada.','Algum agente não fez o curso e a prova não foi adiada.','Algum agente não fez o curso ou a prova não foi adiada.','Nenhum agente fez o curso ou a prova não foi adiada.'],g:3,
+p:['Dois erros: “todos” não vira “nenhum”, e o E tinha de virar OU.','Só o E mudou. Faltou negar as duas partes.','As partes foram negadas do jeito certo, mas o E ficou. Tinha de virar OU.','“Todos fizeram” vira “algum não fez”. O E vira OU. “Foi adiada” vira “não foi adiada”.','O OU está certo, mas “todos” não vira “nenhum”. Vira “algum não”.'],
+pg:'“Nenhum” é a isca de quase toda negação de “todo”. E uma das opções sempre esquece de trocar o E.',dica:'Primeiro troque o E por OU e risque as opções que ficaram com E.'});
+
+c('p5q92',4,'caique',RL,'Se… então','“Se a banca abre, ele está na feira.” Se ele está na feira, então a banca abriu? Não, né? Ou sim? Me ajuda.',
+'A regra é: “Se a banca abre, o vendedor está na feira”. Ela é uma promessa. Só promete uma coisa: o que acontece quando a banca abre.',
+{t:[['A banca abriu?','Ele está na feira?','A promessa'],['sim','sim','cumprida'],['sim','não','#1'],['não','sim ou não','não foi testada']]},[
+['Quando essa promessa é quebrada?',[['Abriu e ele não estava','Não abriu e ele estava','Não abriu e ele não estava'],0],'Só dá para quebrar a promessa quando a banca abre.','Abriu e ele não estava. É o único jeito de um “se… então” ser falso.'],
+['Hoje ele NÃO está na feira. A promessa é verdadeira. A banca abriu?',[['Abriu','Não abriu','Não dá para saber'],1],'Se tivesse aberto, ele estaria lá.','Não abriu. Se tivesse aberto, ele estaria na feira.'],
+['Hoje ele ESTÁ na feira. A banca abriu?',[['Abriu','Não abriu','Não dá para saber'],2],'Ele pode ter ido só comer pastel.','Não dá para saber. A promessa não diz por que ele vai à feira.']],
+'Para virar um “se… então”: troque a ordem e negue as duas partes.',
+{e:'A frase “Se o alarme toca, a equipe sai” é equivalente a',o:['Se a equipe sai, o alarme toca.','Se o alarme não toca, a equipe não sai.','Se a equipe não sai, o alarme não toca.','O alarme toca e a equipe sai.','O alarme toca ou a equipe não sai.'],g:2,
+p:['Só trocou a ordem. A equipe pode sair por outro motivo.','Negou, mas não trocou a ordem. A equipe pode sair mesmo sem alarme.','Trocou a ordem e negou as duas partes. Se a equipe não saiu, o alarme não pode ter tocado.','O “se” não garante que o alarme tocou. Aqui se afirma que tocou.','Com OU, o certo seria o contrário: “o alarme não toca ou a equipe sai”.'],
+pg:'A troca de ordem sem negar é o erro mais fácil de cometer, porque soa natural.',dica:'A equipe ficou parada. O alarme pode ter tocado?'});
+
+/* ---------- Plantão 6 ---------- */
+c('p6q91',1,'naira',RL,'Conjuntos','Dois aparelhos, duas listas de contatos, e gente repetida nas duas. Quem soma direto conta a mesma pessoa duas vezes.',
+'Imagine que um celular tem 18 contatos e o outro tem 15. Sete pessoas estão nas duas listas. Quantas pessoas diferentes existem?',
+{venn:['Celular 1','Celular 2','#1','7','#2']},[
+['Das 18 do celular 1, quantas estão SÓ nele?',11,'Tire as 7 que também estão no outro.','18 − 7 = 11.'],
+['Das 15 do celular 2, quantas estão SÓ nele?',8,'Tire as mesmas 7.','15 − 7 = 8.'],
+['Quantas pessoas diferentes ao todo?',26,'Some os três pedaços do desenho: 11, 7 e 8.','11 + 7 + 8 = 26. Se somasse 18 + 15 = 33, contaria 7 pessoas duas vezes.']],
+'Comece por quem está nos dois. Depois tire esse grupo de cada lado.',
+{e:'De 50 policiais, 30 fizeram o curso de informática, 25 fizeram o de direção e 10 fizeram os dois. O número de policiais que não fizeram nenhum dos cursos é',o:['5.','10.','15.','20.','45.'],g:0,
+p:['Só informática: 30 − 10 = 20. Só direção: 25 − 10 = 15. Com os dois: 20 + 15 + 10 = 45. Faltam 50 − 45 = 5.','São os que fizeram os dois cursos.','São os que fizeram só direção.','São os que fizeram só informática.','São os que fizeram pelo menos um curso. A pergunta quer os que ficaram de fora.'],
+pg:'Todos os números do meio do caminho aparecem como opção. Releia a pergunta antes de marcar.',dica:'Desenhe dois círculos e comece pelo 10, no meio.'});
+
+c('p6q92',5,'samira',RL,'Tabela-verdade','Para eu aceitar a entrada, preciso de mandado E de dia. Uma das duas só, não serve. Quantas combinações me deixam satisfeita?',
+'Cada frase pode ser verdadeira (V) ou falsa (F). Vamos juntar duas: “tinha mandado” e “era de dia”. A tabela mostra todas as combinações, uma por linha.',
+{t:[['Tinha mandado','Era de dia','Com E','Com OU'],['V','V','V','V'],['V','F','F','V'],['F','V','F','V'],['F','F','F','F']]},[
+['Quantas linhas de combinação a tabela tem?',4,'Conte as linhas, sem o título.','4 linhas. São 2 jeitos para a primeira frase vezes 2 para a segunda: 2 × 2 = 4.'],
+['Na coluna “Com E”, quantas linhas são V?',1,'O E exige as duas verdadeiras.','Só 1: quando as duas são verdadeiras.'],
+['Na coluna “Com OU”, quantas linhas são V?',3,'O OU se contenta com uma.','3. O OU só é falso quando as duas são falsas.']],
+'Cada frase nova dobra as linhas: 2, 4, 8, 16.',
+{e:'A tabela-verdade de uma proposição composta por três proposições simples distintas tem',o:['3 linhas.','6 linhas.','8 linhas.','9 linhas.','16 linhas.'],g:2,
+p:['3 é o número de frases, não de linhas.','Aqui se somou: 2 + 2 + 2 = 6. As combinações se multiplicam.','Cada frase tem 2 valores. São três: 2 × 2 × 2 = 8 linhas.','Aqui se fez 3 × 3 = 9. Mas cada frase só tem 2 valores, V ou F.','Seria com quatro frases: 2 × 2 × 2 × 2 = 16.'],
+pg:'Os números 6 e 9 parecem naturais para quem vê o 3. Lembre: a cada frase, dobra.',dica:'Com uma frase, 2 linhas. Com duas, 4. E com três?'});
+
+/* ---------- Plantão 7 ---------- */
+c('p7q91',2,'otavio',ES,'Probabilidade simples','Às quatro e meia da manhã eu organizo canetas. Se eu pegar uma sem olhar, qual é a chance de vir a vermelha?',
+'Há 8 canetas na gaveta. Duas são vermelhas. Probabilidade é a parte que eu quero, dividida pelo total.',
+{fila:['●','●','○','○','○','○','○','○'],meio:[0,1]},[
+['Quantas canetas há ao todo?',8,'Conte todas as bolinhas.','8 canetas. Esse número vai embaixo.'],
+['Quantas são as que eu quero, as vermelhas?',2,'São as bolinhas cheias.','2 vermelhas. Esse número vai em cima.'],
+['A chance é 2 em 8. É como 1 em 4. Quanto dá em porcentagem?',25,'Corte 100 em 4 pedaços iguais.','100 ÷ 4 = 25. A chance é de 25%.']],
+'O que eu quero, dividido pelo total.',
+{e:'Uma caixa tem 5 lacres azuis, 4 verdes e 3 brancos. Retirando um lacre ao acaso, a probabilidade de ele não ser azul é',o:['1/4.','1/3.','5/12.','7/12.','5/7.'],g:3,
+p:['É a chance de ser branco: 3 em 12.','É a chance de ser verde: 4 em 12.','É a chance de ser azul. A pergunta diz “não ser azul”.','O total é 5 + 4 + 3 = 12. Os que não são azuis: 4 + 3 = 7. Então, 7 em 12.','Aqui os azuis foram divididos pelos outros 7. Embaixo vai sempre o total, 12.'],
+pg:'A palavra “não” muda tudo, e a chance de ser azul está lá para quem leu depressa.',dica:'Quantos lacres há ao todo? E quantos não são azuis?'});
+
+c('p7q92',5,'caique',ES,'Pelo menos um','Sobrou uma fatia. Jurandir quer jogar duas moedas: se sair pelo menos uma cara, a fatia é dele. Isso é justo?',
+'São duas moedas. Escreva todos os jeitos de elas caírem. “Pelo menos uma cara” quer dizer uma ou duas. É mais fácil achar o contrário: nenhuma.',
+{t:[['1ª moeda','2ª moeda'],['cara','cara'],['cara','coroa'],['coroa','cara'],['coroa','coroa']]},[
+['De quantos jeitos as duas moedas podem cair?',4,'Conte as linhas da tabela.','2 × 2 = 4 jeitos.'],
+['Em quantos deles não sai NENHUMA cara?',1,'As duas têm de ser coroa.','Só 1: coroa e coroa.'],
+['Então, em quantos sai pelo menos uma cara?',3,'Tire do total o jeito sem nenhuma cara.','4 − 1 = 3.'],
+['3 em 4. Quanto dá em porcentagem?',75,'1 em 4 é 25%. São três desses.','3 × 25 = 75. A chance é de 75%. Não é justo, e Jurandir sabia.']],
+'Pelo menos um = tudo menos nenhum.',
+{e:'Uma moeda honesta é lançada três vezes. A probabilidade de sair pelo menos uma cara é',o:['1/8.','3/8.','1/2.','3/4.','7/8.'],g:4,
+p:['É a chance de não sair nenhuma cara. Faltou tirar do total.','É a chance de sair exatamente uma cara. “Pelo menos uma” aceita também duas e três.','É a chance de um lançamento só.','É a resposta para dois lançamentos. Aqui são três.','São 2 × 2 × 2 = 8 jeitos. Só 1 não tem cara. Sobram 8 − 1 = 7. Então, 7 em 8.'],
+pg:'“Pelo menos uma” e “exatamente uma” são perguntas diferentes, e as duas respostas aparecem.',dica:'Em quantos jeitos sai coroa, coroa e coroa?'});
+
+/* ---------- Plantão 8 ---------- */
+c('p8q91',2,'otavio',CT,'Estoque e custo da mercadoria vendida','A loja vai ter de refazer as contas do estoque. Não muda nada na investigação. Mas serve para a sua prova.',
+'Vamos inventar os números. A loja tinha R$ 500 em mercadorias e comprou mais R$ 300. No fim do mês, sobraram R$ 200 na prateleira. O que não está mais lá foi vendido.',
+{t:[['Estoque','R$'],['Tinha','500'],['Comprou','+ 300'],['Sobrou','− 200'],['Saiu (custo do que vendeu)','#2']]},[
+['Tinha mais comprou. Quanto a loja teve para vender?',800,'Some 500 com 300.','500 + 300 = 800.'],
+['Sobraram 200. Quanto saiu da prateleira?',600,'Tire o que sobrou: 800 menos 200.','800 − 200 = 600. É o custo da mercadoria vendida, o [b]CMV[/b].'],
+['Essas mercadorias foram vendidas por R$ 1.000. Qual foi o lucro bruto?',400,'Venda menos o custo do que foi vendido.','1.000 − 600 = 400. É “bruto” porque ainda faltam aluguel, luz e outras despesas.']],
+'CMV: tinha, mais comprou, menos o que sobrou.',
+{e:'Uma loja começou o mês com estoque de R$ 20 mil, comprou R$ 50 mil em mercadorias e terminou com estoque de R$ 15 mil. As vendas do mês foram de R$ 90 mil. O lucro bruto foi de',o:['R$ 5 mil.','R$ 35 mil.','R$ 40 mil.','R$ 55 mil.','R$ 75 mil.'],g:1,
+p:['Aqui o estoque final foi somado: 20 + 50 + 15 = 85. O que sobrou não foi vendido, então se tira.','O custo do que saiu é 20 + 50 − 15 = 55. O lucro bruto é 90 − 55 = 35.','Aqui se fez vendas menos compras: 90 − 50 = 40. Faltou olhar os estoques.','É o custo da mercadoria vendida. Falta tirar das vendas.','Aqui se tirou só o estoque final das vendas: 90 − 15 = 75.'],
+pg:'O CMV aparece como opção. Quem para no meio da conta marca o custo no lugar do lucro.',dica:'São duas contas. Primeiro, quanto custou o que saiu?'});
+
+c('p8q92',4,'caique',CT,'Depreciação','Quebraram a mesa do dominó. Ela já estava velhinha. Quanto vale uma mesa velhinha?',
+'Imagine que a mesa custou R$ 600 e dura 5 anos. No fim, ainda daria para vendê-la por R$ 100. A cada ano ela perde o mesmo valor. Essa perda se chama depreciação.',
+{t:[['Mesa','R$'],['Custou','600'],['No fim vale','100'],['Perde ao todo','#1'],['Perde por ano','#2']]},[
+['Quanto a mesa perde de valor nos 5 anos?',500,'De 600 ela cai até 100.','600 − 100 = 500. Só isso se perde. Os 100 finais ficam.'],
+['Quanto ela perde por ano?',100,'Reparta 500 por 5 anos.','500 ÷ 5 = 100 por ano.'],
+['Depois de 2 anos, quanto ela já perdeu?',200,'São 2 anos de 100.','2 × 100 = 200.'],
+['Então, quanto a mesa vale depois de 2 anos?',400,'Tire a perda do preço: 600 menos 200.','600 − 200 = 400. É o [b]valor contábil[/b].']],
+'Custo menos valor final, dividido pelos anos: é a perda de cada ano.',
+{e:'Um veículo custou R$ 80 mil. Sua vida útil é de 5 anos, e o valor residual é de R$ 20 mil. Pela depreciação linear, seu valor contábil depois de 3 anos é de',o:['R$ 24 mil.','R$ 32 mil.','R$ 36 mil.','R$ 44 mil.','R$ 68 mil.'],g:3,
+p:['Aqui a perda foi tirada de 60 mil: 60 − 36 = 24. Tem de ser tirada do custo, 80 mil.','Aqui se esqueceu o valor residual: 80 ÷ 5 = 16 por ano, e 80 − 48 = 32.','É quanto o veículo já perdeu. A pergunta quer quanto ele ainda vale.','Perde ao todo 80 − 20 = 60. Por ano, 60 ÷ 5 = 12. Em 3 anos, 3 × 12 = 36. Vale 80 − 36 = 44.','É o valor depois de um ano só: 80 − 12 = 68.'],
+pg:'O valor residual entra só no começo, para saber quanto se perde. Depois, a perda sai do custo inteiro.',dica:'Quanto o veículo perde ao todo? Ele não chega a zero.'});
+
+/* ---------- Plantão 9 ---------- */
+c('p9q91',2,'otavio',CT,'Débito e crédito','Quando a noite pesa, eu faço lançamento contábil. Todo valor que entra num lugar saiu de outro. Isso me acalma.',
+'A delegacia de faz de conta comprou uma mesa por R$ 300, à vista. Em Contabilidade, todo fato tem dois lados do mesmo tamanho: o débito e o crédito. Aqui, eles não querem dizer “dívida” nem “dinheiro na conta”. São só os nomes dos lados.',
+{cont:[['Débito','lado esquerdo'],['Mesa','300']],dir:[['Crédito','lado direito'],['Dinheiro (caixa)','#3']]},[
+['O que ENTROU na delegacia?',[['A mesa','O dinheiro'],0],'O que ela tem agora e não tinha antes?','A mesa. Bem que entra vai no [b]débito[/b].'],
+['O que SAIU?',[['A mesa','O dinheiro'],1],'Com o que ela pagou?','O dinheiro. Bem que sai vai no [b]crédito[/b].'],
+['No débito está 300. Quanto tem de estar no crédito?',300,'Os dois lados são sempre iguais.','300. Débito e crédito têm sempre o mesmo valor.'],
+['Se a compra fosse fiado, o dinheiro não sairia. Nasceria uma dívida com a loja. De que lado ela fica?',[['Débito','Crédito'],1],'A mesa já está no débito. Falta o outro lado.','Crédito. Dívida que nasce é anotada no crédito.']],
+'Bem que entra: débito. Bem que sai ou dívida que nasce: crédito.',
+{e:'Uma empresa comprou mercadorias para revenda, a prazo, por R$ 2 mil. O registro correto é',o:['débito em Mercadorias e crédito em Fornecedores.','débito em Fornecedores e crédito em Mercadorias.','débito em Mercadorias e crédito em Caixa.','débito em Caixa e crédito em Fornecedores.','débito em Mercadorias e crédito em Receita de vendas.'],g:0,
+p:['A mercadoria entrou: débito. A dívida com o fornecedor nasceu: crédito.','Os lados estão trocados. Assim, a mercadoria estaria saindo.','Seria a compra à vista. A prazo, o caixa não se mexe.','Nenhum dinheiro entrou no caixa.','Houve compra, não venda. Não existe receita aqui.'],
+pg:'“A prazo” é a palavra que decide. Ela tira o Caixa da conta e põe Fornecedores.',dica:'O que entrou? E, se o dinheiro não saiu, o que nasceu?'});
+
+c('p9q92',4,'caique',RL,'Contagem','Vou trocar o segredo da minha gaveta. São três rodinhas. Quantos segredos dá para fazer?',
+'Cada rodinha vai de 1 a 5. Caíque não quer repetir número. Para contar, preencha uma casa de cada vez e multiplique.',
+{fila:['#1','#2','#3']},[
+['Quantos números podem ir na 1ª rodinha?',5,'De 1 a 5, tudo está livre.','5 opções.'],
+['Um número já foi usado. Quantos sobram para a 2ª?',4,'Eram 5. Tire um.','4 opções.'],
+['E para a 3ª?',3,'Dois já foram usados.','3 opções.'],
+['Quantos segredos dá para fazer ao todo?',60,'Multiplique as casas: 5 vezes 4 dá 20. E 20 vezes 3?','5 × 4 × 3 = 60 segredos.']],
+'Uma casa para cada escolha. Preencha e multiplique.',
+{e:'Entre 6 servidores, serão escolhidos um presidente, um secretário e um relator. Ninguém pode ocupar duas funções. O número de escolhas possíveis é',o:['18.','20.','120.','216.','720.'],g:2,
+p:['Aqui se fez 6 × 3 = 18. O número de servidores vezes o de funções não conta as escolhas.','É o número de trios sem função definida. Aqui a função importa: ser presidente é diferente de ser relator.','São 6 opções para presidente, 5 para secretário e 4 para relator: 6 × 5 × 4 = 120.','Aqui se repetiu gente: 6 × 6 × 6 = 216. Ninguém pode acumular função.','Seria pôr os 6 em 6 lugares. São só 3 funções.'],
+pg:'“Ninguém pode ocupar duas funções” quer dizer que o número diminui a cada casa.',dica:'Faça três casas. Quantas pessoas cabem na primeira?'});
+
+/* ---------- Plantão 10 ---------- */
+c('p10q91',0,'naira',RL,'Grupos em que a ordem não importa','Cinco nomes no quadro. Se eu ligar cada um com todos os outros, de quantos fios eu preciso?',
+'São 5 nomes. Cada fio liga dois. O fio de Ana para Beto é o mesmo fio de Beto para Ana. Quando a ordem não muda nada, é preciso tirar os repetidos.',
+{t:[['Pergunta','Resposta'],['Pontas ao todo','#2'],['Fios de verdade','#3'],['Ordens de um trio','#4']]},[
+['Cada nome se liga a quantos outros?',4,'São 5 nomes. Ele não se liga a si mesmo.','5 − 1 = 4.'],
+['5 nomes, com 4 ligações cada. Quanto dá?',20,'Multiplique 5 por 4.','5 × 4 = 20. Mas aqui cada fio foi contado duas vezes, uma em cada ponta.'],
+['Cada fio foi contado 2 vezes. Quantos fios são de verdade?',10,'Divida por 2.','20 ÷ 2 = 10 fios.'],
+['E se fossem trios? Três pessoas podem trocar de lugar de quantos jeitos?',6,'Três casas: 3 opções, depois 2, depois 1.','3 × 2 × 1 = 6. Então, em trios, cada grupo aparece 6 vezes. Divida por 6.']],
+'Conte com ordem. Depois divida pelas repetições: 2 na dupla, 6 no trio.',
+{e:'De uma equipe com 8 agentes, será formada uma comissão de 3, sem funções definidas. O número de comissões possíveis é',o:['56.','168.','336.','512.','1.680.'],g:0,
+p:['Com ordem: 8 × 7 × 6 = 336. Cada trio foi contado 6 vezes: 336 ÷ 6 = 56.','Aqui se dividiu por 2: 336 ÷ 2 = 168. Num trio, as repetições são 6.','É a conta com ordem. Faltou dividir por 6, porque não há funções definidas.','Aqui se repetiu gente: 8 × 8 × 8 = 512.','São quatro casas: 8 × 7 × 6 × 5 = 1.680. A comissão tem 3 pessoas.'],
+pg:'“Sem funções definidas” avisa que a ordem não importa. Com funções, a resposta seria 336.',dica:'Faça três casas e multiplique. Depois, cada trio apareceu quantas vezes?'});
+
+c('p10q92',3,'otavio',CT,'O que muda o patrimônio líquido','Trocar seis por meia dúzia não deixa ninguém mais pobre. Pagar a conta de luz, deixa. A Contabilidade também acha.',
+'Uma lojinha tem R$ 1.000 em dinheiro e não deve nada. Então o patrimônio líquido (PL) é R$ 1.000. Veja o que mexe nele.',
+{t:[['','Tem ao todo','PL'],['Começo','1.000','1.000'],['Comprou mesa de 400 à vista','#2','#2'],['Usou 100 de luz','#4','#4']]},[
+['Ela compra uma mesa de R$ 400, à vista. Quanto sobra em dinheiro?',600,'1.000 menos 400.','1.000 − 400 = 600.'],
+['Dinheiro mais mesa: quanto ela tem ao todo?',1000,'Some 600 com 400.','600 + 400 = 1.000. Trocou dinheiro por mesa.'],
+['O PL mudou com a compra?',[['Não, foi só uma troca','Sim, diminuiu 400'],0],'Compare com o começo: 1.000.','Não mudou. É um fato [b]permutativo[/b]: permuta quer dizer troca.'],
+['Depois, ela gasta R$ 100 de luz. Quanto fica o PL?',900,'A luz já foi usada. Nada entrou no lugar.','1.000 − 100 = 900. Despesa diminui o PL. É um fato [b]modificativo[/b].']],
+'Troca não muda o PL. Despesa diminui. Receita aumenta.',
+{e:'Assinale a opção que apresenta um fato que reduz o patrimônio líquido de uma empresa.',o:['Compra de um veículo à vista.','Registro da conta de luz do mês, ainda não paga.','Compra de mercadorias a prazo.','Pagamento de uma dívida que já estava registrada.','Recebimento do que um cliente devia.'],g:1,
+p:['Saiu dinheiro, entrou veículo. É troca.','A luz foi usada: é despesa do mês, mesmo sem pagar. Nasce uma dívida e nada entra. O PL diminui.','Entrou mercadoria e nasceu uma dívida do mesmo valor. O que sobra continua igual.','Saiu dinheiro e sumiu uma dívida do mesmo valor. A despesa já tinha sido contada antes.','Entrou dinheiro e sumiu o valor a receber. É troca.'],
+pg:'Pagar dívida parece “ficar mais pobre”, mas não reduz o PL. E a despesa conta mesmo sem pagamento.',dica:'Procure o fato em que nada entra no lugar do que se perdeu.'});
+
+/* ---------- Plantão 11 ---------- */
+c('p11q91',2,'otavio',ES,'Variância e desvio padrão','Dois plantonistas podem ter a mesma média e vidas bem diferentes. Um é um relógio. O outro é um susto por dia.',
+'Horas extras em 4 dias: 3, 3, 7, 7. O desvio padrão conta o quanto os números costumam ficar longe da média. São sempre os mesmos passos.',
+{t:[['Hora','Longe da média','Ao quadrado'],['3','#2','#3'],['3','#2','#3'],['7','#2','#3'],['7','#2','#3'],['Soma','','#4']]},[
+['Qual é a média de 3, 3, 7 e 7?',5,'A soma é 20. São 4 números.','20 ÷ 4 = 5.'],
+['A que distância o 3 está da média 5?',2,'De 3 até 5, quantos passos?','5 − 3 = 2. O 7 também está a 2 passos da média.'],
+['Agora multiplique a distância por ela mesma. Quanto dá?',4,'É 2 vezes 2.','2 × 2 = 4. Isso é elevar ao quadrado.'],
+['São 4 números, cada um com 4. Qual é a soma?',16,'4 vezes 4.','4 × 4 = 16.'],
+['Divida essa soma pelos 4 números. Quanto dá? É a variância.',4,'16 dividido por 4.','16 ÷ 4 = 4. A [b]variância[/b] é a média das distâncias ao quadrado.'],
+['O desvio padrão é o número que, vezes ele mesmo, dá 4. Qual é?',2,'Que número vezes ele mesmo dá 4?','2 × 2 = 4. O [b]desvio padrão[/b] é 2 horas.']],
+'Média, distância, quadrado, média de novo: variância. A raiz dela é o desvio.',
+{e:'Em quatro dias, uma equipe recebeu 1, 5, 5 e 9 chamados. Considerando os quatro dias como a população toda, a variância é',o:['0.','2.','4.','5.','8.'],g:4,
+p:['Aqui as distâncias se anularam: uma para baixo e outra para cima. Por isso se eleva ao quadrado.','É a média das distâncias, sem elevar ao quadrado.','É a maior distância até a média.','É a média dos chamados: 20 ÷ 4 = 5.','A média é 5. As distâncias são 4, 0, 0 e 4. Ao quadrado: 16, 0, 0 e 16. A soma é 32, e 32 ÷ 4 = 8.'],
+pg:'“População toda” manda dividir por 4. Se a questão falar em amostra, divide-se por um a menos.',dica:'Comece pela média. Depois veja a distância de cada dia até ela.'});
+
+c('p11q92',3,'caique',ES,'Probabilidade “sabendo que”','O telefone não para. Fiz uma tabelinha das ligações. Acho que fiz certo. Olha comigo?',
+'Imagine 20 ligações numa noite. Dessas, 8 foram de parentes de presos. E, entre essas 8, 2 perguntavam o horário de visita.',
+{t:[['Ligações','Quantas'],['Ao todo','20'],['De parentes','8'],['De parentes, sobre visita','2']]},[
+['Sorteio uma ligação qualquer. O total é quanto?',20,'Todas as ligações da noite.','20. Ainda não sei nada sobre ela.'],
+['Agora eu conto um segredo: ela foi de um parente. Quantas ligações ainda podem ser?',8,'Risque todas as que não são de parentes.','8. “Sabendo que” encolhe o total.'],
+['Dessas 8, quantas eram sobre visita?',2,'Olhe a última linha.','2.'],
+['2 em 8. Quanto dá em porcentagem?',25,'2 em 8 é igual a 1 em 4.','100 ÷ 4 = 25. A chance é de 25%.']],
+'“Sabendo que” troca o total: divida só pelo grupo citado.',
+{e:'De 100 ocorrências, 60 foram à noite e 40, de dia. Houve 15 furtos à noite e 5 de dia. Sorteia-se uma ocorrência. Sabendo que ela é um furto, a probabilidade de ter sido à noite é',o:['15%.','20%.','25%.','60%.','75%.'],g:4,
+p:['Aqui se dividiu por todas as 100. O “sabendo que” manda dividir só pelos furtos.','É a chance de ser furto, entre todas: 20 em 100.','É o contrário: sabendo que foi à noite, a chance de ser furto. São 15 em 60.','É a chance de ser à noite, sem saber que é furto.','Os furtos são 15 + 5 = 20. Desses, 15 foram à noite. 15 em 20 é 75%.'],
+pg:'A inversão é a armadilha: “furto, sabendo que é noite” não é “noite, sabendo que é furto”.',dica:'Depois do “sabendo que” vem o seu novo total. Quantos furtos houve?'});
+
+/* ---------- Plantão 12 ---------- */
+c('p12q91',0,'zuleide',RL,'Mais gente, menos tempo','Se três pessoas servem essa sopa em 40 minutos, seis servem em quanto? E não me diga 80, que a sopa esfria!',
+'Aqui um número sobe e o outro desce. Mais gente servindo, menos tempo. Nesse caso, primeiro descubra o trabalho todo.',
+{t:[['Pessoas','Minutos'],['3','40'],['1','#2'],['6','#3']]},[
+['Com mais gente, o tempo…',[['aumenta','diminui'],1],'Imagine a fila andando com o dobro de mãos.','Diminui. Quem não pensa nisso antes cai na conta errada.'],
+['Se uma pessoa servisse sozinha, levaria quantos minutos?',120,'Ela faria o trabalho das 3: 3 vezes 40.','3 × 40 = 120 minutos.'],
+['Reparta esse trabalho por 6 pessoas. Quantos minutos?',20,'120 dividido por 6.','120 ÷ 6 = 20 minutos. O dobro de gente, a metade do tempo.']],
+'Um sobe e o outro desce: multiplique primeiro, divida depois.',
+{e:'Trabalhando no mesmo ritmo, 6 agentes conferem um depósito em 10 dias. Para o mesmo serviço, 15 agentes levariam',o:['4 dias.','5 dias.','15 dias.','25 dias.','60 dias.'],g:0,
+p:['Um agente sozinho levaria 6 × 10 = 60 dias. Com 15 agentes: 60 ÷ 15 = 4 dias.','É a metade do tempo. Mas 15 não é o dobro de 6.','15 é o número de agentes. E o tempo tem de cair, não subir.','Aqui se usou a regra de três comum. Mais agentes não podem levar mais dias.','É o tempo de um agente sozinho. Faltou repartir por 15.'],
+pg:'A resposta 25 sai de uma conta bem feita, mas do tipo errado. Pergunte antes: sobe ou desce?',dica:'O tempo tem de cair. Isso já elimina três opções.'});
+
+c('p12q92',2,'caique',ES,'Amostra por grupos','Quero ler só uma parte das ocorrências do feriado, sem deixar nenhum lugar de fora. Como escolho?',
+'Imagine 200 ocorrências: 120 na praia e 80 no centro. Você só consegue ler 20. A amostra tem de ser uma miniatura do todo: cada lugar aparece no mesmo tamanho relativo.',
+{t:[['','Todas','Amostra'],['Praia','120','#2'],['Centro','80','#3'],['Total','200','20']]},[
+['Vou ler 20 de 200. É uma em cada quantas?',10,'Divida 200 por 20.','200 ÷ 20 = 10. Leio uma em cada 10.'],
+['Quantas da praia eu leio?',12,'Uma em cada 10 das 120.','120 ÷ 10 = 12.'],
+['E do centro?',8,'Uma em cada 10 das 80.','80 ÷ 10 = 8. E 12 + 8 = 20. Confere.']],
+'A amostra é uma miniatura: cada grupo encolhe na mesma medida.',
+{e:'Um órgão tem 500 servidores: 300 agentes, 150 escrivães e 50 peritos. Será feita uma amostra de 40 servidores, dividida por cargo, na mesma proporção. O número de escrivães na amostra será',o:['4.','12.','13.','15.','24.'],g:1,
+p:['É o número de peritos: 10% de 40.','Os escrivães são 150 de 500, ou seja, 30%. E 30% de 40 é 12.','Aqui os 40 foram repartidos quase por igual entre os três cargos. Os cargos não têm o mesmo tamanho.','Aqui se tirou 10% dos 150 escrivães. Mas a amostra é de 40 em 500, que é 8%.','É o número de agentes: 60% de 40.'],
+pg:'Dividir a amostra igualmente entre os grupos parece justo, mas não respeita a proporção.',dica:'Que parte dos 500 são escrivães? Tire essa parte de 40.'});
+})();
 </script>
 <script>/* Plantão 1: Primeiro dia. Cada cena é uma função. j = motor da história.
    j.q(id,{x:consequência de erro, A..E: consequência daquela letra, ok: consequência do acerto}) */
@@ -2471,6 +3127,226 @@ async j=>{
  j.fecha(f);
 }]};
 </script>
+<script>/* Extra 1: O ofício que ninguém entendeu (Português). Fora da história dos doze. */
+PLANTOES[13]={n:13,extra:1,nome:'O ofício que ninguém entendeu',questoes:Array.from({length:14},(x,i)=>'p13q'+(i+1)),
+resumo:'O carrinho de tapioca de dona Zuleide sumiu na chuva. A câmera viu, mas o pedido da delegacia voltou: ninguém entendeu o texto.',
+mudou:m=>[{junto:'Caíque escreveu o segundo ofício sozinho. Mostrou antes de mandar, por gosto.',refez:'O ofício ficou bom. Caíque guardou uma cópia para aprender com ela.'}[m.caique]||''].filter(Boolean),
+fontes:[{caso:'O ofício que ninguém entendeu',rot:'comum',txt:'Um pedido confuso volta sem resposta, e a imagem da câmera tem prazo para ser apagada. A praça, a central e o carrinho são inventados.'}],
+cenas:[
+async j=>{
+ await j.lugar('delegacia','noite','20:10');
+ j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('zuleide',2.5,8.1,90);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('Plantão extra 1','O ofício que ninguém entendeu','Balcão da delegacia. Oito e dez da noite.');
+ await j.fala('zuleide','Meu carrinho sumiu, {nome}. Fui me abrigar da chuva e, quando voltei, só tinha a poça.');
+ await j.fala('caique','Eu já pedi as imagens da câmera! Mandei o texto para a central de trânsito faz uma hora.');
+ await j.narra('Ele vira a tela, orgulhoso. A resposta da central tem uma linha: “Não entendemos o pedido. As imagens são apagadas à meia-noite.”');
+ await j.fala('caique','Como assim, não entenderam? Eu escrevi “com o mais elevado respeito” duas vezes.');
+ await j.q('p13q1',{ok:async()=>{await j.fala('caique','Só isso? Uma linha? A minha tinha onze.');await j.fala('otavio','E a sua não dizia o dia.');},x:async()=>{await j.fala('otavio','Faça de conta que eu sou da central e li isso aí. Qual câmera eu abro? Que dia? Que horas?');}});
+ await j.fala('caique','E o nome do documento? Aprendi que, entre setores, é memorando.');
+ await j.q('p13q2',{ok:async()=>{await j.fala('otavio','Um nome a menos para errar. Gostei dessa edição.');},x:async()=>{await j.fala('otavio','Isso era antes. Eu ainda tenho o manual velho, para segurar a porta.');}});
+ await j.fala('otavio','Já que está no assunto: a doutora pediu um ofício para o chefe da Polícia Civil. Como termina?');
+ await j.q('p13q3',{x:async()=>{await j.fala('otavio','São só dois fechos. Pense em quem está acima.');}});
+ j.decide(j.certa('p13q1')?'Troquei onze linhas de cerimônia por uma que dizia tudo.':'Quase mandei outro pedido que ninguém ia entender.');
+},
+async j=>{
+ await j.lugar('delegacia','noite','20:50');
+ j.poe('eu',9,3.2,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',7.6,2.4,60);j.poe('zuleide',1.3,10,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('20:50','Letra por letra','Mesa de Otávio');
+ await j.narra('Otávio liga a impressora, que tosse. Falta conferir o tratamento e a data.');
+ await j.fala('caique','No fim eu pus “Vossa Senhoria”. Aí o verbo travou.');
+ await j.q('p13q4',{ok:async()=>{await j.fala('caique','Então ela é importante, mas conjuga como você. Entendi.');}});
+ await j.q('p13q5',{x:async()=>{await j.fala('otavio','São quatro coisinhas. Nenhuma derruba o ofício. Todas derrubam a questão.');}});
+ await j.narra('Agora vem o relato de Zuleide. Ela falou, Caíque digitou: “O cadeado estava fechado; no entanto, o carrinho sumiu.”');
+ await j.fala('caique','Já usei “no entanto” três vezes. O que eu ponho no lugar?');
+ await j.q('p13q6',{ok:async()=>{await j.fala('zuleide','Pode ser “mas” também, meu filho. Eu falei “mas”.');}});
+ await j.humana('caique','O ofício está quase pronto. Caíque olha para o teclado e depois para você. São nove horas. As imagens somem à meia-noite.','O que você faz?',[
+  {t:'Deixo Caíque terminar e fico ao lado.',ef:{conf:5,ener:-3},m:'junto',d:'Deixei Caíque terminar o ofício, comigo ao lado.',faz:async()=>{await j.narra('Ele digita devagar. Apaga uma palavra bonita sem que você peça.');}},
+  {t:'Eu mesm{o|a|e} termino, para ganhar tempo.',ef:{prova:3},m:'refez',d:'Terminei o ofício para ganhar tempo.',faz:async()=>{await j.narra('Você termina em quatro minutos. Caíque lê por cima do seu ombro e não diz nada.');}}],'caique');
+ await j.ordem('As partes do ofício','Coloque na ordem em que aparecem na página, de cima para baixo.',['Cabeçalho com o nome do órgão','Número do ofício','Local e data','Para quem vai','Assunto','Texto','Fecho e nome de quem assina'],'Otávio lê de cima a baixo e não corrige nada. É o maior elogio dele.');
+ j.pista('Ofício enviado','Câmera 4, dia 4 de maio, das 18h às 20h. Saiu às 21:05.');
+},
+async j=>{
+ await j.lugar('praca','noite','21:40');
+ j.poe('eu',-1.6,3.4,-140);j.poe('jurandir',-.4,3.6,-150);j.poe('nestor',-3,1.2,40);
+ await j.titulo('21:40','A praça vazia','Praça da Maré Alta');
+ await j.fala('jurandir','Enquanto a central procura, a gente pergunta. Anote do jeito que a pessoa falou.');
+ await j.explora('Procure sinais do carrinho',[
+  {id:'marca',em:[.2,2.7],alt:1.2,rot:'Marcas de roda',faz:async()=>{await j.narra('Dois riscos finos no barro, um ao lado do outro. Vão na direção da rua da oficina.');j.pista('Marcas de roda','Dois riscos no barro, na direção da oficina.');j.ef({prova:3});}},
+  {id:'nes',npc:'nestor',rot:'Seu Nestor',faz:async()=>{await j.fala('nestor','Chovia muito, mas eu vi. Alguém de capa amarela, empurrando. Achei que fosse a própria Zuleide.');j.pista('Capa amarela','Seu Nestor viu alguém de capa amarela empurrando o carrinho.');j.ef({prova:3});}}]);
+ await j.fala('jurandir','Escrevi “apesar da chuva, ele viu”. Está certo? Meu neto diz que eu repito muito “apesar”.');
+ await j.q('p13q7',{x:async()=>{await j.fala('jurandir','Assim parece que a chuva fez o homem enxergar. Leia em voz alta.');}});
+ await j.q('p13q8',{ok:async()=>{await j.fala('jurandir','Trinta anos escrevendo “haviam”. Ninguém nunca me avisou.');}});
+ await j.narra('O celular vibra. É a central: “A central enviará as imagens até as 22h30.”');
+ await j.fala('jurandir','Ponha no relatório. Mas comece pelas imagens, que é o que importa.');
+ await j.q('p13q9',{x:async()=>{await j.fala('jurandir','Cuidado com o tempo do verbo. Elas ainda não chegaram.');}});
+ await j.fala('nestor','Os guardas, que estavam na praça, me ajudaram a atravessar. Escreva isso também, são gente boa.');
+ await j.q('p13q10',{x:async()=>{await j.fala('jurandir','Uma vírgula, e meia dúzia de guardas muda de lugar.');}});
+},
+async j=>{
+ await j.lugar('delegacia','noite','22:30');
+ j.poe('eu',9,6.4,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',12.4,10.2,180);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',11.4,5,180);j.poe('zuleide',1.3,10,0,{senta:1});
+ await j.titulo('22:30','A câmera 4','As imagens chegaram');
+ await j.narra('Na tela, a praça embaçada. Uma capa amarela atravessa o quadro empurrando o carrinho. Junto do vídeo, veio um texto da central.');
+ await j.q('p13q13',{ok:async()=>{await j.fala('iracema','Isso. “Alguém”. Se você escrevesse “o ladrão”, eu devolvia o papel.');},x:async()=>{await j.fala('iracema','Onde está escrito isso? Mostre com o dedo. O papel só diz o que diz.');}});
+ await j.fala('iracema','E seu Nestor? As imagens corroboram o que ele falou?');
+ await j.q('p13q12',{});
+ await j.fala('caique','No relatório: “Como informou o vigia, o portão estava aberto.” Esse “como” é de causa, não é?');
+ await j.q('p13q11',{x:async()=>{await j.fala('iracema','Troque a palavra e leia. O ouvido resolve metade da gramática.');}});
+ j.decide(j.certa('p13q13')?'Escrevi só o que a imagem mostrava, sem chamar ninguém de ladrão.':'Quase escrevi uma conclusão que a imagem não mostrava.');
+},
+async j=>{
+ await j.lugar('praca','manha','07:20',{seco:1});
+ j.poe('eu',-1.6,3.4,-140);j.poe('caique',-2.8,3.9,120);j.poe('zuleide',.2,2.7,-110);j.poe('beto',.9,3.9,-110);
+ await j.titulo('07:20','Café da manhã','A praça, sem chuva');
+ await j.narra('A capa amarela está dobrada no braço de Beto, o mecânico de bicicletas. O carrinho está ao lado dele, seco e com uma roda nova.');
+ await j.fala('beto','A água estava subindo e o carrinho ia descer a ladeira. Levei para a oficina. Deixei um bilhete no banco.');
+ await j.narra('O bilhete ainda está lá, grudado na madeira. A chuva apagou tudo, menos a palavra “carrinho”.');
+ await j.fala('zuleide','Quarenta anos de praça e nunca me consertaram uma roda. Sentem. Hoje é por minha conta.');
+ await j.fala('caique','Falta a última linha do relatório. Pus um acento no “a” e fiquei na dúvida.');
+ await j.q('p13q14',{ok:async()=>{await j.fala('caique','Voltei ao parque, voltei à praça. Vou testar assim sempre.');}});
+ await j.narra('Caíque lê o relatório inteiro em voz alta, entre uma tapioca e outra. Ninguém pede para ele repetir.');
+ j.fim('O carrinho voltou para a praça com uma roda nova. O pedido claro chegou a tempo, antes de as imagens serem apagadas.');
+}]};
+</script>
+<script>/* Extra 2: Que dia foi isso? (lei penal no tempo e no espaço, princípios). Fora da história dos doze. */
+PLANTOES[14]={n:14,extra:1,nome:'Que dia foi isso?',questoes:Array.from({length:14},(x,i)=>'p14q'+(i+1)),
+resumo:'Uma goteira molhou o arquivo. Ao salvar as pastas, a equipe descobre que a resposta de cada caso depende de uma data.',
+mudou:m=>[{contou:'Jurandir soube que a pasta dele estava errada e corrigiu com a própria letra.',calou:'A pasta foi corrigida. Jurandir percebeu a letra diferente e não perguntou.'}[m.pasta]||''].filter(Boolean),
+fontes:[{caso:'As pastas molhadas',rot:'comum',txt:'As pastas, as pessoas e as leis “novas” deste plantão são inventadas para treino. As regras sobre qual lei vale são as do Código Penal e da Constituição.'},
+{caso:'O troco do guichê',rot:'real',txt:'Súmula 599 do STJ: o princípio da insignificância não se aplica aos crimes contra a administração pública. O guichê e o servidor são inventados.',link:'https://scon.stj.jus.br/docs_internet/jurisprudencia/tematica/download/SU/Verbetes/VerbetesSTJ.pdf'}],
+cenas:[
+async j=>{
+ await j.lugar('delegacia','noite','19:30');
+ j.poe('eu',15.2,3,180);j.poe('livia',13.8,3.2,140);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});j.poe('caique',12.4,10.2,180);
+ await j.titulo('Plantão extra 2','Que dia foi isso?','Sala da delegada. A goteira venceu o balde.');
+ await j.fala('iracema','A água entrou no arquivo. Salvamos as pastas, mas a doutora Lívia precisa saber qual lei vale em cada uma.');
+ await j.fala('livia','Eu só faço uma pergunta para cada pasta: que dia foi isso? Vamos treinar com leis inventadas.');
+ await j.q('p14q1',{ok:async()=>{await j.fala('livia','Isso. Ninguém pode ser cobrado por uma regra que ainda não existia.');},x:async()=>{await j.fala('livia','Imagine uma multa por algo que só foi proibido na semana seguinte. Parece justo?');}});
+ await j.fala('livia','Segunda pasta. O homem está cumprindo pena, e a lei nova diz que aquilo não é mais crime.');
+ await j.q('p14q2',{x:async()=>{await j.fala('livia','Se não é mais crime, por que ele continuaria preso? Já o prejuízo da vítima é outra conversa.');}});
+ await j.fala('iracema','E se continua sendo crime, mas a pena ficou menor?');
+ await j.q('p14q3',{});
+ j.decide(j.certa('p14q1','p14q3')?'Separei as pastas por uma pergunta: a lei nova ajuda ou piora?':'Confundi quando a lei nova volta no tempo. Anotei para rever.');
+},
+async j=>{
+ await j.lugar('delegacia','noite','20:40');
+ j.poe('eu',16.9,13.4,180);j.poe('naira',16.9,11.1,0);j.poe('livia',18.2,12.6,-110);j.poe('jurandir',15.4,12.8,110);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
+ await j.titulo('20:40','Papel no varal','Bancada de Naira');
+ await j.narra('Naira estendeu um barbante. As folhas secam em fila, presas com pregadores. O cheiro é de chuva e cola velha.');
+ await j.fala('naira','Esta aqui fala de uma lei que durou três meses. Já acabou. Jogo fora?');
+ await j.q('p14q4',{x:async()=>{await j.fala('livia','Se fosse assim, bastava esperar o prazo acabar. A lei temporária perderia a força no primeiro dia.');}});
+ await j.fala('jurandir','Essa eu lembro. A carga ficou no depósito de fevereiro a junho. A lei mudou no meio.');
+ await j.q('p14q5',{ok:async()=>{await j.fala('jurandir','Então ele atravessou a lei nova com a carga na mão. Podia ter parado, e não parou.');}});
+ await j.fala('naira','O laudo deste golpe diz: mensagens na sexta, dinheiro na segunda. No sábado, o rapaz fez 18 anos.');
+ await j.q('p14q6',{x:async()=>{await j.fala('livia','Na hora em que ele fez, quantos anos tinha? É só isso que o Código pergunta.');}});
+ await j.narra('Na pasta seguinte, você reconhece a letra de Jurandir. A data do fato está trocada pela data da ocorrência. Ele está de costas, prendendo folhas.');
+ await j.humana('jurandir','O erro é antigo e tem conserto: basta uma folha de correção. Jurandir ainda não viu que você viu.','O que você faz?',[
+  {t:'Mostro a pasta para ele e corrigimos juntos.',ef:{conf:4,leg:2},m:'contou',d:'Mostrei a Jurandir a data trocada, e ele mesmo corrigiu.',faz:async()=>{await j.fala('jurandir','Olha só. Eu era novo e tinha pressa. Me dê a caneta.');}},
+  {t:'Corrijo e ponho o meu nome na correção.',ef:{leg:3},m:'calou',d:'Corrigi a data trocada e assinei a correção, sem comentar com Jurandir.',faz:async()=>{await j.narra('Você escreve a data certa, assina e prende a folha no varal. O barbante balança.');}}],'pasta');
+},
+async j=>{
+ await j.lugar('delegacia','noite','22:00');
+ j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('henrik',2.5,8.1,90);j.poe('livia',6.6,6.6,-120);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('22:00','O mundo no balcão','Henrik voltou, com um mapa');
+ await j.fala('henrik','Boa noite. Meu primo mandou mensagem falsa... não, recebeu mensagem falsa! De outro país. O crime é de lá ou daqui?');
+ await j.q('p14q7',{ok:async()=>{await j.fala('henrik','Dos dois! Crime com dois endereços. Vou contar para ele.');}});
+ await j.fala('caique','E se for no meio do mar? Lá não é de ninguém.');
+ await j.q('p14q8',{x:async()=>{await j.fala('livia','O mar pode não ter dono. O navio tem bandeira.');}});
+ await j.fala('henrik','Última! Brasileiro faz crime no meu país e volta correndo para cá. Acabou o problema dele?');
+ await j.q('p14q9',{x:async()=>{await j.fala('livia','A lei brasileira pode alcançar, mas pede algumas condições. Todas juntas.');}});
+ await j.fala('caique','Doutora, uma dúvida boba. Quem é preso às onze da noite perde aquele dia?');
+ await j.q('p14q10',{ok:async()=>{await j.fala('livia','Não é boba. Para quem está preso, um dia é um dia.');}});
+ j.pista('Dois endereços','Lugar do crime: onde agiu e onde veio o resultado.');
+},
+async j=>{
+ await j.lugar('delegacia','noite','23:50');
+ j.poe('eu',9,6.4,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('livia',10.6,4.6,-140);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('caique',7.4,5,120);j.poe('iracema',12.2,4.6,-120);
+ await j.titulo('23:50','Coisa pequena','As últimas quatro pastas');
+ await j.narra('Sobraram quatro pastas finas. Na primeira, um homem levou um xampu de um mercado e foi absolvido.');
+ await j.fala('jurandir','Absolvido? Mas ele levou. Está na câmera.');
+ await j.q('p14q11',{ok:async()=>{await j.fala('jurandir','Então não é que ele não fez. É que não chegou a ser crime.');}});
+ await j.fala('caique','Então tudo o que é barato pode?');
+ await j.q('p14q12',{x:async()=>{await j.fala('livia','Preço é só o começo da conversa. São quatro perguntas, e todas precisam dar certo.');}});
+ await j.fala('iracema','Agora esta. Quarenta reais do guichê de uma repartição. Quem ficou com o dinheiro foi o próprio servidor.');
+ await j.q('p14q13',{ok:async()=>{await j.fala('iracema','Quarenta reais e a confiança de todo mundo que estava na fila.');}});
+ await j.fala('otavio','A última é um recorte de jornal. “Governo quer criar crime amanhã cedo.” Pode?');
+ await j.q('p14q14',{x:async()=>{await j.fala('livia','A pressa não muda quem pode fazer a lei. Nem faz a lei andar para trás.');}});
+ await j.ordem('Que lei vale?','Coloque as perguntas na ordem em que você vai usá-las na prova.',['Em que dia a pessoa agiu?','Que lei valia nesse dia?','Veio uma lei nova depois?','A nova ajuda ou piora?','Se ajuda, volta. Se piora, não volta.'],'Lívia copia as cinco perguntas na capa da última pasta.');
+ await j.narra('A goteira para. Ninguém comenta, para não dar azar. No varal, a última folha já não pinga.');
+ j.decide('Terminei as pastas molhadas com a mesma pergunta do começo: que dia foi isso?');
+ j.fim('As pastas secaram, e cada uma ganhou uma folha com a data do fato bem à vista.');
+}]};
+</script>
+<script>/* Extra 3: O caderno da padaria (Contabilidade). Fora da história dos doze. */
+PLANTOES[15]={n:15,extra:1,nome:'O caderno da padaria',questoes:Array.from({length:14},(x,i)=>'p15q'+(i+1)),
+resumo:'Moacir acha que alguém da padaria levou dinheiro. Antes de acusar, a equipe abre o caderno de contas.',
+mudou:m=>[{desculpa:'Moacir pediu desculpas a Luzia na frente de todos. Ela aceitou e pediu um aumento.',tempo:'Moacir e Luzia conversaram sozinhos, depois que vocês saíram. No dia seguinte, ela abriu a padaria.'}[m.luzia]||''].filter(Boolean),
+fontes:[{caso:'O caderno da padaria',rot:'comum',txt:'O dono confunde erro de anotação com furto e desconfia de quem trabalha com ele. A padaria e os números são inventados.'}],
+cenas:[
+async j=>{
+ await j.lugar('delegacia','manha','08:10');
+ j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('moacir',2.5,8.1,90);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('Plantão extra 3','O caderno da padaria','Balcão da delegacia. Oito e dez da manhã.');
+ await j.narra('Moacir põe no balcão um caderno grosso, com farinha entre as folhas.');
+ await j.fala('moacir','Vendi mais e tenho menos dinheiro. Alguém está me levando. Só pode ser a Luzia, que fica no caixa.');
+ await j.fala('otavio','Antes do nome dela, o caderno. O senhor sabe para que ele serve?');
+ await j.q('p15q1',{ok:async()=>{await j.fala('moacir','Para decidir? Eu achava que era para o imposto.');}});
+ await j.fala('moacir','O banco também pediu para ver. Para me emprestar.');
+ await j.q('p15q2',{x:async()=>{await j.fala('otavio','Quem está dentro já sabe. O relatório é para quem está do lado de fora e precisa confiar.');}});
+ await j.fala('caique','E como a gente sabe se dá para confiar no caderno?');
+ await j.q('p15q3',{});
+ j.decide('Pedi o caderno antes de aceitar uma acusação.');
+},
+async j=>{
+ await j.lugar('delegacia','manha','09:00');
+ j.poe('eu',9,3.2,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('moacir',7.4,2.5,50);j.poe('caique',10.8,3,-140);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('09:00','Dois lados','Mesa de Otávio');
+ await j.narra('Otávio traça um risco no meio da folha. De um lado, o que a padaria tem. Do outro, de onde veio.');
+ await j.fala('moacir','O forno novo eu ainda estou pagando. É meu ou não é?');
+ await j.q('p15q4',{x:async()=>{await j.fala('otavio','Quem usa, decide e fica com o ganho é o senhor. O papel vem depois.');}});
+ await j.fala('caique','Aqui tem uma conta esquisita: “Depreciação acumulada”. Está no meio dos bens, mas parece ao contrário.');
+ await j.q('p15q5',{ok:async()=>{await j.fala('caique','É o desgaste do forno. Mora com os bens, mas puxa para baixo.');}});
+ await j.fala('otavio','Vamos anotar a compra do forno do jeito certo.');
+ await j.q('p15q6',{x:async()=>{await j.fala('otavio','Os dois lados têm de empatar, e cada coisa do seu lado.');}});
+ j.pista('A compra do forno','Custou 10 mil: 4 mil à vista e 6 mil a prazo.');
+ await j.fala('moacir','Mas o meu contador fez um tal de balancete. E bateu!');
+ await j.q('p15q7',{});
+ await j.q('p15q8',{ok:async()=>{await j.narra('Otávio para o dedo em uma linha. Não diz nada. Vira o caderno para você.');},x:async()=>{await j.fala('otavio','Bater quer dizer que os lados empatam. Não quer dizer que cada coisa está no lugar.');}});
+ j.pista('Linha estranha','O balancete fecha, mas pode haver compra anotada na conta errada.');
+},
+async j=>{
+ await j.lugar('delegacia','manha','10:20');
+ j.poe('eu',10.4,2.4,-120);j.poe('otavio',9,.95,0,{senta:1});j.poe('moacir',7.6,2.4,60);j.poe('luzia',5.6,2.2,60);j.poe('caique',11.4,4,-150);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('10:20','A linha errada','Luzia chegou');
+ await j.fala('luzia','Ele me ligou perguntando se eu tinha algo para contar. Tenho: o caderno está errado desde o forno.');
+ await j.narra('Ela aponta. O forno inteiro foi anotado como despesa do mês. Os 6 mil que faltam pagar nem aparecem.');
+ await j.q('p15q9',{ok:async()=>{await j.fala('luzia','Foi o que eu disse em março. Ninguém ouviu.');}});
+ await j.q('p15q10',{x:async()=>{await j.fala('otavio','Pense em uma emergência. O que o senhor usa primeiro: o caixa ou o forno?');}});
+ await j.fala('otavio','Agora o resultado. Para treinar, uma loja com números redondos.');
+ await j.q('p15q11',{x:async()=>{await j.fala('otavio','Um degrau por vez. Os salários moram mais embaixo.');}});
+ await j.fala('caique','Então salário vai na foto ou no filme?');
+ await j.q('p15q12',{ok:async()=>{await j.fala('caique','O gasto vai no filme. O que falta pagar vai na foto.');}});
+ j.pista('O forno no lugar errado','Foi anotado como despesa do mês. Por isso o lucro pareceu sumir.');
+ j.decide(j.certa('p15q8','p15q9')?'Achei no caderno o erro que parecia furto.':'Luzia mostrou o erro do caderno antes de mim.');
+},
+async j=>{
+ await j.lugar('loja','tarde','15:30');
+ j.poe('eu',5.5,7.2,180);j.poe('caique',6.6,7.3,180);j.poe('moacir',7.4,1.6,0);j.poe('luzia',3,3.4,140);
+ await j.titulo('15:30','Fechando a conta','No comércio de um vizinho, conferindo as notas');
+ await j.narra('Falta achar 50 reais. Moacir trouxe as notas numa caixa de bolo.');
+ await j.explora('Procure os 50 reais que faltam',[
+  {id:'nota',em:[8.4,2.9],alt:1.2,rot:'Caixa de notas',faz:async()=>{await j.narra('Um recibo do fornecedor de farinha: dívida de 1.000, paga com 1.050. O pagamento atrasou três dias.');j.pista('Os 50 reais','Foram juros por atraso, não furto.');j.ef({prova:4});}},
+  {id:'luz',npc:'luzia',rot:'Luzia',faz:async()=>{await j.fala('luzia','Eu avisei que a conta vencia na sexta. Ele pagou na segunda.');j.ef({conf:2});}}]);
+ await j.q('p15q13',{ok:async()=>{await j.fala('moacir','Então o ladrão era o atraso.');}});
+ await j.fala('caique','E esta nota do mercado, com um imposto dentro do preço?');
+ await j.q('p15q14',{});
+ await j.narra('Moacir fecha o caderno. Luzia está de braços cruzados, perto da porta.');
+ await j.humana('moacir','Não houve furto. Moacir sabe disso agora. Ele olha para você, como quem pede uma ideia.','O que você diz?',[
+  {t:'O senhor a acusou em voz alta. Peça desculpas em voz alta.',ef:{conf:5},m:'desculpa',d:'Disse a Moacir que a desculpa devia ser tão alta quanto a acusação.',faz:async()=>{await j.fala('moacir','Luzia, eu errei. O caderno estava errado, e eu mais ainda.');}},
+  {t:'Conversem com calma, sem plateia. Nós já vamos.',ef:{conf:3,ener:2},m:'tempo',d:'Deixei Moacir e Luzia conversarem sem plateia.',faz:async()=>{await j.narra('Vocês saem devagar. Pela vitrine, dá para ver Luzia descruzar os braços.');}}],'luzia');
+ j.fim('Não houve furto: o forno estava na conta errada, e os 50 reais eram juros. Ninguém foi acusado no papel.');
+}]};
+</script>
 <script>/* Sons feitos por código (Web Audio). Nenhum arquivo externo. */
 (function(){'use strict';let C=null,m,chuva,mus,ligado=true,tm=null,passo=0;
 const AC=[[196,246.9,293.7,370],[164.8,207.7,246.9,329.6],[146.8,220,277.2,329.6],[130.8,196,246.9,329.6]],MEL=[587.3,493.9,440,370,329.6,293.7];
@@ -2966,8 +3842,8 @@ let tA;function aviso(h,ms=2600){const a=$('#aviso');a.innerHTML=h;a.hidden=fals
 function objetivo(t){const o=$('#obj');o.hidden=!t;o.textContent=t||'';}
 
 /* ---------- pergunta ---------- */
-function htmlQ(q,ops,o){return `<div class="cab lei"><b>${o.titulo||'O que a lei permite?'}</b><span class="selo">${q.selo==='real'?'Prova real: '+esc(q.prova):'Criada para treino'}</span></div><p class="en">${tx(q.e)}</p><div class="ops" role="radiogroup">${q.o.map((t,i)=>`<button type="button" class="op${ops.includes(i)?' ja':''}" role="radio" aria-checked="false" data-i="${i}" ${ops.includes(i)?'disabled':''}><b>${LET[i]}</b><span>${tx(t)}</span></button>`).join('')}</div>`;}
-async function escolheQ(q,ja,o){abre(`<div class="folha">${htmlQ(q,ja,o)}<div class="pe">${o.dica?`<button type="button" class="dica" ${o.dica.pode?'':'disabled'}>${o.dica.pode?'Dica de '+o.dica.nome+' (−6 Energia)':'Sem Energia para pedir dica'}</button>`:''}<button type="button" class="ok" disabled>Responder</button></div><p class="nota">Ficou na dúvida? Marque a que parece melhor. Na sua prova, errar não tira ponto, e em branco não ganha nada.</p></div>`,'quest');
+function htmlQ(q,ops,o){return `<div class="cab lei"><b>${o.titulo||(q.mat==='Português'?'Como fica no papel?':q.mat==='Contabilidade'?'O que o caderno mostra?':q.conta?'Qual é a conta?':'O que a lei permite?')}</b><span class="selo">${q.selo==='real'?'Prova real: '+esc(q.prova):'Criada para treino'}</span></div><p class="en">${tx(q.e)}</p><div class="ops" role="radiogroup">${q.o.map((t,i)=>`<button type="button" class="op${ops.includes(i)?' ja':''}" role="radio" aria-checked="false" data-i="${i}" ${ops.includes(i)?'disabled':''}><b>${LET[i]}</b><span>${tx(t)}</span></button>`).join('')}</div>`;}
+async function escolheQ(q,ja,o){abre(`<div class="folha">${htmlQ(q,ja,q.conta?{...o,titulo:'Agora, como na prova'}:o)}<div class="pe">${o.dica?`<button type="button" class="dica" ${o.dica.pode?'':'disabled'}>${o.dica.pode?'Dica de '+o.dica.nome+' (−6 Energia)':'Sem Energia para pedir dica'}</button>`:''}<button type="button" class="ok" disabled>Responder</button></div><p class="nota">Ficou na dúvida? Marque a que parece melhor. Na sua prova, errar não tira ponto, e em branco não ganha nada.</p></div>`,'quest');
  let sel=-1;$$('.op',ui).forEach(b=>b.addEventListener('click',()=>{sel=+b.dataset.i;$$('.op',ui).forEach(x=>x.setAttribute('aria-checked',x===b));$('.ok',ui).disabled=false;}));
  const d=$('.dica',ui);d&&d.addEventListener('click',()=>{ef({ener:-6});d.outerHTML=`<p class="dicat"><b>${o.dica.nome}:</b> ${tx(q.dica)}</p>`;});
  await new Promise(r=>$('.ok',ui).addEventListener('click',()=>sel>=0&&r()));return sel;}
@@ -2985,7 +3861,7 @@ async function q(id,cons={},o={}){const Q=QUESTOES[id],ja=[],foto=o.semCena?null
    const b=await clica('[data-r]');if(b.dataset.r==='1'){ja.push(i);await rebobina(foto,base);continue;}}
   abre(`<div class="folha">${explica(Q,i,true)}<div class="pe"><button type="button" class="ok">Continuar</button></div></div>`,'result');await clica('.ok');fecha();
   if(ok&&o.dOk)decide(o.dOk);if(!ok&&o.dX)decide(o.dX);
-  if(!run.arts.includes(Q.art))run.arts.push(Q.art);barra();return ok;}}
+  if(Q.art&&!run.arts.includes(Q.art))run.arts.push(Q.art);barra();return ok;}}
 async function rebobina(f,base){fecha();SOM.ef('fita');const r=$('#rebob');r.hidden=false;legenda('[fita voltando]');const n=run.fitas-1,p=run.prim;await espera(teste?0:750);if(f)W3.volta(f);run=copia(base);run.fitas=n;run.prim=p;run.volt=(base.volt||0)+(run.usou=1);if(S.cks[run.n])S.cks[run.n].fitas=n;grava();barra();await espera(teste?0:550);r.hidden=true;if(f)W3.foco(ultimo&&W3.atores[ultimo]?[ultimo,'eu']:['eu']);}
 const espera=ms=>new Promise(r=>ms?setTimeout(r,ms):r());
 function decide(t){run.dec.push([run.hora,t]);}
@@ -3019,22 +3895,64 @@ J={
  q,fim(t){run.mud=t;},
  final:qualFinal,fecha(f){run.fim=f;run.mud=FINAIS[f.id].t+(f.aberta?' '+FINAIS.aberta.t:'');}
 };
+/* ---------- contas passo a passo (conteúdo em contas.js) ---------- */
+const fmt=x=>typeof x==='number'?x.toLocaleString('pt-BR'):x;
+const contasDe=n=>Object.keys(CONTAS).filter(i=>CONTAS[i].pl===n);
+function desenha(C,k){const d=C.des,rv=s=>String(s).replace(/#(\d)/g,(m,i)=>i<=k?`<b class="nv">${typeof C.passos[i-1][1]==='number'?fmt(C.passos[i-1][1]):esc(C.passos[i-1][1][0][C.passos[i-1][1][1]])}</b>`:'<b class="falta">?</b>');
+ if(d.sacos)return `<div class="dsa">${d.sacos.map(([n,q])=>`<div><span>${esc(n)}</span><p>${('<i>'+rv('#'+d.v)+'</i>').repeat(q)}</p></div>`).join('')}</div>`;
+ if(d.dez)return `<div class="ddz" role="img" aria-label="Dez pedaços iguais, ${d.dez} marcados">${Array.from({length:10},(x,i)=>`<i class="${i<d.dez?'s':''}">${rv('#'+d.v)}</i>`).join('')}</div>`;
+ if(d.fila){const f=d.antes&&k<1?d.antes:d.fila;return `<div class="dfi">${f.map((x,i)=>`<i class="${d.meio&&d.meio.includes(i)&&(!d.antes||k>1)?'s':''}">${rv(x)}</i>`).join('')}</div>`;}
+ if(d.cont)return `<div class="dco">${[d.cont,d.dir].map(l=>`<table>${l.map((a,i)=>`<tr>${a.map(x=>i?`<td>${rv(x)}</td>`:`<th>${esc(x)}</th>`).join('')}</tr>`).join('')}</table>`).join('')}</div>`;
+ if(d.venn)return `<div class="dve"><span>${esc(d.venn[0])}</span><span>${esc(d.venn[1])}</span><div><i>${rv(d.venn[2])}</i><i>${rv(d.venn[3])}</i><i>${rv(d.venn[4])}</i></div></div>`;
+ return `<table class="dta">${d.t.map((a,i)=>`<tr>${a.map(x=>i?`<td>${rv(x)}</td>`:`<th>${esc(x)}</th>`).join('')}</tr>`).join('')}</table>`;}
+/* mostra(html) desenha a tela e devolve o elemento; responde true se terminou e false se saiu */
+async function aula(id,mostra,sair){const C=CONTAS[id],N=C.passos.length,feito=[];
+ const topo=k=>`<div class="cab cta"><b>${esc(C.tema)}</b><span class="selo">${k<N?'Passo '+(k+1)+' de '+N:'Conta pronta'}</span></div><p class="en">${tx(C.sit)}</p>${desenha(C,k)}${feito.length?`<ol class="ditos">${feito.map(f=>`<li>${tx(f)}</li>`).join('')}</ol>`:''}`;
+ for(let k=0;k<N;k++){const [per,res,dica,pq]=C.passos[k],esc3=Array.isArray(res),certa=esc3?res[1]:res;let err=0;
+  const el=mostra(`<div class="folha">${topo(k)}<div class="agora"><p class="per">${tx(per)}</p><p class="fb" role="status" hidden></p>${esc3?`<div class="ops">${res[0].map((o,i)=>`<button type="button" class="op h" data-o="${i}"><span>${tx(o)}</span></button>`).join('')}</div>`:`<div class="visor"><output aria-label="Sua resposta"></output><button type="button" class="ok" data-ok disabled>Conferir</button></div><div class="tecl">${['1','2','3','4','5','6','7','8','9','0',',','⌫'].map(x=>`<button type="button" data-t="${x}" aria-label="${x==='⌫'?'Apagar':x===','?'Vírgula':x}">${x}</button>`).join('')}</div>`}</div><div class="pe"><button type="button" class="ok sec" data-sai>${sair}</button></div></div>`),fb=$('.fb',el);
+  if(k){const a=$('.agora',el);a.scrollIntoView({block:'end'});}
+  const saiu=await new Promise(fim=>{let v='';const vis=$('output',el);
+   const julga=(ok,b)=>{if(ok){fora();SOM.ef('certo');feito.push(pq);fim(false);return;}err++;SOM.ef('erro');fb.hidden=false;
+     if(err<2){fb.className='fb';fb.innerHTML='<b>Ainda não.</b> '+tx(dica);if(b)b.disabled=true;v='';pinta();}
+     else{fora();fb.className='fb vi';fb.innerHTML='<b>Vamos ver juntos.</b> '+tx(pq);const p=$('.agora',el);$$('.ops,.visor,.tecl',p).forEach(x=>x.remove());p.insertAdjacentHTML('beforeend','<button type="button" class="ok" data-seg>Entendi, seguir</button>');$('[data-seg]',p).onclick=()=>{feito.push(pq);fim(false);};}
+     fb.scrollIntoView({block:'nearest'});};
+   const pinta=()=>{if(vis){vis.textContent=v;$('[data-ok]',el).disabled=!/\d/.test(v);}};
+   const poe=t=>{if(t==='⌫')v=v.slice(0,-1);else if(t===','){if(v&&!v.includes(','))v+=',';}else if(v.length<7)v+=t;pinta();};
+   const conf=()=>/\d/.test(v)&&julga(Math.abs(parseFloat(v.replace(',','.'))-certa)<1e-9);
+   const tec=e=>{if(!vis||!$('#glos').hidden)return;if(/^\d$/.test(e.key))poe(e.key);else if(e.key===','||e.key==='.')poe(',');else if(e.key==='Backspace')poe('⌫');else if(e.key==='Enter'&&!(e.target.closest&&e.target.closest('button')))conf();else return;e.preventDefault();};
+   const fora=()=>document.removeEventListener('keydown',tec);document.addEventListener('keydown',tec);
+   $$('[data-t]',el).forEach(b=>b.onclick=()=>poe(b.dataset.t));$$('[data-o]',el).forEach(b=>b.onclick=()=>julga(+b.dataset.o===certa,b));const o=$('[data-ok]',el);if(o)o.onclick=conf;$('[data-sai]',el).onclick=()=>{fora();fim(true);};});
+  if(saiu)return false;}
+ const el=mostra(`<div class="folha">${topo(N)}<p class="mem">${tx(C.mem)}</p><div class="pe"><button type="button" class="ok" data-seg>Agora, uma como na prova</button><button type="button" class="ok sec" data-sai>${sair}</button></div></div>`);
+ S.contas=S.contas||{};S.contas[id]=dia();grava();$('.mem',el).scrollIntoView({block:'nearest'});
+ return new Promise(f=>{$('[data-seg]',el).onclick=()=>f(true);$('[data-sai]',el).onclick=()=>f(false);});}
+/* a conta dentro do plantão: alguém pede, você pode deixar para depois */
+async function contaNoPlantao(id){const C=CONTAS[id];await painelFala(C.de,C.fala);fecha();
+ abre(`<div class="tit"><small>Conta do plantão</small><h2>${esc(C.tema)}</h2><p>Um passo por vez, do zero. Errar aqui não tira nada de você.</p><button class="ok" type="button" data-r="0">Fazer a conta</button><button class="ok sec" type="button" data-r="1">Agora não</button></div>`,'cartao');
+ const b=await clica('[data-r]');fecha();if(b.dataset.r==='1')return;
+ const fez=await aula(id,h=>abre(h,'humana conta'),'Deixar para depois');fecha();if(!fez)return;
+ ef({prova:2});await q(id,{},{semCena:true,ok:{prova:2},x:{}});}
+async function contasDaVez(L){run.fc=run.fc||{};for(const id of L){if(run.fc[id])continue;S.cks[run.n]=copia(run);grava();await contaNoPlantao(id);run.fc[id]=1;}}
 const FINAIS={limpa:{n:'Manhã limpa',t:'O caso se sustentou no fórum, folha por folha. A equipe tomou café na calçada, ao sol.'},embora:{n:'A prova ficou, alguém foi embora',t:'O caso andou, mas uma pessoa que precisava de você não voltou. Em algum momento desta história, ela deixou de confiar. Você sabe dizer quando?'},recomeco:{n:'Recomeçar do jeito certo',t:'Uma parte do caso se perdeu. Você contou a verdade a quem precisava ouvir e reabriu a pasta com o que é lícito.'},aberta:{n:'A porta aberta',t:'Você assumiu o seu erro e cuidou dos laços. Cada colega fechou a própria história, e a mesa de Jurandir agora é sua.'}};
-function qualFinal(){const L=Object.values(S.diarios).filter(d=>!d.direto&&d.n!==run.n).concat([run]),md=k=>L.reduce((s,d)=>s+d.med[k],0)/L.length,por=run.marcas.fora==='x'?'fora':J.antes(10,'bar')==='x'?'bar':J.antes(6,'casa')==='x'?'casa':md('leg')<45||md('prova')<45?'geral':'',id=por?'recomeco':md('conf')<50?'embora':'limpa';return {id,por,aberta:J.antes(9,'assumi')==='sim'&&md('conf')>=55};}
+function qualFinal(){const L=Object.values(S.diarios).filter(d=>!d.direto&&d.n!==run.n&&!PLANTOES[d.n].extra).concat([run]),md=k=>L.reduce((s,d)=>s+d.med[k],0)/L.length,por=run.marcas.fora==='x'?'fora':J.antes(10,'bar')==='x'?'bar':J.antes(6,'casa')==='x'?'casa':md('leg')<45||md('prova')<45?'geral':'',id=por?'recomeco':md('conf')<50?'embora':'limpa';return {id,por,aberta:J.antes(9,'assumi')==='sim'&&md('conf')>=55};}
 let tL;function legenda(t){const l=$('#leg');if(!D.pref.leg){l.hidden=true;return;}l.textContent=t;l.hidden=false;clearTimeout(tL);tL=setTimeout(()=>l.hidden=true,4200);}
 function falha(e){console.error(e);window.ERRO=String(e&&e.stack||e);abre('<div class="tit"><h2>Algo travou</h2><p>Seu progresso até o começo desta cena está salvo.</p><button class="ok" type="button" onclick="location.reload()">Recarregar</button></div>','cartao');}
 
 /* ---------- plantão ---------- */
 const novoRun=(n,direto)=>({n,cena:0,direto:!!direto,med:{leg:50,prova:50,conf:50,ener:80},marcas:{},pistas:[],dec:[],arts:[],prim:{},ult:{},fitas:3,hora:'07:00'});
 async function joga(r){run=copia(r);capt=PLANTOES[run.n];document.body.classList.add('jogando');barra();
- if(run.direto){W3.cena('delegacia','noite');W3.poe('eu',apEu(S),9,7.85,0,{senta:1});W3.foco(['eu'],9);W3.corta();for(;run.cena<capt.questoes.length;run.cena++){S.cks[run.n]=copia(run);grava();await q(capt.questoes[run.cena],{},{semCena:true});}}
- else for(;run.cena<capt.cenas.length;run.cena++){S.cks[run.n]=copia(run);grava();await capt.cenas[run.cena](J);ef({ener:-6});}
+ if(run.direto){W3.cena('delegacia','noite');W3.poe('eu',apEu(S),9,7.85,0,{senta:1});W3.foco(['eu'],9);W3.corta();for(;run.cena<capt.questoes.length;run.cena++){S.cks[run.n]=copia(run);grava();await q(capt.questoes[run.cena],{},{semCena:true});}await contasDaVez(contasDe(run.n));}
+ else for(;run.cena<capt.cenas.length;run.cena++){const L=contasDe(run.n).filter(i=>CONTAS[i].cena===run.cena);
+  if(run.pend&&L.length){W3.seco(false);W3.cena('delegacia',run.luz||'noite');Object.keys(W3.atores).forEach(a=>W3.tira(a));W3.poe('eu',apEu(S),9.2,7.6,60);W3.poe(CONTAS[L[0]].de,ELENCO[CONTAS[L[0]].de].ap,10.4,7.2,-110);W3.foco(['eu',CONTAS[L[0]].de]);W3.corta();}
+  else{S.cks[run.n]=copia(run);grava();await capt.cenas[run.cena](J);ef({ener:-6});}
+  if(L.length){run.pend=1;await contasDaVez(L);}delete run.pend;}
  const f=copia(run);S.diarios[f.n]=f;delete S.cks[f.n];if(!f.direto)S.feitos[f.n]=true;S.marcas[f.n]=f.marcas;if(f.fim){S.finais=S.finais||{};S.finais[f.fim.id]=1;if(f.fim.aberta)S.finais.aberta=1;}grava();run=null;barra();objetivo('');await diario(f);}
 function pronta(r){joga(r).catch(falha);}
-async function diario(f){W3.livre(false);const c=PLANTOES[f.n],n=c.questoes.length,ac=c.questoes.filter(i=>f.prim[i]===QUESTOES[i].g).length,rev=[...c.questoes,c.mural].filter(i=>f.prim[i]!==undefined&&f.prim[i]!==QUESTOES[i].g);
+async function diario(f){W3.livre(false);const c=PLANTOES[f.n],n=c.questoes.length,ac=c.questoes.filter(i=>f.prim[i]===QUESTOES[i].g).length,ct=contasDe(f.n),ctf=ct.filter(i=>(S.contas||{})[i]).length,rev=[...c.questoes,c.mural,...ct].filter(i=>f.prim[i]!==undefined&&f.prim[i]!==QUESTOES[i].g);
  tela(`<div class="diario"><small>Diário de ${esc(S.nome)}</small><h1>${esc(c.nome)}</h1>${f.fim?`<p class="finalt"><small>Seu final</small><b>${esc(FINAIS[f.fim.id].n)}</b>${f.fim.aberta?'<b>e A porta aberta</b>':''}</p>`:''}<p class="nota10"><b>${ac} de ${n}</b> certas na primeira resposta</p><div class="mm">${MED.slice(0,f.direto?0:4).map(m=>`<span>${m[1]} <b>${f.med[m[0]]}</b></span>`).join('')}</div>
+ ${ct.length?`<p class="nota">Contas passo a passo deste plantão: ${ctf} de ${ct.length} feitas.${ctf<ct.length?' A que falta está em Contas, no início.':''}</p>`:''}
  ${f.direto?'':`<h2>O que eu decidi</h2><ul class="dec">${f.dec.map(d=>`<li><i>${esc(d[0])}</i>${tx(d[1])}</li>`).join('')}</ul><h2>O que mudou</h2><p>${tx(f.mud||'')}</p>${(c.mudou?c.mudou(f.marcas):[]).map(t=>`<p>${tx(t)}</p>`).join('')}`}
- <h2>O que preciso revisar</h2>${rev.length?`<ul class="rev">${rev.map(i=>`<li><b>${esc(QUESTOES[i].tema)}</b><span>${tx(QUESTOES[i].f)}</span><small>${esc(QUESTOES[i].art)}</small></li>`).join('')}</ul><p>Esses temas foram para o Quadro de Casos em Aberto. O primeiro volta amanhã.</p>`:'<p>Nada pendente deste plantão. Tudo certo na primeira resposta.</p>'}
+ <h2>O que preciso revisar</h2>${rev.length?`<ul class="rev">${rev.map(i=>`<li><b>${esc(QUESTOES[i].tema)}</b><span>${tx(QUESTOES[i].f)}</span><small>${esc(QUESTOES[i].art||QUESTOES[i].mat)}</small></li>`).join('')}</ul><p>Esses temas foram para o Quadro de Casos em Aberto. O primeiro volta amanhã.</p>`:'<p>Nada pendente deste plantão. Tudo certo na primeira resposta.</p>'}
  <details><summary>Artigos deste plantão</summary><ul>${f.arts.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></details>
  ${f.fim?'<h2>Painel de estudo</h2>'+htmlPainel():''}<h2>De onde veio</h2>${c.fontes.map(x=>`<div class="fonte"><b class="tag ${x.rot}">${x.rot==='real'?'Decisão real':'Situação comum, caso inventado'}</b><h3>${esc(x.caso)}</h3><p>${esc(x.txt)}${x.link?` <a href="${x.link}" target="_blank" rel="noopener">Página oficial</a>`:''}</p></div>`).join('')}
  <div class="pe"><button type="button" class="ok" data-a="menu">Voltar ao início</button><button type="button" class="ok sec" data-a="quadro">Casos em Aberto</button><button type="button" class="ok sec" data-a="exp">Guardar cópia</button></div></div>`);
@@ -3058,18 +3976,22 @@ function telaCria(i,muda){const n=muda?{i,nome:S.nome,pron:S.pron,ap:limpaAp(S.a
  tela(`<h1>${muda?'Mudar o visual':'Quem é você?'}</h1><label class="campo">Seu nome<input id="nome" maxlength="18" autocomplete="off" placeholder="Como vão te chamar" value="${esc(n.nome)}"></label><fieldset><legend>Pronome</legend><div class="sw">${['ela','ele','elu'].map((p,j)=>`<button type="button" class="txt" data-p="${j}" aria-pressed="${j===n.pron}">${p}</button>`).join('')}</div></fieldset>${sw('roupa','Roupa')}<p class="nota">A roupa é só visual. Na história, você é da Polícia Civil, que investiga e trabalha sem farda. Quem usa farda e faz a ronda na rua é a Polícia Militar.</p>${sw('pele','Pele')}${sw('cab','Cabelo')}${sw('corCab','Cor do cabelo')}${sw('camisa','Camisa')}${sw('calca','Calça')}${sw('oculos','Óculos')}<div class="pe"><button type="button" class="ok" id="vai">${muda?'Salvar':'Começar'}</button><button type="button" class="ok sec" id="vol">Voltar</button></div>`,'cria');
  $$('[data-k]',TL).forEach(b=>b.onclick=()=>{n.ap[b.dataset.k]=b.dataset.v;$$(`[data-k=${b.dataset.k}]`,TL).forEach(x=>x.setAttribute('aria-pressed',x===b));refaz();});$$('[data-p]',TL).forEach(b=>b.onclick=()=>{n.pron=+b.dataset.p;refaz();$$('[data-p]',TL).forEach(x=>x.setAttribute('aria-pressed',x===b));});
  $('#vol').onclick=()=>{W3.olha(.86);W3.desloca(0,0);if(muda){fundo();telaPlantoes();}else telaInicio();};$('#vai').onclick=()=>{n.nome=$('#nome').value.trim().slice(0,18);if(!n.nome){$('#nome').focus();$('#nome').placeholder='Escreva um nome para começar';return;}if(muda)Object.assign(S,n);else S={...n,prim:{},quadro:{},diarios:{},feitos:{},marcas:{},cks:{}};grava();W3.olha(.86);W3.desloca(0,0);if(muda)fundo();telaPlantoes();};}
-const ROSTO=[,'caique','zuleide','naira','davi','gilson','celeste','marina','dalva','correg','caio','samira','iracema'];
+const ROSTO=[,'caique','zuleide','naira','davi','gilson','celeste','marina','dalva','correg','caio','samira','iracema','zuleide','livia','moacir'];
 function telaPlantoes(){run=null;barra();fecha();document.body.classList.remove('jogando');if(W3.nome!=='delegacia'||!W3.atores.jurandir)fundo();const due=vencidos().length,prontos=PLANTOES.filter(Boolean),prox=(prontos.find(p=>S.cks[p.n])||prontos.find(p=>!S.feitos[p.n])||prontos[prontos.length-1]).n;
- const feitos=prontos.filter(p=>S.feitos[p.n]).length,px=PLANTOES[prox],ck0=S.cks[prox],tudo=feitos===prontos.length&&!ck0,fala=ck0?'O '+px.n+'º plantão ficou no meio. A cadeira ainda está quente.':tudo?'Você fechou os doze plantões. Que tal uma prova com relógio?':due?'Antes do próximo plantão, dê uma olhada no quadro. Tem caso voltando.':feitos?'Bom te ver de novo. O próximo caso já está na mesa.':'Seja bem-{vindo|vinda|vinde}. Comece pelo primeiro plantão. Eu fico por perto.';
- tela(`<div class="recebe"><img src="${ret('iracema')}" alt=""><div><h1>Olá, ${esc(S.nome)}</h1><p class="diz"><b>Iracema:</b> ${tx(fala)}</p><div class="prog" role="img" aria-label="${feitos} de ${prontos.length} plantões concluídos">${prontos.map(p=>`<i class="${S.feitos[p.n]?'f':p.n===prox?'a':''}"></i>`).join('')}</div><small>${feitos} de ${prontos.length} plantões concluídos</small></div></div>${due?`<button type="button" class="chama" data-a="quadro"><b>${due} ${due===1?'caso voltou':'casos voltaram'} ao quadro</b><span>Revise antes do próximo plantão.</span></button>`:''}<div class="pls">${prontos.map(p=>{const ck=S.cks[p.n],d=S.diarios[p.n],ok=S.feitos[p.n],nt=d?p.questoes.filter(i=>d.prim[i]===QUESTOES[i].g).length:0;return `<details class="p1"${p.n===prox?' open':''}><summary><b>${p.n}</b><img src="${ret(ROSTO[p.n])}" alt=""><span>${esc(p.nome)}<small>${d?nt+' de '+p.questoes.length+' na primeira resposta'+(ok?'':' (só questões)'):ok?'Já jogado':ck?'Continue de onde parou':'Novo'}</small></span>${ok?'<em>Concluído</em>':ck?'<em class="and">Em andamento</em>':''}</summary><p>${esc(p.resumo)}</p>${p.aviso?`<p class="nota">Aviso de tema: ${esc(p.aviso)}</p>`:''}<div class="pe">${ck?`<button type="button" class="ok" data-a="cont" data-n="${p.n}">Continuar de onde parei</button>`:''}<button type="button" class="ok${ck?' sec':''}" data-a="novo" data-n="${p.n}">${ck?'Recomeçar':ok?'Jogar de novo':'Começar o plantão'}</button><button type="button" class="ok sec" data-a="dir" data-n="${p.n}">Ir direto para as questões</button>${d?`<button type="button" class="ok sec" data-a="dia" data-n="${p.n}">Ler o diário</button>`:''}</div></details>`;}).join('')}</div><p class="nota">A história segue a ordem dos números, mas você pode abrir qualquer plantão. ${S.finais?'Finais que você já viu: '+Object.keys(S.finais).map(k=>FINAIS[k].n).join(', ')+'. Há quatro.':'A história tem quatro finais.'}</p><div class="pe"><button type="button" class="ok sec" data-a="vis">Mudar o visual</button><button type="button" class="ok sec" data-a="ini">Trocar de jogo</button><button type="button" class="ok sec" data-a="apaga">Apagar este jogo</button></div>`);doca('ini');
- const vai=r=>{SOM.ini();W3.desloca(0,0);some();pronta(r);};const A={treino:()=>telaTreino(),prova:()=>telaProva(),painel:()=>telaPainel(),cont:n=>vai(S.cks[n]),novo:n=>vai(novoRun(n)),dir:n=>vai(novoRun(n,true)),dia:n=>diario(S.diarios[n]),quadro:()=>telaQuadro().then(telaPlantoes),ini:telaInicio,vis:()=>{fundo();telaCria(S.i,true);},apaga:(n,b)=>{if(b.dataset.c){D.slots[S.i]=null;S=null;grava();telaInicio();}else{b.dataset.c=1;b.textContent='Toque de novo para apagar tudo';}}};
+ const feitos=prontos.filter(p=>S.feitos[p.n]).length,px=PLANTOES[prox],ck0=S.cks[prox],tudo=feitos===prontos.length&&!ck0,fala=ck0?(px.extra?'O plantão extra':'O '+px.n+'º plantão')+' ficou no meio. A cadeira ainda está quente.':tudo?'Você fechou todos os plantões. Que tal uma prova com relógio?':due?'Antes do próximo plantão, dê uma olhada no quadro. Tem caso voltando.':feitos?'Bom te ver de novo. O próximo caso já está na mesa.':'Seja bem-{vindo|vinda|vinde}. Comece pelo primeiro plantão. Eu fico por perto.';
+ tela(`<div class="recebe"><img src="${ret('iracema')}" alt=""><div><h1>Olá, ${esc(S.nome)}</h1><p class="diz"><b>Iracema:</b> ${tx(fala)}</p><div class="prog" role="img" aria-label="${feitos} de ${prontos.length} plantões concluídos">${prontos.map(p=>`<i class="${S.feitos[p.n]?'f':p.n===prox?'a':''}"></i>`).join('')}</div><small>${feitos} de ${prontos.length} plantões concluídos</small></div></div>${due?`<button type="button" class="chama" data-a="quadro"><b>${due} ${due===1?'caso voltou':'casos voltaram'} ao quadro</b><span>Revise antes do próximo plantão.</span></button>`:''}<button type="button" class="chama ctb" data-a="contas"><b>Contas passo a passo</b><span>${Object.keys(S.contas||{}).length} de ${Object.keys(CONTAS).length} feitas. Lógica, Estatística e Contabilidade, do zero.</span></button><div class="pls">${prontos.map(p=>{const tt=p.n===13?'<h2 class="ext">Plantões extras</h2><p class="nota">Histórias soltas, com Português, lei penal no tempo e Contabilidade. Não mudam o final da história principal.</p>':'', ck=S.cks[p.n],d=S.diarios[p.n],ok=S.feitos[p.n],nt=d?p.questoes.filter(i=>d.prim[i]===QUESTOES[i].g).length:0;return tt+`<details class="p1"${p.n===prox?' open':''}><summary><b>${p.extra?'E'+(p.n-12):p.n}</b><img src="${ret(ROSTO[p.n])}" alt=""><span>${esc(p.nome)}<small>${d?nt+' de '+p.questoes.length+' na primeira resposta'+(ok?'':' (só questões)'):ok?'Já jogado':ck?'Continue de onde parou':'Novo'}</small></span>${ok?'<em>Concluído</em>':ck?'<em class="and">Em andamento</em>':''}</summary><p>${esc(p.resumo)}</p>${p.aviso?`<p class="nota">Aviso de tema: ${esc(p.aviso)}</p>`:''}<div class="pe">${ck?`<button type="button" class="ok" data-a="cont" data-n="${p.n}">Continuar de onde parei</button>`:''}<button type="button" class="ok${ck?' sec':''}" data-a="novo" data-n="${p.n}">${ck?'Recomeçar':ok?'Jogar de novo':'Começar o plantão'}</button><button type="button" class="ok sec" data-a="dir" data-n="${p.n}">Ir direto para as questões</button>${d?`<button type="button" class="ok sec" data-a="dia" data-n="${p.n}">Ler o diário</button>`:''}</div></details>`;}).join('')}</div><p class="nota">A história segue a ordem dos números, mas você pode abrir qualquer plantão. ${S.finais?'Finais que você já viu: '+Object.keys(S.finais).map(k=>FINAIS[k].n).join(', ')+'. Há quatro.':'A história tem quatro finais.'}</p><div class="pe"><button type="button" class="ok sec" data-a="vis">Mudar o visual</button><button type="button" class="ok sec" data-a="ini">Trocar de jogo</button><button type="button" class="ok sec" data-a="apaga">Apagar este jogo</button></div>`);doca('ini');
+ const vai=r=>{SOM.ini();W3.desloca(0,0);some();pronta(r);};const A={contas:()=>telaContas(),treino:()=>telaTreino(),prova:()=>telaProva(),painel:()=>telaPainel(),cont:n=>vai(S.cks[n]),novo:n=>vai(novoRun(n)),dir:n=>vai(novoRun(n,true)),dia:n=>diario(S.diarios[n]),quadro:()=>telaQuadro().then(telaPlantoes),ini:telaInicio,vis:()=>{fundo();telaCria(S.i,true);},apaga:(n,b)=>{if(b.dataset.c){D.slots[S.i]=null;S=null;grava();telaInicio();}else{b.dataset.c=1;b.textContent='Toque de novo para apagar tudo';}}};
  $$('[data-a]',TL).forEach(b=>b.onclick=()=>A[b.dataset.a](+b.dataset.n,b));}
 const vencidos=()=>Object.entries(S.quadro).filter(([i,c])=>QUESTOES[i]&&c.niv<3&&c.venc<=dia()).map(x=>x[0]);
 function telaQuadro(){return new Promise(fim=>{const pinta=()=>{const L=Object.entries(S.quadro).filter(x=>QUESTOES[x[0]]),v=vencidos();tela(`<div class="corti"><h1>Casos em Aberto</h1><p>Cada erro vira um cartão. Ele volta em 1, 7 e 30 dias. Acertou nas três voltas, o caso fecha.</p><div class="cards">${L.length?L.map(([i,c])=>`<div class="card n${c.niv}"><b>${esc(QUESTOES[i].tema)}</b><small>${esc(QUESTOES[i].mat)}</small><span>${c.niv>=3?'Caso fechado':v.includes(i)?'Volta hoje':'Volta em '+dataBr(c.venc)}</span>${v.includes(i)?`<button type="button" class="ok" data-q="${i}">Resolver</button>`:''}</div>`).join(''):'<p class="vaz">Nenhum caso em aberto. Quando você errar uma questão, ela aparece aqui.</p>'}</div><div class="pe"><button type="button" class="ok sec" data-f>Voltar</button></div></div>`);espFecha().then(fim);doca('quadro');
   $$('[data-q]',TL).forEach(b=>b.onclick=()=>{const id=b.dataset.q,Q=QUESTOES[id];tela(`<div class="folha">${htmlQ(Q,[],{titulo:'Caso reaberto'})}</div>`);$$('.op',TL).forEach(o=>o.onclick=()=>{const i=+o.dataset.i,c=S.quadro[id];if(i===Q.g){c.niv++;c.venc=dia([1,7,30][c.niv]||0);}else{c.niv=0;c.venc=dia(1);c.erros++;}grava();SOM.ef(i===Q.g?'certo':'erro');tela(`<div class="folha">${explica(Q,i,true)}<div class="pe"><button type="button" class="ok">Voltar ao quadro</button></div></div>`);$('.ok',TL).onclick=pinta;});});};pinta();});}
+function telaContas(){const ids=Object.keys(CONTAS),fz=S.contas||{},n=ids.filter(i=>fz[i]).length;tela(`<h1>Contas passo a passo</h1><p>Do zero, um passo por vez. No fim de cada conta vem uma questão no formato da prova. ${n} de ${ids.length} feitas.</p>${['Raciocínio Lógico','Estatística','Contabilidade'].map(m=>`<h2>${m}</h2><div class="lct">${ids.filter(i=>CONTAS[i].mat===m).map(i=>`<button type="button" data-ct="${i}" class="${fz[i]?'f':''}"><b>${esc(CONTAS[i].tema)}</b><small>Plantão ${CONTAS[i].pl}${fz[i]?' · feita, pode refazer':''}</small></button>`).join('')}</div>`).join('')}<div class="pe"><button type="button" class="ok sec" id="vol">Voltar</button></div>`);doca('treino');$('#vol').onclick=telaPlantoes;$$('[data-ct]',TL).forEach(b=>b.onclick=()=>{SOM.ini();contaSolta(b.dataset.ct).catch(falha);});}
+async function contaSolta(id){const Q=QUESTOES[id];if(!await aula(id,h=>{tela(h);return TL;},'Voltar às contas'))return telaContas();
+ let sel=-1;tela(`<div class="folha">${htmlQ(Q,[],{titulo:'Agora, como na prova'})}<div class="pe"><button type="button" class="ok" id="resp" disabled>Responder</button></div></div>`);$$('.op',TL).forEach(b=>b.onclick=()=>{sel=+b.dataset.i;$$('.op',TL).forEach(x=>x.setAttribute('aria-checked',x===b));$('#resp').disabled=false;});
+ $('#resp').onclick=()=>{const ok=anota(id,sel);grava();SOM.ef(ok?'certo':'erro');tela(`<div class="folha">${explica(Q,sel,true)}${ok?'':'<p class="nota">Ela foi para os Casos em Aberto e volta amanhã.</p>'}<div class="pe"><button type="button" class="ok" id="vol">Voltar às contas</button></div></div>`);$('#vol').onclick=telaContas;};}
 /* ---------- revisão: treino, prova e painel ---------- */
-const CHR='plantao24h-reais',ASS=['','Lei processual e direitos do preso','Inquérito policial','Provas e perícia','Crimes contra o patrimônio','Flagrante','Casa, buscas e prova ilícita','Violência doméstica','Teoria do crime e legítima defesa','Crimes contra a Administração','Crime organizado e drogas','Prisões cautelares e fiança','ECA, armas, trânsito e Juizado'],MATS=['Direito Constitucional','Direito Penal','Processo Penal','Legislação Especial','Legislação Estadual'];
-const plDe=i=>QUESTOES[i].selo==='real'?QUESTOES[i].pl:+i.slice(1).split(/[qm]/)[0],assDe=i=>{const q=QUESTOES[i];return q.selo==='real'?q.ass:q.mural||q.mat==='Legislação Estadual'?'Legislação de Pernambuco':ASS[plDe(i)];};
+const CHR='plantao24h-reais',ASS=['','Lei processual e direitos do preso','Inquérito policial','Provas e perícia','Crimes contra o patrimônio','Flagrante','Casa, buscas e prova ilícita','Violência doméstica','Teoria do crime e legítima defesa','Crimes contra a Administração','Crime organizado e drogas','Prisões cautelares e fiança','ECA, armas, trânsito e Juizado','Português','Lei penal no tempo e no espaço','Contabilidade'],MATS=['Português','Direito Constitucional','Direito Penal','Processo Penal','Legislação Especial','Legislação Estadual','Raciocínio Lógico','Estatística','Contabilidade'];
+const plDe=i=>QUESTOES[i].selo==='real'?QUESTOES[i].pl:+i.slice(1).split(/[qm]/)[0],assDe=i=>{const q=QUESTOES[i];return q.ass?q.ass:q.conta?q.mat:q.mural||q.mat==='Legislação Estadual'?'Legislação de Pernambuco':ASS[plDe(i)];};
 const nReais=()=>Object.keys(QUESTOES).filter(i=>QUESTOES[i].selo==='real').length;
 function poeReais(d){if(!d||d.app!=='plantao24h-reais'||!d.q||typeof d.q!=='object')return 0;const s=x=>typeof x==='string',L=Object.entries(d.q).filter(([i,q])=>/^r_\w+$/.test(i)&&q&&s(q.e)&&s(q.prova)&&s(q.tema)&&s(q.ass)&&s(q.f)&&MATS.includes(q.mat)&&Array.isArray(q.o)&&q.o.length===5&&q.o.every(s)&&Array.isArray(q.p)&&q.p.length===5&&q.p.every(s)&&Number.isInteger(q.g)&&q.g>=0&&q.g<5);
  L.forEach(([i,q])=>{QUESTOES[i]={mat:q.mat,ass:q.ass,pl:+q.pl||0,tema:q.tema,selo:'real',prova:q.prova,art:s(q.art)?q.art:'',link:'',e:q.e,o:q.o,g:q.g,p:q.p,f:q.f,pg:s(q.pg)?q.pg:''};});return L.length;}
@@ -3084,8 +4006,8 @@ function ligaReais(volta){const a=$('#arqr'),t=$('[data-tr]',TL);if(a)a.onchange
  if(t)t.onclick=()=>{try{localStorage.removeItem(CHR);}catch(e){}Object.keys(QUESTOES).forEach(i=>{if(QUESTOES[i].selo==='real')delete QUESTOES[i];});if(S.prova&&S.prova.ids.some(i=>!QUESTOES[i]))delete S.prova;grava();volta();};}
 const FT=()=>[['todas','Todas'],...(nReais()?[['real','Só reais']]:[]),['treino','Só as do jogo']];
 function telaTreino(pre){const o={mat:'todas',fonte:'todas',n:'10',ass:'',...pre},rep=()=>telaTreino({...o,fonte:'todas'}),fil=()=>banco(o.fonte,i=>o.ass?assDe(i)===o.ass:o.mat==='todas'||QUESTOES[i].mat===o.mat);
- tela(`<h1>Modo Treino</h1><p>Uma questão por vez, com a explicação logo depois. Primeiro vêm as que você nunca respondeu ou errou.</p>${o.ass?`<h2>Assunto</h2><p><b>${esc(o.ass)}</b> <button type="button" class="ok sec" data-sa>Ver todas as matérias</button></p>`:`<h2>Matéria</h2>${radios('mat',[['todas','Todas'],...MATS.map(m=>[m,m])],o.mat)}`}<h2>Questões</h2>${radios('fonte',FT(),o.fonte)}<h2>Quantas</h2>${radios('n',[['5','5'],['10','10'],['20','20'],['999','Todas']],o.n)}<p class="nota" id="qtd"></p>${htmlReais()}<div class="pe"><button type="button" class="ok" id="vai">Começar o treino</button><button type="button" class="ok sec" id="vol">Voltar</button></div>`);
- doca('treino');const c=()=>{const k=fil().length;$('#qtd').textContent=k===1?'1 questão disponível.':k+' questões disponíveis.';$('#vai').disabled=!k;};c();ligaRadios(o,c);ligaReais(rep);const sa=$('[data-sa]',TL);if(sa)sa.onclick=()=>telaTreino({...o,ass:''});
+ tela(`<h1>Modo Treino</h1><p>Uma questão por vez, com a explicação logo depois. Primeiro vêm as que você nunca respondeu ou errou.</p><button type="button" class="chama ctb" id="ctb"><b>Contas passo a passo</b><span>Para aprender do zero antes de treinar.</span></button>${o.ass?`<h2>Assunto</h2><p><b>${esc(o.ass)}</b> <button type="button" class="ok sec" data-sa>Ver todas as matérias</button></p>`:`<h2>Matéria</h2>${radios('mat',[['todas','Todas'],...MATS.map(m=>[m,m])],o.mat)}`}<h2>Questões</h2>${radios('fonte',FT(),o.fonte)}<h2>Quantas</h2>${radios('n',[['5','5'],['10','10'],['20','20'],['999','Todas']],o.n)}<p class="nota" id="qtd"></p>${htmlReais()}<div class="pe"><button type="button" class="ok" id="vai">Começar o treino</button><button type="button" class="ok sec" id="vol">Voltar</button></div>`);
+ doca('treino');$('#ctb').onclick=telaContas;const c=()=>{const k=fil().length;$('#qtd').textContent=k===1?'1 questão disponível.':k+' questões disponíveis.';$('#vai').disabled=!k;};c();ligaRadios(o,c);ligaReais(rep);const sa=$('[data-sa]',TL);if(sa)sa.onclick=()=>telaTreino({...o,ass:''});
  $('#vol').onclick=telaPlantoes;$('#vai').onclick=()=>{SOM.ini();const p=i=>S.prim[i]===undefined?0:((S.hist||{})[i]?S.hist[i][1]>S.hist[i][0]:S.prim[i]!==QUESTOES[i].g)?1:2;const ids=mistura(fil()).sort((a,b)=>p(a)-p(b)).slice(0,+o.n);treina(ids,o);};}
 function treina(ids,o){let k=0,ac=0;const passo=()=>{if(k>=ids.length){tela(`<h1>Treino feito</h1><p class="nota10"><b>${ac} de ${ids.length}</b> certas</p><p>O que você errou foi para os Casos em Aberto e volta amanhã.</p><div class="pe"><button type="button" class="ok" id="mais">Treinar mais</button><button type="button" class="ok sec" id="pn">Ver o painel</button><button type="button" class="ok sec" id="vol">Voltar ao início</button></div>`);$('#mais').onclick=()=>telaTreino(o);$('#pn').onclick=telaPainel;$('#vol').onclick=telaPlantoes;return;}
   const i=ids[k],Q=QUESTOES[i];let sel=-1;tela(`<div class="folha">${htmlQ(Q,[],{titulo:'Treino: '+(k+1)+' de '+ids.length})}<div class="pe"><button type="button" class="ok sec" id="para">Parar</button><button type="button" class="ok" id="resp" disabled>Responder</button></div></div>`);
@@ -3110,10 +4032,10 @@ function corrige(p){let ac=0,br=0;p.ids.forEach(i=>{if(p.r[i]===undefined){br++;
  const pinta=()=>{tela(`<h1>Resultado da prova</h1><p class="nota10"><b>${ac} de ${p.ids.length}</b> certas em ${mmss(p.total-p.resta)}</p>${br?`<p class="alerta">${br===1?'1 ficou':br+' ficaram'} em branco quando o tempo acabou. Na prova de verdade, reserve os cinco minutos finais para marcar tudo.</p>`:''}<h2>Por matéria</h2>${MATS.map(m=>{const L=p.ids.filter(i=>QUESTOES[i].mat===m);return L.length?linha(m,L.filter(i=>p.r[i]===QUESTOES[i].g).length,L.length):'';}).join('')}<h2>Toque para ver a explicação</h2><div class="grade">${p.ids.map((i,n)=>`<button type="button" data-k="${n}" class="${p.r[i]===QUESTOES[i].g?'r':'x'}" aria-label="Questão ${n+1}, ${p.r[i]===QUESTOES[i].g?'certa':'errada'}">${n+1}</button>`).join('')}</div><p class="nota">Verde: certa. Vermelho: errada ou em branco. As erradas foram para os Casos em Aberto.</p><div class="pe"><button type="button" class="ok" id="vol">Voltar ao início</button><button type="button" class="ok sec" id="pn">Ver o painel</button></div>`);
   $('#vol').onclick=telaPlantoes;$('#pn').onclick=telaPainel;$$('.grade [data-k]',TL).forEach(b=>b.onclick=()=>{const i=p.ids[+b.dataset.k],Q=QUESTOES[i],l=p.r[i];tela(`<div class="folha"><p class="en">${tx(Q.e)}</p>${l===undefined?`<p class="alerta">Ficou em branco.</p>`+explica(Q,Q.g,true).replace(/<div class="cab.*?<\/div>/,''):explica(Q,l,true)}<div class="pe"><button type="button" class="ok" id="vr">Voltar ao resultado</button></div></div>`);$('#vr').onclick=pinta;});};pinta();}
 const linha=(t,a,n,s)=>`<div class="linha"><span>${esc(t)}</span><span><b>${a}</b> de ${n}</span><i><b style="width:${n?Math.round(a/n*100):0}%"></b></i>${s?`<small>${s}</small>`:''}</div>`;
-function dados(){const R=Object.keys(S.prim).filter(i=>QUESTOES[i]),ok=i=>S.prim[i]===QUESTOES[i].g,A={};R.forEach(i=>{const a=A[assDe(i)]=A[assDe(i)]||{n:0,er:0,pl:0};a.n++;if(!ok(i))a.er++;const p=plDe(i);if(p&&assDe(i)!=='Legislação de Pernambuco')a.pl=p;});
+function dados(){const R=Object.keys(S.prim).filter(i=>QUESTOES[i]),ok=i=>S.prim[i]===QUESTOES[i].g,A={};R.forEach(i=>{const a=A[assDe(i)]=A[assDe(i)]||{n:0,er:0,pl:0};a.n++;if(!ok(i))a.er++;const p=plDe(i);if(p&&!QUESTOES[i].conta&&assDe(i)!=='Legislação de Pernambuco')a.pl=p;});
  const fr=Object.entries(A).filter(x=>x[1].er).sort((a,b)=>b[1].er/(b[1].n+2)-a[1].er/(a[1].n+2)||b[1].er-a[1].er).slice(0,3),pls=PLANTOES.filter(Boolean).filter(p=>S.diarios[p.n]).map(p=>({p,ac:p.questoes.filter(i=>S.diarios[p.n].prim[i]===QUESTOES[i].g).length/p.questoes.length})).sort((a,b)=>a.ac-b.ac);return {R,ok,fr,re:pls[0]&&pls[0].ac<1?pls[0]:null};}
 function htmlPainel(){const {R,ok,fr,re}=dados();if(!R.length)return '<p>Ainda não há respostas. Jogue um plantão ou abra o Modo Treino, e o painel se enche sozinho.</p>';
- return `<p class="nota10"><b>${R.filter(ok).length} de ${R.length}</b> certas na primeira resposta</p><h2>Acertos por matéria</h2>${MATS.map(m=>{const L=R.filter(i=>QUESTOES[i].mat===m);return L.length?linha(m,L.filter(ok).length,L.length):linha(m,0,0,'Nenhuma respondida ainda.');}).join('')}<h2>Onde você mais erra</h2>${fr.length?fr.map(([a,x])=>`<div class="fraco"><span><b>${esc(a)}</b><small>${x.er===1?'1 erro':x.er+' erros'} em ${x.n}</small></span><button type="button" class="ok sec" data-tre="${esc(a)}">Treinar</button></div>`).join(''):'<p>Nenhum erro na primeira resposta até aqui.</p>'}<h2>Qual plantão refazer</h2><p>${re?`<b>Plantão ${re.p.n}, ${esc(re.p.nome)}</b>. Foi o de menor acerto: ${Math.round(re.ac*100)}% na primeira resposta.`:'Nenhum por enquanto.'}</p>${(S.provas||[]).length?`<h2>Suas provas</h2>${S.provas.slice(-5).reverse().map(p=>linha('Prova de '+dataBr(p.d),p.ac,p.n,'Tempo: '+mmss(p.seg))).join('')}`:''}`;}
+ return `<p class="nota10"><b>${R.filter(ok).length} de ${R.length}</b> certas na primeira resposta</p><h2>Acertos por matéria</h2>${MATS.map(m=>{const L=R.filter(i=>QUESTOES[i].mat===m);return L.length?linha(m,L.filter(ok).length,L.length):linha(m,0,0,'Nenhuma respondida ainda.');}).join('')}<h2>Onde você mais erra</h2>${fr.length?fr.map(([a,x])=>`<div class="fraco"><span><b>${esc(a)}</b><small>${x.er===1?'1 erro':x.er+' erros'} em ${x.n}</small></span><button type="button" class="ok sec" data-tre="${esc(a)}">Treinar</button></div>`).join(''):'<p>Nenhum erro na primeira resposta até aqui.</p>'}<h2>Qual plantão refazer</h2><p>${re?`<b>${re.p.extra?'Plantão extra '+(re.p.n-12):'Plantão '+re.p.n}, ${esc(re.p.nome)}</b>. Foi o de menor acerto: ${Math.round(re.ac*100)}% na primeira resposta.`:'Nenhum por enquanto.'}</p>${(S.provas||[]).length?`<h2>Suas provas</h2>${S.provas.slice(-5).reverse().map(p=>linha('Prova de '+dataBr(p.d),p.ac,p.n,'Tempo: '+mmss(p.seg))).join('')}`:''}`;}
 function ligaPainel(){$$('[data-tre]',TL).forEach(b=>b.onclick=()=>telaTreino({ass:b.dataset.tre}));}
 function telaPainel(){tela(`<h1>Painel</h1><p class="nota">Conta sempre a sua primeira resposta de cada questão. Jogar de novo não muda este número, mas muda o que você sabe.</p>${htmlPainel()}<div class="pe"><button type="button" class="ok" id="vol">Voltar</button></div>`);ligaPainel();doca('painel');$('#vol').onclick=telaPlantoes;}
 function telaCaderno(){tela(`<h1>Caderno</h1>${run.pistas.length?`<ul class="pistas">${run.pistas.map(p=>`<li><i>${esc(p[2])}</i><b>${esc(p[0])}</b><span>${tx(p[1])}</span></li>`).join('')}</ul>`:'<p>Ainda em branco. Toque nas coisas e converse.</p>'}<div class="pe"><button type="button" class="ok" data-f>Fechar</button></div>`);return espFecha();}
@@ -3139,10 +4061,10 @@ function telaMapa(){const aqui=!!(run||passeando),onde=id=>{for(const s of W3.SA
 {const mm=$('#mini'),c=mm.querySelector('canvas'),x=c.getContext('2d'),K=c.width/24;mm.onclick=()=>$('#bmapa').click();
 setInterval(()=>{const v=W3.nome==='delegacia'&&TL.hidden&&ui.hidden&&document.body.classList.contains('anda')&&document.body.classList.contains('jogando');mm.hidden=!v;if(!v||!W3.atores.eu)return;x.fillStyle='#e9dcbd';x.fillRect(0,0,c.width,c.height);const eu=W3.onde('eu');let onde='Corredor';W3.SALAS.forEach(s=>{const b=s.b,d=eu.x>=b[0]&&eu.x<b[2]&&eu.z>=b[1]&&eu.z<b[3];if(d)onde=s.nome;x.fillStyle=s.cor;x.globalAlpha=d?1:.62;x.fillRect(b[0]*K+1.5,b[1]*K+1.5,(b[2]-b[0])*K-3,(b[3]-b[1])*K-3);});x.globalAlpha=1;const p=(q,r,f)=>{x.beginPath();x.arc(q.x*K,q.z*K,r,0,7);x.fillStyle=f;x.fill();x.lineWidth=2.5;x.strokeStyle='#fff6e0';x.stroke();};Object.keys(W3.atores).forEach(a=>a!=='eu'&&p(W3.onde(a),5,'#0b333b'));p(eu,8,'#e9b949');$('#mini b').textContent=onde;},180);}
 let passeando=false;
-const DICAS={iracema:i=>['Direito Constitucional','Legislação Estadual'].includes(QUESTOES[i].mat),otavio:i=>[2,5,11].includes(plDe(i)),naira:i=>plDe(i)===3,jurandir:i=>QUESTOES[i].mat==='Direito Penal',caique:i=>[1,12].includes(plDe(i))};
+const DICAS={iracema:i=>['Direito Constitucional','Legislação Estadual'].includes(QUESTOES[i].mat),otavio:i=>[2,5,11,13,15].includes(plDe(i)),naira:i=>plDe(i)===3,jurandir:i=>QUESTOES[i].mat==='Direito Penal',caique:i=>[1,12].includes(plDe(i))};
 async function passeia(s){passeando=true;some();fecha();document.body.classList.add('jogando');W3.seco(false);W3.cena('delegacia','tarde');Object.keys(W3.atores).forEach(a=>W3.tira(a));
  [['iracema',15.2,.95,0,1],['otavio',9,.95,0,1],['jurandir',13,7.85,0,1],['caique',4.9,9.4,-90],['naira',15.7,12.9,90]].forEach(a=>J.poe(a[0],a[1],a[2],a[3],{senta:!!a[4]}));J.poe('eu',s.v[0],s.v[1],180);$('#segue').textContent='Voltar ao início';W3.segue('eu');W3.corta();
- const usou={},alvos=Object.keys(DICAS).map(id=>({id,npc:id,rot:ELENCO[id].nome,livre:1,sempre:1,faz:async()=>{const L=banco('treino',DICAS[id]).filter(i=>!usou[i]),i=mistura(L)[0];if(!i){await J.fala(id,'Por hoje você já ouviu tudo o que eu sei.');return;}usou[i]=1;await J.fala(id,'[b]'+QUESTOES[i].tema+'.[/b] '+QUESTOES[i].f);}}));
+ const usou={},alvos=Object.keys(DICAS).map(id=>({id,npc:id,rot:ELENCO[id].nome,livre:1,sempre:1,faz:async()=>{const L=banco('treino',i=>!QUESTOES[i].conta&&DICAS[id](i)).filter(i=>!usou[i]),i=mistura(L)[0];if(!i){await J.fala(id,'Por hoje você já ouviu tudo o que eu sei.');return;}usou[i]=1;await J.fala(id,'[b]'+QUESTOES[i].tema+'.[/b] '+QUESTOES[i].f);}}));
  try{await J.explora('',alvos,'Passeio livre. Fale com a equipe.');}catch(e){falha(e);return;}passeando=false;$('#segue').textContent='Seguir';document.body.classList.remove('jogando');fundo();telaPlantoes();}
 const RONDAS={rua:[['pmrui',[[-6,3.6],[8,3.6]]]],farol:[],feira:[['amb1',[[-7,1.9],[9,3.1]]],['pmdan',[[8.8,2.3],[-6.8,3.3]]],['amb2',[[1.6,6.4],[7.6,5.8],[-7,6.6]]]],praca:[['amb1',[[-7,.2],[8,.2]]],['pmrui',[[7.6,1.6],[-6.6,1.7]]],['amb2',[[-.2,-4.6],[-.6,6.4]]]],travessa:[]};
 function ambiente(n){(RONDAS[n]||[]).forEach(([id,r])=>{const p=r[0];W3.poe(id,ELENCO[id].ap,p[0],p[1],0,{ronda:r});});}
