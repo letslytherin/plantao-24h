@@ -23,6 +23,7 @@ cena:async j=>{await j.lugar('praca','tarde','15:10');j.poe('eu',2.4,3.6,-150);j
  await j.q('m1q1',{ok:async()=>{await j.fala('lucia','Ele já estava com ela quando mudou de ideia. Entendi. Dói mais assim, não é?');},x:async()=>{await j.fala('lucia','Mas eu entreguei na mão dele. É assim mesmo que se escreve?');}},{marca:'a'});
  await j.fala('zeca','Já que a polícia está aqui: achei esta carteira debaixo do banco, faz cinco dias. O que eu faço com ela?');
  await j.q('m1q2',{ok:async()=>{await j.fala('zeca','Então leve agora. Assim eu durmo sem fazer conta de dia.');},x:async()=>{await j.fala('zeca','Certeza? Meu cunhado me disse outra coisa. Bom, meu cunhado erra muito.');}});
+ await j.conduta('m1');
  await j.humana('lucia','Lúcia olha para Tiago, do outro lado da praça. O capacete da filha está na sua mão.','O que você diz a ela?',[{t:'“Quer que eu entregue o capacete, ou prefere pegar você mesma?”',m:'escolha',d:'Perguntei a Lúcia como ela queria receber o capacete da filha.',ef:{conf:5}},{t:'“O que aconteceu depois não estraga o que você fez por ele.”',m:'gesto',d:'Lembrei Lúcia de que emprestar foi um gesto bom.',ef:{conf:5}}],'h');}},
 
 {id:'m2',lugar:'loja',de:'valdemar',em:[7.4,1.6,0],nome:'A vitrine quebrada',tema:'Patrimônio e prova',questoes:['m2q1','m2q2'],
@@ -35,6 +36,7 @@ cena:async j=>{await j.lugar('loja','manha','08:20');j.poe('eu',5.5,7.2,180);j.p
   {id:'c',em:[8.4,2.9],alt:1.2,rot:'Caixa',faz:async()=>{await j.narra('O dinheiro está todo ali. Só faltam as linhas de bordar, as mais caras da loja.');j.pista('O que levaram','Linhas de bordar. O dinheiro ficou.');}}]);
  await j.fala('wagner','Quebrou tudo. Isso é violência. É roubo, põe roubo.');
  await j.q('m2q1',{ok:async()=>{await j.fala('wagner','O vidro não é gente. Está bem, está bem.');},x:async()=>{await j.fala('valdemar','Mas eu estava dormindo em casa…');}},{marca:'a'});
+ await j.conduta('m2');
  await j.narra('O telefone toca. Uma equipe achou as caixas de linha a duas ruas dali. O homem que as vendia confessou tudo.');
  await j.fala('wagner','Pronto. Confessou, acabou. Pode varrer, Valdemar.');
  await j.q('m2q2',{ok:async()=>{await j.fala('caique','Ninguém varre! Já liguei para Naira.');},x:async()=>{await j.narra('A vassoura passa. Naira chega vinte minutos depois e olha para o chão limpo sem dizer nada.');}},{marca:'b'});}},
@@ -49,6 +51,7 @@ cena:async j=>{await j.lugar('feira','manha','09:40');j.poe('eu',-3.4,2.8,-160);
   {id:'g',npc:'gilson',rot:'Gilson',faz:async()=>{await j.fala('gilson','Recebi uma igual na semana passada. Homem de boné, pagou com cinquenta uma compra de quatro reais.');j.pista('Outra nota','Gilson recebeu uma igual, do mesmo jeito.');}}]);
  await j.fala('joana','Eu também fui enganada. Se eu passar adiante, fica por isso mesmo, não fica?');
  await j.q('m3q1',{ok:async()=>{await j.fala('joana','Então o prejuízo para em mim. Está bem. Alguém tem que ser o fim da fila.');},x:async()=>{await j.fala('jurandir','Epa. Guarde essa nota, Joana. Deixe a gente explicar direito.');}},{marca:'a'});
+ await j.conduta('m3');
  await j.narra('Naira examina as duas notas na delegacia. À tarde, liga: são bem-feitas, enganariam qualquer um.');
  await j.fala('jurandir','Duas notas, um homem de boné. Eu queria esse caso para mim.');
  await j.q('m3q2',{ok:async()=>{await j.fala('jurandir','Vai para a Federal. Eu fico com o boné.');},x:async()=>{await j.fala('jurandir','Se o papel for para a mesa errada, ele volta. E o homem do boné não espera.');}});}},
@@ -63,6 +66,7 @@ cena:async j=>{await j.lugar('delegacia','manha','10:05');j.poe('eu',5.4,7.4,60)
   {id:'q',em:[6.8,9.3],alt:1.6,rot:'Mural',faz:async()=>{await j.narra('Na lista de ordens de prisão, um nome: Valdo. A foto é do homem que está sentado atrás de você.');j.pista('Ordem de prisão','Está no nome de Valdo, com foto.');}}]);
  await j.fala('valdo','Está bem. Sou o Valdo. Mas eu só estava me defendendo. Não sou obrigado a me entregar, sou?');
  await j.q('m4q1',{ok:async()=>{await j.fala('eu','Você podia ficar calado sobre o que fez. Dizer que era outra pessoa, não.');await j.fala('valdo','Devia ter ficado quieto, então.');},x:async()=>{await j.fala('otavio','Se fosse assim, eu escreveria o nome de quem no papel?');}},{marca:'a'});
+ await j.conduta('m4');
  await j.narra('Valdo tira o documento verdadeiro da meia. Está inteiro, legível e dentro da validade.');
  await j.fala('wagner','Bota o dedo na tinta e tira retrato. Aqui sempre foi assim.');
  await j.q('m4q2',{ok:async()=>{await j.fala('wagner','Sempre foi assim, mas não era para ser. Entendi.');},x:async()=>{await j.fala('iracema','Costume não é lei, {nome}. Me mostre onde está escrito.');}});}},
@@ -81,7 +85,8 @@ cena:async j=>{await j.lugar('rua','tarde','16:30');j.poe('eu',2.6,3.6,-60);j.po
  await j.q('m5q1',{ok:async()=>{await j.fala('jurandir','Só não obedeceu. O nome já diz.');},x:async()=>{await j.fala('silvio','Eu xinguei? Eu bati? Então não é isso aí não.');}},{marca:'a'});
  await j.narra('Mal a rua se acalma, Cabo Dandara vai cumprir uma ordem de prisão contra um amigo de Beto. Beto a empurra. Ela cai sobre o braço.');
  await j.fala('beto','Ele é meu amigo! Eu não ia deixar.');
- await j.q('m5q2',{ok:async()=>{await j.fala('pmdan','O braço também conta. Obrigada por escrever isso.');},x:async()=>{await j.narra('Dandara segura o braço e lê o que você escreveu. Falta alguma coisa ali, e ela sabe o que é.');}},{marca:'b'});}},
+ await j.q('m5q2',{ok:async()=>{await j.fala('pmdan','O braço também conta. Obrigada por escrever isso.');},x:async()=>{await j.narra('Dandara segura o braço e lê o que você escreveu. Falta alguma coisa ali, e ela sabe o que é.');}},{marca:'b'});
+ await j.conduta('m5');}},
 
 {id:'m6',lugar:'farol',de:'nestor',em:[2.2,3,80],nome:'O latido do quintal',tema:'Maus-tratos a animais e fiança',questoes:['m6q1','m6q2'],
 pede:'Está ouvindo? Não está. Esse é o problema. O cachorro do vizinho parou de latir.',
@@ -94,7 +99,8 @@ cena:async j=>{await j.lugar('farol','manha','07:30');j.poe('eu',5.6,3.2,-160);j
  await j.fala('nestor','O dono disse que o bicho é dele e faz o que quiser. Pode?');
  await j.q('m6q1',{ok:async()=>{await j.fala('nestor','Então chame alguém para abrir esse portão. Eu trago a água.');},x:async()=>{await j.fala('nestor','Só isso? Para mim, ele vale mais do que está escrito aí.');}},{marca:'a'});
  await j.narra('O portão se abre. O dono é preso. Uma hora depois, o advogado dele já está na delegacia, com pressa.');
- await j.q('m6q2',{ok:async()=>{await j.fala('naira','Cinco é mais que quatro. O pedido vai para o juiz.');},x:async()=>{await j.fala('naira','Conte de novo os anos da pena. Depois olhe para o limite da delegada.');}});}},
+ await j.q('m6q2',{ok:async()=>{await j.fala('naira','Cinco é mais que quatro. O pedido vai para o juiz.');},x:async()=>{await j.fala('naira','Conte de novo os anos da pena. Depois olhe para o limite da delegada.');}});
+ await j.conduta('m6');}},
 
 {id:'m7',lugar:'forum',de:'bira',em:[-.8,3.4,40],nome:'A testemunha volta atrás',tema:'Mentira na Justiça',questoes:['m7q1','m7q2'],
 pede:'Eu menti lá dentro. Para ajudar um amigo. Não durmo desde quinta. Ainda dá tempo?',
@@ -105,6 +111,7 @@ cena:async j=>{await j.lugar('forum','manha','08:40');j.poe('eu',.4,4.6,180);j.p
  await j.explora('Descubra em que pé está o processo',[{id:'o',npc:'otavio',rot:'Otávio',faz:async()=>{await j.fala('otavio','Conferi. O juiz ainda não deu a sentença. Está marcada para sexta.');j.pista('O processo','Ainda sem sentença. Sai na sexta.');}},
   {id:'s',npc:'samira',rot:'Samira',faz:async()=>{await j.fala('samira','Se ele quiser falar, eu entro com ele. Ninguém deveria subir essa escada sozinho.');j.pista('Samira','Vai acompanhar Bira.');}}]);
  await j.q('m7q1',{ok:async()=>{await j.fala('bira','Então eu vou agora. Antes que a coragem acabe.');},x:async()=>{await j.fala('bira','Ah. Então é melhor eu ir para casa.');await j.fala('otavio','Espere, espere. Ninguém vai para casa ainda.');}},{marca:'a'});
+ await j.conduta('m7');
  await j.fala('nilza','Com licença. Eu também preciso consertar uma coisa. Registrei o furto do meu celular. Ele estava no sofá.');
  await j.fala('nilza','Eu soube na hora que não era furto. Fiquei com vergonha. Não acusei ninguém, só disse “um ladrão”.');
  await j.q('m7q2',{ok:async()=>{await j.fala('nilza','Pelo menos nenhum inocente entrou nessa história.');},x:async()=>{await j.fala('nilza','Mas eu não dei o nome de ninguém. Isso não muda nada?');}});}},
@@ -119,6 +126,7 @@ cena:async j=>{await j.lugar('travessa','tarde','17:00');j.poe('eu',1.8,3.6,-150
   {id:'t',npc:'tereza',rot:'Tereza',faz:async()=>{await j.fala('tereza','No sábado ele estava aqui, no meu portão, consertando meu forno. Das oito às oito.');j.pista('Tereza','Moacir passou o sábado inteiro com ela.');}}]);
  await j.fala('jurandir','Me chamaram de coisa pior ontem. É tudo a mesma coisa, não é?');
  await j.q('m8q1',{ok:async()=>{await j.fala('jurandir','Inventaram um crime para ele. Comigo, foi só xingamento.');},x:async()=>{await j.fala('moacir','Não foi só um nome feio. Disseram que eu furtei.');}},{marca:'a'});
+ await j.conduta('m8');
  await j.narra('Uma criança conta que viu quem pregou o cartaz: um vizinho que perdeu na rifa. Ele admite. Sabia que era mentira.');
  await j.fala('moacir','Agora eu sei quem foi. O que eu faço, e até quando?');
  await j.q('m8q2',{ok:async()=>{await j.fala('moacir','Seis meses. Vou procurar a Defensoria amanhã. Hoje eu asso pão.');},x:async()=>{await j.fala('moacir','Vou anotar, mas confira para mim? Não quero perder o prazo.');}},{marca:'b'});}}

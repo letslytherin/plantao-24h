@@ -49,6 +49,8 @@ luzia:{nome:'Luzia',cargo:'Atendente de padaria',cor:'#8a5a86',ap:{pele:'#4f3021
 ,cicero:{nome:'Cícero',cargo:'Investigado',cor:'#6a5f55',ap:{pele:'#d49a70',cab:'curto',corCab:'#3a2a20',camisa:'#b0b8c0',calca:'#3f454d'}}
 ,valdo:{nome:'Valdo',cargo:'Levado à delegacia',cor:'#55606a',ap:{pele:'#d9a27a',cab:'raspado',corCab:'#3a2a20',camisa:'#b98a5a',calca:'#33383f',larg:.94}}
 ,nilza:{nome:'Nilza',cargo:'Quer corrigir um registro',cor:'#8a6a3a',ap:{pele:'#c98f68',cab:'cachos',corCab:'#4a2a1a',camisa:'#9ab8c9',calca:'#5a4a5a',oculos:'#6e4a30'}}
+,kleber:{nome:'Kléber',cargo:'Ficou na calçada',cor:'#5a6a7a',ap:{pele:'#a56b47',cab:'curto',corCab:'#1c1412',camisa:'#8fa6b8',calca:'#3a3f48',larg:.95}}
+,tales:{nome:'Tales',cargo:'Ajuda na fiscalização da feira',cor:'#7a5a3a',ap:{pele:'#d9a27a',cab:'cachos',corCab:'#3a2a20',camisa:'#c9b27a',calca:'#4a4f57',cracha:'#e2a84b'}}
 ,zeca:{nome:'Zeca',cargo:'Joga dominó',cor:'#4f7a8a',ap:{pele:'#a56b47',cab:'calvo',corCab:'#b9b3a8',camisa:'#8fc0c9',calca:'#5a5548',barriga:1.15}}
 ,bira:{nome:'Bira',cargo:'Também joga dominó',cor:'#8a5a2b',ap:{pele:'#6f4630',cab:'curto',corCab:'#cfcac0',camisa:'#e0a15e',calca:'#4a4338',alt:1.04}}
 ,vando:{nome:'Vando',cargo:'Desistiu no quintal',cor:'#55606a',ap:{pele:'#d9a27a',cab:'raspado',corCab:'#3a2a20',camisa:'#7f8a94',calca:'#33383f',larg:.94}}
@@ -66,6 +68,14 @@ luzia:{nome:'Luzia',cargo:'Atendente de padaria',cor:'#8a5a86',ap:{pele:'#4f3021
 };
 window.FL={mp138: "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=483963", prazo: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2024/14112024-Medidas-protetivas-da-Lei-Maria-da-Penha-devem-ser-aplicadas-sem-prazo-determinado.aspx", fora: "https://noticias.stf.jus.br/postsnoticias/lei-maria-da-penha-medidas-protetivas-se-aplicam-fora-do-contexto-domestico-decide-stf/", honra: "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=511556", corr: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias-antigas/2018/2018-10-04_08-01_Corrupcao-passiva-e-consumada-mesmo-que-o-ato-seja-estranho-as-atribuicoes-do-servidor.aspx", confis: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2024/28082024-Terceira-Secao-fixa-teses-sobre-admissao-de-confissoes-feitas-a-policia-no-momento-da-prisao.aspx", estat: "https://www.stf.jus.br/arquivo/informativo/documento/informativo1090.htm", infil: "https://noticias.stf.jus.br/postsnoticias/2a-turma-anula-provas-decorrentes-de-infiltracao-policial-realizada-sem-autorizacao-da-justica/", escuta: "https://www.stf.jus.br/arquivo/informativo/documento/informativo1047.htm", maconha: "https://noticias.stf.jus.br/postsnoticias/stf-define-40-gramas-de-maconha-como-criterio-para-diferenciar-usuario-de-traficante/", temp: "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=481715", eca: "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=419324", fuga: "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=453269"};
 window.GLOSSARIO={
+'culpabilidade':'O quanto a pessoa pode ser cobrada pelo que fez, conforme o que quis e o que podia fazer diferente.',
+'elementar':'Pedaço que faz parte da própria definição do crime. Sem ele, o crime não existe ou muda de nome.',
+'erro de tipo':'Engano sobre um fato. A pessoa não percebe que está fazendo o que a lei descreve.',
+'dolo':'Vontade de fazer o que a lei proíbe, ou aceitar que aconteça.',
+'inescusável':'Que não serve de desculpa.',
+'apropriação indébita':'Ficar com coisa alheia que já estava com você de forma permitida.',
+'corrupção ativa':'Oferecer ou prometer vantagem indevida a funcionário público para ele fazer, deixar de fazer ou atrasar o trabalho.',
+'habeas data':'Ação para conhecer ou corrigir dados sobre você em bancos de dados do governo ou de caráter público.',
 'abolitio criminis':'Quando uma lei nova diz que um fato deixou de ser crime.',
 'ubiquidade':'Vale o lugar onde a pessoa agiu e também o lugar onde veio o resultado.',
 'tipicidade material':'O fato feriu de verdade aquilo que a lei protege. Não basta caber na letra da lei.',

@@ -103,3 +103,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;back
 @media(max-width:560px){.cidade{margin-inline:-8px;height:480px}.cidade b{font:700 .72rem "Segoe UI",Roboto,sans-serif}.cidade img{width:42px;height:42px}.cidade small{font-size:.68rem}}
 @media(min-width:561px){.cidade button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;align-items:center;gap:0 18px;padding:0 8px 0 10px;text-align:left}.cidade b{grid-column:1/-1;margin:0 -8px 0 -10px;text-align:center}}
 @media(min-width:721px) and (max-height:700px){.cidade{height:330px;margin-top:10px}#tela.larga .chama.vez{margin-top:8px;padding:8px 16px}#tela.larga h1{font-size:1.7rem}}
+/* conduta e tutores */
+.cab.cdt{background:#7c2435;color:#fff6e0}.tut{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;margin:10px 0}.tut img{width:72px;height:72px;border-radius:50%;box-shadow:0 0 0 3px var(--ambar)}.tut h1{margin:0;font-size:1.7rem}.tut p{margin:0}.tut small{color:var(--deb)}
+.chama.tutor{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;background:#dcebe4;border:2px solid #2f7a5a;margin-top:10px}.chama.tutor img,.ltu img{width:52px;height:52px;border-radius:50%}.chama.tutor b{display:block}.chama.dsc{background:#7c2435;color:#fff6e0;margin-top:10px}
+.lct .ltu{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;text-align:left}.ltu.pede{outline:3px solid #b5482a}
+.passos{display:grid;gap:10px;padding-left:1.5rem}.passos li{font-size:1.06rem;line-height:1.45}.exm,.esc{background:var(--papel2);border-radius:12px;padding:12px 16px;margin-top:12px}.esc p{margin:6px 0 0}.esc i{font-style:normal;font-weight:700}.cidade button:disabled{opacity:.5;filter:grayscale(.6)}
