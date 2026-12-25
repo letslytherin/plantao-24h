@@ -2716,6 +2716,265 @@ le(14,'Subir na carreira',SP,'LC 137/2008, art. 5º, XII e XIII',PC,2,
 ['por antiguidade absoluta.','Esse nome não está na lei.']],
 'Classe é o andar. Faixa é a porta no corredor. Horizontal: muda de porta. Vertical: muda de andar.','Decore pelo desenho: faixa anda, classe sobe.','Continuou no mesmo andar ou subiu a escada?');}
 </script>
+<script>/* Plantões extras 25 (Penal e Processo Penal) e 26 (Constitucional e Administrativo). nq como em questoes13.js: a primeira alternativa é a certa e vai para a posição g.
+ As leis foram lidas no portal do Planalto e no da Assembleia Legislativa de Pernambuco, no texto atualizado. */
+{const PL='https://www.planalto.gov.br/ccivil_03/',CF=PL+'constituicao/constituicao.htm',CP=PL+'decreto-lei/del2848compilado.htm',PP=PL+'decreto-lei/del3689compilado.htm',LCP=PL+'decreto-lei/del3688.htm',HD=PL+'leis/l8072.htm',RC=PL+'leis/l7716.htm',HB=PL+'_ato2019-2022/2022/lei/l14344.htm',JV=PL+'_ato2011-2014/2013/lei/l12852.htm',CO=PL+'leis/l8987compilada.htm',LI=PL+'_ato2019-2022/2021/lei/l14133.htm',PA='https://legis.alepe.pe.gov.br/?lo117812000';
+const DP='Direito Penal',PR='Processo Penal',DC='Direito Constitucional',DA='Direito Administrativo',HE='Hediondos, racismo e contravenção',CR='Proteção de crianças e jovens',PV='Provas e perícia',PO='Poderes e funções da Justiça',OE='Organização do Estado e Constituição',SE='Serviços públicos e contratos',AG='Agentes públicos e controle';
+const nq=(id,mat,tema,ass,art,link,g,e,L,f,pg,dica)=>{const M=L.slice(1);M.splice(g,0,L[0]);QUESTOES[id]={mat,tema,ass,selo:'treino',art,link,e,o:M.map(x=>x[0]),p:M.map(x=>x[1]),g,f,pg,dica};};
+const pp=(n,...r)=>nq('p25q'+n,...r),ca=(n,...r)=>nq('p26q'+n,...r);
+
+/* ---------- 25: Penal e Processo Penal ---------- */
+pp(1,DP,'O irmão menor do crime',HE,'Decreto-Lei 3.688/1941, arts. 2º e 4º',LCP,1,
+'De acordo com a Lei das Contravenções Penais, a tentativa de contravenção',
+[['não é punida.','A lei diz isso com todas as letras. Só a contravenção que se completa é punida.'],
+['é punida com a pena da contravenção consumada, reduzida de um a dois terços.','Essa é a regra da tentativa de crime, no Código Penal.'],
+['é punida somente com multa.','Não há punição nenhuma para a tentativa de contravenção.'],
+['é punida quando o fato ocorre fora do Brasil.','A lei brasileira só alcança contravenção praticada no território nacional.'],
+['é punida quando a vítima apresenta representação.','A lei não abre essa exceção.']],
+'Contravenção: tentativa não se pune, e a lei só vale para fato no Brasil.','A redução de um a dois terços existe, mas é do crime.','Crime e contravenção são parentes, mas o tratamento da tentativa é diferente.');
+pp(2,DP,'Barrada na porta do clube',HE,'Lei 7.716/1989, arts. 1º e 9º',RC,3,
+'O porteiro de um clube social aberto ao público, por ordem do presidente, impediu a entrada de uma mulher por causa da religião dela. Essa conduta configura',
+[['crime da Lei n.º 7.716/1989, que também alcança o preconceito de religião.','A lei pune o preconceito de raça, cor, etnia, religião ou procedência nacional. E tem artigo próprio para clube aberto ao público.'],
+['fato que não é crime, pois a Lei n.º 7.716/1989 trata somente de raça e de cor.','A lei também fala em etnia, religião e procedência nacional.'],
+['contravenção penal, pois não houve violência.','É crime, com pena de reclusão. Não precisa haver violência.'],
+['fato que não é crime, pois clube escolhe livremente os frequentadores.','O clube era aberto ao público. Barrar por religião é crime.'],
+['crime somente do porteiro, pois foi ele quem fechou a porta.','Quem deu a ordem também responde.']],
+'Lei 7.716: raça, cor, etnia, religião e procedência nacional.','O nome “lei do racismo” leva a pensar só em cor. A lista tem cinco motivos.','Repita a lista da lei: raça, cor, etnia e mais duas.');
+pp(3,DP,'O que o tempo não apaga',HE,'Constituição, art. 5º, XLII a XLIV',CF,0,
+'De acordo com a Constituição Federal, o racismo é crime',
+[['inafiançável e imprescritível.','Não cabe fiança, e o Estado não perde o direito de punir pela passagem do tempo.'],
+['inafiançável, mas prescritível.','A Constituição diz que é imprescritível. Ela não diz isso da tortura e do tráfico.'],
+['afiançável e imprescritível.','Não cabe fiança.'],
+['inafiançável, imprescritível e definido por ela como hediondo.','As duas primeiras palavras estão certas. Mas a Constituição não o chama de hediondo.'],
+['afiançável, desde que não haja violência.','A Constituição proíbe a fiança sem essa condição.']],
+'Inafiançáveis e imprescritíveis: racismo e ação de grupos armados contra a ordem constitucional.','Tortura, tráfico, terrorismo e hediondos são inafiançáveis, sem graça nem anistia. “Imprescritível” não está na regra deles.','Dois grupos na Constituição têm a palavra “imprescritível”. O racismo é um deles.');
+pp(4,DP,'Quem está na lista dos hediondos',HE,'Lei 8.072/1990, art. 1º, II, b',HD,4,
+'Entre os crimes a seguir, é considerado hediondo pela Lei n.º 8.072/1990 o',
+[['roubo com emprego de arma de fogo.','Está na lista desde a mudança de 2019.'],
+['roubo simples, sem arma e sem lesão.','A lista só traz algumas formas mais graves do roubo.'],
+['furto praticado durante a noite.','Só o furto com explosivo entrou na lista.'],
+['homicídio culposo na direção de veículo.','Culposo é sem intenção. Não está na lista.'],
+['peculato de grande valor.','É grave, mas não está na lista.']],
+'Hediondo é o que está na lista da lei. Não basta parecer muito grave.','“Grande valor” e “revolta” não contam. Ou está na lista, ou não é.','Procure a forma de roubo que a lei tratou como mais grave.');
+pp(5,DP,'Hediondo que não se completou',HE,'Lei 8.072/1990, art. 1º',HD,2,
+'Um homicídio qualificado não se consumou, por circunstâncias alheias à vontade do autor. A respeito da Lei dos Crimes Hediondos, é correto afirmar que o fato',
+[['é hediondo, pois a lei alcança crimes consumados ou tentados.','Está logo no começo do artigo primeiro.'],
+['não é hediondo, pois a lei só alcança crimes consumados.','A lei fala em consumados ou tentados.'],
+['é hediondo somente se a vítima ficar com lesão grave.','A lei não pede esse resultado.'],
+['não é hediondo, pois o homicídio qualificado não consta da lista.','Consta, no primeiro inciso.'],
+['é hediondo somente se o juiz assim declarar, conforme a gravidade.','Quem define é a lei, e não o juiz em cada caso.']],
+'Crime da lista, consumado ou tentado: hediondo.','A tentativa diminui a pena, mas não tira o crime da lista.','A lei usa duas palavras depois da lista: consumados ou…');
+pp(6,DP,'Tirar o perigo de casa',CR,'Lei 14.344/2022, art. 14',HB,1,
+'Um agente atende uma ocorrência com risco atual à integridade de uma criança, dentro da casa dela. O município não é sede de comarca, e não há delegado disponível no momento. De acordo com a Lei n.º 14.344/2022, o agressor',
+[['pode ser afastado do lar pelo policial, com comunicação ao juiz em até 24 horas.','A lei não deixa a criança esperar. O juiz decide depois se mantém ou não a medida.'],
+['só pode ser afastado do lar pelo juiz, ainda que demore.','O juiz é a regra. Mas a lei prevê o delegado e, nesse caso, o policial.'],
+['pode ser afastado do lar pelo policial, sem comunicação ao juiz.','A comunicação é obrigatória, em até 24 horas.'],
+['só pode ser afastado do lar se o Conselho Tutelar autorizar.','O Conselho pode pedir o afastamento, mas a medida não depende dele.'],
+['só pode ser afastado do lar depois de condenado.','A medida é de proteção. Vem antes, para evitar o pior.']],
+'Afastamento: juiz. Sem comarca: delegado. Sem comarca e sem delegado: policial. O juiz é avisado em 24 horas.','A escada é a mesma da Lei Maria da Penha. Repare nas condições: falta comarca, falta delegado.','Quem está ali e pode agir agora? E quem precisa ser avisado?');
+pp(7,DP,'Quem sabe, avisa',CR,'Lei 14.344/2022, art. 23',HB,4,
+'Uma vizinha tomou conhecimento de violência doméstica contra uma criança. Segundo a Lei n.º 14.344/2022, ela',
+[['tem o dever de comunicar o fato, por exemplo, ao Disque 100, ao Conselho Tutelar ou à polícia.','O dever é de qualquer pessoa, e não só da família ou da escola.'],
+['pode comunicar o fato, se quiser, por não ser parente da criança.','A lei fala em dever, e para qualquer pessoa.'],
+['tem o dever de comunicar o fato somente se tiver presenciado a violência.','A lei alcança quem presencia e também quem toma conhecimento.'],
+['deve conversar antes com o responsável e só depois avisar.','A comunicação deve ser imediata.'],
+['deve juntar provas antes de comunicar.','Quem investiga é a autoridade. A pessoa só avisa.']],
+'Violência contra criança: qualquer pessoa que saiba tem o dever de avisar. Disque 100, Conselho Tutelar ou polícia.','A banca troca “dever” por “faculdade” e “qualquer pessoa” por “parente”.','A lei deixa a pessoa escolher se avisa?');
+pp(8,DP,'A vítima não precisa pedir',CR,'Código Penal, art. 225',CP,2,
+'Atualmente, nos crimes contra a liberdade sexual e nos crimes sexuais contra vulnerável, a ação penal é pública',
+[['incondicionada, seja qual for a idade da vítima.','O Ministério Público pode agir sem que a vítima precise autorizar. Vale desde 2018.'],
+['condicionada à representação da vítima, se ela for maior de idade.','Era a regra antiga. Foi mudada em 2018.'],
+['incondicionada, somente se a vítima for menor de 18 anos.','A regra vale para vítima de qualquer idade.'],
+['condicionada à representação, salvo se houver violência.','O artigo não faz essa separação.'],
+['condicionada à autorização do Conselho Tutelar.','O Conselho protege, mas não autoriza processo.']],
+'Crimes sexuais: ação pública incondicionada, para vítima de qualquer idade.','Material antes de 2018 ensina outra coisa. Confira a data do que você estuda.','Incondicionada quer dizer: não depende de ninguém pedir.');
+pp(9,DP,'Quem é jovem para a lei',CR,'Lei 12.852/2013, art. 1º, §§ 1º e 2º',JV,0,
+'Para os efeitos do Estatuto da Juventude, são consideradas jovens as pessoas com idade entre',
+[['15 e 29 anos.','E, dos 15 aos 18, vale primeiro o Estatuto da Criança e do Adolescente.'],
+['12 e 18 anos.','Essa é a faixa do adolescente, no Estatuto da Criança e do Adolescente.'],
+['18 e 29 anos.','O Estatuto da Juventude começa aos 15.'],
+['15 e 24 anos.','O limite da lei é 29.'],
+['18 e 21 anos.','É a faixa em que o Estatuto da Criança e do Adolescente vale em casos especiais.']],
+'Jovem: 15 a 29 anos. Dos 15 aos 18, o ECA vem primeiro.','A faixa do adolescente e a do jovem se cruzam. As duas aparecem nas opções.','A faixa começa antes dos 18 e termina pouco antes dos 30.');
+pp(10,PR,'O cadastro sem esperar o juiz','Inquérito policial','CPP, art. 13-A',PP,3,
+'Em investigação de tráfico de pessoas, o delegado precisa dos dados cadastrais de um suspeito, guardados por uma empresa privada. De acordo com o Código de Processo Penal, ele',
+[['pode requisitar os dados diretamente à empresa, que deve atender em 24 horas.','Em sequestro, tráfico de pessoas e crimes parecidos, a lei dá esse poder ao delegado e ao Ministério Público.'],
+['depende de ordem do juiz, que deve decidir em 24 horas.','Para dados de cadastro, nesses crimes, não precisa de juiz.'],
+['depende de pedido do Ministério Público, o único que pode requisitar.','O delegado também pode.'],
+['pode requisitar os dados à empresa, que deve atender em 10 dias.','O prazo é de 24 horas. A vítima pode estar em perigo.'],
+['só pode obter os dados com a concordância do suspeito.','Isso acabaria com a investigação. A lei não pede.']],
+'Sequestro, tráfico de pessoas e semelhantes: delegado ou MP requisita o cadastro, com resposta em 24 horas.','Cadastro é nome e endereço. O que a pessoa fala em ligações é outra coisa, e depende de juiz.','Há alguém em perigo. A lei escolheu a rapidez ou a espera?');
+pp(11,PR,'O juiz e o laudo',PV,'CPP, art. 182',PP,1,
+'Em relação ao laudo pericial, o Código de Processo Penal estabelece que o juiz',
+[['pode aceitá-lo ou rejeitá-lo, no todo ou em parte.','O perito ajuda. Quem decide é o juiz, explicando o motivo.'],
+['deve aceitá-lo, por se tratar de prova técnica.','O juiz não fica preso ao laudo.'],
+['pode rejeitá-lo por inteiro, mas não em parte.','Pode aceitar um pedaço e rejeitar outro.'],
+['só pode rejeitá-lo se o Ministério Público concordar.','A decisão é do juiz.'],
+['só pode rejeitá-lo depois de ouvir três peritos.','A lei não traz essa exigência.']],
+'O juiz não fica preso ao laudo: aceita ou rejeita, no todo ou em parte, com motivo.','“Por ser prova técnica” soa convincente. Mas nenhuma prova manda sozinha no juiz.','O perito aconselha ou decide?');
+pp(12,PR,'Um diante do outro',PV,'CPP, art. 229',PP,4,
+'O porteiro e uma testemunha contaram versões diferentes sobre um ponto importante. A respeito da acareação, é correto afirmar que ela',
+[['é possível entre acusado e testemunha, quando divergirem sobre fato relevante.','Acarear é pôr frente a frente quem contou versões diferentes.'],
+['é possível somente entre testemunhas.','A lei também permite entre acusados e com o ofendido.'],
+['é proibida quando envolve a pessoa ofendida.','A lei inclui a pessoa ofendida.'],
+['é possível mesmo que as versões sejam iguais.','Sem divergência, não há o que esclarecer.'],
+['é possível somente quando a divergência for sobre um detalhe sem importância.','É o contrário: o ponto tem de ser relevante.']],
+'Acareação: entre acusados, testemunhas e ofendidos, em qualquer combinação, se divergem no que importa.','“Somente” e “proibida” costumam encolher uma lista que a lei fez grande.','Duas pessoas, duas versões, um ponto importante. Quem pode ser posto frente a frente?');
+pp(13,PR,'O documento que apareceu depois',PV,'CPP, arts. 231 e 233',PP,2,
+'De acordo com o Código de Processo Penal, as partes poderão apresentar documentos',
+[['em qualquer fase do processo, salvo os casos expressos em lei.','A regra é larga. A exceção tem de estar na lei.'],
+['somente com a denúncia ou com a primeira defesa.','A lei não limita ao começo.'],
+['em qualquer fase do processo, mesmo que sejam cartas obtidas por crime.','A primeira parte está certa. Mas carta particular obtida por meio criminoso não é admitida.'],
+['somente se forem documentos públicos.','Documento pode ser público ou particular.'],
+['somente com autorização da outra parte.','A outra parte é ouvida, mas não autoriza.']],
+'Documento: público ou particular, em qualquer fase, salvo exceção da lei. Obtido por crime, não.','Uma das opções começa certa e estraga no fim. Leia até o ponto.','A regra é ampla ou apertada? E o que nunca entra?');
+pp(14,PR,'Confessou, voltou atrás',PV,'CPP, arts. 197 e 200',PP,0,
+'Um investigado confessou um fato e depois voltou atrás. Conforme o Código de Processo Penal, a confissão',
+[['pode ser retirada, e o juiz a avalia junto com as outras provas.','A lei chama de retratável. E o juiz compara tudo antes de decidir.'],
+['não pode ser retirada depois de assinada.','A lei diz que a confissão é retratável.'],
+['deve ser aceita ou recusada por inteiro.','Ela é divisível: o juiz pode aceitar uma parte e não outra.'],
+['basta para condenar, ainda que as outras provas digam o contrário.','O juiz tem de confrontá-la com as outras provas.'],
+['perde todo o valor quando é retirada.','Voltar atrás não apaga. O juiz avalia as duas versões com o resto das provas.']],
+'Confissão: divisível, retratável e sempre comparada com as outras provas.','“Perde todo o valor” e “basta para condenar” são os dois exageros. A verdade fica no meio.','A confissão é uma prova entre outras, ou é a rainha delas?');
+pp(15,PR,'Prisão em casa','Prisões cautelares e fiança','CPP, art. 318-A',PP,3,
+'Uma mulher está em prisão preventiva por crime sem violência nem grave ameaça. Ela é mãe de uma criança, que não foi vítima do fato. De acordo com o Código de Processo Penal, a prisão preventiva',
+[['será substituída por prisão domiciliar.','A lei diz “será substituída” quando não há violência e o crime não foi contra o filho.'],
+['não pode ser substituída, pois a preventiva exige cela.','A lei prevê a troca pela prisão em casa.'],
+['só será substituída se o pai da criança tiver morrido.','A lei não exige isso da mãe.'],
+['só será substituída se a mulher tiver mais de 80 anos.','Idade maior que 80 é outro caso. São hipóteses separadas.'],
+['será substituída por multa.','A troca é pela prisão domiciliar.']],
+'Gestante, mãe ou responsável por criança ou pessoa com deficiência: domiciliar, sem violência e sem crime contra o filho.','Para o homem, a lei exige ser o único responsável pelo filho de até 12 anos incompletos. Para a mãe, não.','Confira as duas condições: não houve violência, e o filho não foi vítima.');
+
+/* ---------- 26: Constitucional e Administrativo ---------- */
+ca(1,DC,'A água é assunto de quem?',OE,'Constituição, art. 30, I e II',CF,2,
+'De acordo com a Constituição Federal, compete aos municípios',
+[['legislar sobre assuntos de interesse local e suplementar a lei federal e a estadual, no que couber.','O município cuida do que é seu e completa o que falta para a cidade.'],
+['legislar sobre direito penal, no que for de interesse local.','Direito penal é da União.'],
+['legislar sobre qualquer matéria, desde que não haja lei estadual.','O município só trata do interesse local e do que a Constituição permite completar.'],
+['suplementar a lei federal, vedado suplementar a estadual.','Pode suplementar as duas, no que couber.'],
+['legislar sobre assuntos de interesse local, com autorização da Assembleia.','O município é autônomo. Não pede licença ao estado.']],
+'Município: interesse local, mais o complemento das leis federal e estadual.','A opção que pede autorização do estado esquece que o município é autônomo.','“Interesse local” é a expressão-chave. Procure a opção sem sobras.');
+ca(2,DC,'Quando o estado entra no município',OE,'Constituição, art. 35, III',CF,0,
+'De acordo com a Constituição Federal, o estado poderá intervir em um de seus municípios quando este',
+[['não aplicar o mínimo exigido da receita em ensino e em saúde.','É um dos casos da lista. Os outros são dívida, contas e decisão do Tribunal de Justiça.'],
+['deixar de criar guarda municipal.','Criar a guarda é opção do município.'],
+['eleger prefeito de partido contrário ao do governador.','Escolha do eleitor não é motivo para intervenção.'],
+['atrasar, por um mês, o pagamento de uma dívida.','A lei fala em dívida fundada e em dois anos seguidos, sem força maior.'],
+['aprovar lei que desagrade à Assembleia Legislativa.','A lista da Constituição é fechada, e isso não está nela.']],
+'Estado no município: dívida por 2 anos, contas não prestadas, mínimo de ensino e saúde, decisão do TJ.','Intervenção é exceção. Se não está na lista, não pode.','A lista cuida de dinheiro, contas, ensino, saúde e ordem judicial.');
+ca(3,DC,'O que um partido não pode',PO,'Constituição, art. 17',CF,4,
+'De acordo com a Constituição Federal, os partidos políticos',
+[['devem ter caráter nacional e prestar contas à Justiça Eleitoral.','São duas das regras que o partido tem de seguir.'],
+['podem ter caráter apenas estadual, com autorização do Tribunal Regional Eleitoral.','O caráter tem de ser nacional.'],
+['podem receber dinheiro de governo estrangeiro, com prestação de contas.','É proibido, com ou sem prestação de contas.'],
+['dependem de autorização do Congresso Nacional para serem criados.','A criação é livre, dentro das regras.'],
+['podem manter organização paramilitar para a própria segurança.','É proibido.']],
+'Partido: criação livre, caráter nacional, contas à Justiça Eleitoral, sem dinheiro estrangeiro e sem grupo armado.','A frase que junta proibição com “prestação de contas” tenta parecer séria.','Livre para nascer, mas com regras. Qual opção só tem regra verdadeira?');
+ca(4,DC,'A comissão que investiga',PO,'Constituição, art. 58, § 3º',CF,1,
+'De acordo com a Constituição Federal, a comissão parlamentar de inquérito (CPI) é criada',
+[['a pedido de um terço dos membros da Casa, para apurar fato determinado e por prazo certo.','São os três requisitos: um terço, fato determinado e prazo certo.'],
+['a pedido da maioria absoluta dos membros da Casa, para apurar fato determinado.','Basta um terço. Assim a minoria também consegue investigar.'],
+['a pedido de um terço dos membros da Casa, para apurar qualquer assunto, sem prazo.','O número está certo. O fato tem de ser determinado, e o prazo, certo.'],
+['por ordem do Presidente da República, por prazo certo.','A CPI nasce no Legislativo.'],
+['a pedido de um terço dos membros da Casa, para julgar e punir os culpados.','A CPI investiga. Quem julga é o Judiciário.']],
+'CPI: um terço, fato determinado, prazo certo. Investiga e manda ao Ministério Público. Não julga.','Várias opções acertam o “um terço” e erram o final.','Três requisitos. Confira os três em cada opção.');
+ca(5,DC,'O deputado e a prisão',PO,'Constituição, art. 53, § 2º',CF,3,
+'Desde a expedição do diploma, o deputado federal',
+[['só pode ser preso em flagrante de crime inafiançável.','E, nesse caso, a Casa dele decide sobre a prisão, por maioria.'],
+['não pode ser preso em nenhuma hipótese.','Há uma exceção: flagrante de crime inafiançável.'],
+['pode ser preso em flagrante de qualquer crime.','O crime tem de ser inafiançável.'],
+['pode ser preso somente depois de sair do cargo.','A Constituição prevê a prisão em flagrante de crime inafiançável.'],
+['pode ser preso em flagrante de crime inafiançável, sem aviso à Casa.','Os autos vão à Casa em 24 horas, para ela decidir.']],
+'Deputado e senador: prisão só em flagrante de crime inafiançável, com os autos à Casa em 24 horas.','“Desde o diploma”, e não desde a posse. A banca também troca esse ponto.','A regra é não prender. Qual é a única exceção?');
+ca(6,DC,'Medida provisória não cria crime',PO,'Constituição, art. 62, § 1º, I, b',CF,0,
+'Diante de uma onda de furtos de hidrômetros, o Presidente da República quer editar medida provisória para criar um crime novo. Essa medida provisória é',
+[['proibida, pois não pode tratar de direito penal.','A Constituição veda. Crime se cria por lei votada no Congresso.'],
+['permitida, pois há relevância e urgência.','Mesmo com urgência, a matéria é proibida.'],
+['permitida, se o Congresso a aprovar em 60 dias.','O problema está na matéria, e não no prazo.'],
+['proibida, pois só os estados tratam de direito penal.','Quem legisla sobre direito penal é a União.'],
+['permitida, se a pena for apenas de multa.','A proibição alcança todo o direito penal.']],
+'Medida provisória não trata de direito penal, processual penal nem processual civil.','“Relevância e urgência” são exigidas, mas não abrem a porta para matéria proibida.','Quem pode criar um crime: o Presidente sozinho ou a lei?');
+ca(7,DC,'O que protege o juiz',PO,'Constituição, art. 95',CF,2,
+'A respeito das garantias dos juízes, é correto afirmar que, no primeiro grau, a vitaliciedade é adquirida após',
+[['dois anos de exercício.','Depois disso, o juiz só perde o cargo por sentença definitiva.'],
+['três anos de exercício.','Três anos é o prazo da estabilidade do servidor.'],
+['cinco anos de exercício.','A Constituição fala em dois anos.'],
+['a posse, imediatamente.','No primeiro grau, é preciso esperar.'],
+['aprovação do Senado Federal.','O juiz de primeiro grau entra por concurso. O Senado não participa.']],
+'Vitaliciedade do juiz: 2 anos. Estabilidade do servidor: 3 anos.','Três anos é a isca, porque você já decorou a estabilidade.','Não confunda com o servidor comum. É menos tempo.');
+ca(8,DC,'Quem defende o estado',PO,'Constituição, arts. 131, 132 e 134',CF,4,
+'Uma moradora sem dinheiro quer processar o Estado de Pernambuco. De acordo com a Constituição Federal, a defesa gratuita da moradora e a representação judicial do Estado cabem, respectivamente,',
+[['à Defensoria Pública e aos Procuradores do Estado.','A Defensoria cuida de quem não pode pagar. Os Procuradores são os advogados do Estado.'],
+['aos Procuradores do Estado e à Defensoria Pública.','Está invertido. “Respectivamente” cobra a ordem.'],
+['ao Ministério Público e à Advocacia-Geral da União.','O Ministério Público não é advogado de uma pessoa. E a AGU representa a União.'],
+['à Defensoria Pública e à Advocacia-Geral da União.','A primeira está certa. A AGU é da União, não do Estado.'],
+['ao Conselho Tutelar e aos Procuradores do Estado.','O Conselho Tutelar protege crianças e adolescentes.']],
+'Necessitado: Defensoria. União: AGU. Estado: Procuradores do Estado. Sociedade: Ministério Público.','A opção com a AGU acerta metade. Veja de quem é o processo: União ou Estado?','Quem é o advogado de quem não pode pagar? E o do Estado?');
+ca(9,DA,'Cortaram a água na sexta',SE,'Lei 8.987/1995, art. 6º, §§ 3º e 4º',CO,1,
+'Uma concessionária quer cortar a água de um morador que não pagou a conta. De acordo com a Lei n.º 8.987/1995, o corte por falta de pagamento',
+[['é possível, com aviso prévio, mas não pode começar em uma sexta-feira.','Nem em sexta, sábado, domingo, feriado ou véspera de feriado.'],
+['é proibido, pois o serviço público não pode ser interrompido.','A lei permite, com aviso. O que ela proíbe são certos dias.'],
+['é possível sem aviso, pois o morador já sabe que deve.','O aviso prévio é exigido.'],
+['é possível, com aviso prévio, em qualquer dia da semana.','Há dias proibidos para começar.'],
+['só é possível com ordem do juiz.','A lei não exige ordem judicial.']],
+'Corte por falta de pagamento: com aviso, e nunca começando em sexta, fim de semana, feriado ou véspera.','A opção “qualquer dia” era verdadeira até 2020. A lei mudou.','Se cortarem na sexta, quando o morador consegue resolver?');
+ca(10,DA,'Concessão ou permissão',SE,'Lei 8.987/1995, art. 2º, II e IV',CO,3,
+'De acordo com a Lei n.º 8.987/1995, a permissão de serviço público',
+[['é feita a título precário e pode ser dada a pessoa física ou jurídica.','Precário quer dizer que pode ser desfeita. E a pessoa física também pode receber.'],
+['é feita somente a pessoa jurídica ou a consórcio de empresas.','Essa é a regra da concessão.'],
+['dispensa licitação, por ser precária.','A permissão também exige licitação.'],
+['exige licitação na modalidade concorrência ou diálogo competitivo.','Essas modalidades são exigidas para a concessão.'],
+['transfere ao particular a propriedade do serviço.','Passa só a prestação. O serviço continua público.']],
+'Concessão: empresa ou consórcio, prazo certo. Permissão: também pessoa física, a título precário. As duas com licitação.','“Precário” não quer dizer “sem licitação”.','Um motorista sozinho pode receber qual das duas?');
+ca(11,DA,'Retomar o serviço',SE,'Lei 8.987/1995, arts. 37 e 38',CO,4,
+'A concessionária de um município presta o serviço de forma inadequada e descumpre o contrato. A extinção da concessão por culpa da empresa é denominada',
+[['caducidade.','A empresa falhou, e o poder concedente encerra o contrato.'],
+['encampação.','Encampação é a retomada por interesse público, sem culpa da empresa, com lei e indenização antes.'],
+['advento do termo.','É o fim do prazo combinado.'],
+['anulação.','Anulação é por ilegalidade no contrato ou na licitação.'],
+['reversão.','Reversão é a volta dos bens ao poder público.']],
+'Caducidade: a empresa falhou. Encampação: interesse público, com lei e indenização prévia.','As duas acabam antes do prazo. A diferença é quem deu motivo.','De quem foi a culpa: da empresa ou de ninguém?');
+ca(12,DA,'O contrato que cresce',SE,'Lei 14.133/2021, art. 125',LI,0,
+'Em um contrato administrativo para a compra de canos, a Administração decidiu, sozinha, aumentar a quantidade. De acordo com a Lei n.º 14.133/2021, o contratado é obrigado a aceitar, nas mesmas condições, acréscimos de até',
+[['25% do valor inicial atualizado do contrato.','É o limite para obras, serviços e compras.'],
+['50% do valor inicial atualizado do contrato.','Cinquenta é para acréscimo em reforma de edifício ou de equipamento.'],
+['10% do valor inicial atualizado do contrato.','A lei fala em 25%.'],
+['100% do valor inicial atualizado do contrato.','Dobrar o contrato seria outra licitação.'],
+['zero, pois o contrato só muda com acordo dos dois.','No contrato administrativo, a Administração pode mudar sozinha, dentro do limite.']],
+'Mudança só pela Administração: até 25%. Acréscimo em reforma de edifício ou equipamento: até 50%.','Os dois números estão na lei. Veja se é compra ou reforma.','Canos são compra ou reforma?');
+ca(13,DA,'O juiz e a escolha do prefeito',AG,'Constituição, arts. 2º, 5º, XXXV, e 71',CF,2,
+'A respeito do controle da Administração Pública, é correto afirmar que o Poder Judiciário',
+[['pode anular ato ilegal, mas não revogar ato por achá-lo inconveniente.','Ao juiz cabe a legalidade. Conveniência e oportunidade são da Administração.'],
+['pode revogar ato de outro Poder que considere inconveniente.','Revogar é escolha de quem administra.'],
+['não pode examinar ato discricionário.','Pode examinar se ele respeitou a lei.'],
+['só pode agir depois que o Tribunal de Contas decidir.','O acesso ao Judiciário não depende do Tribunal de Contas.'],
+['exerce o controle externo, com auxílio do Tribunal de Contas da União.','Quem faz isso é o Congresso Nacional.']],
+'Judiciário: anula o ilegal. Administração: anula o ilegal e revoga o inconveniente. Congresso, com o TCU: controle externo.','“Não pode examinar ato discricionário” é exagero. Pode, quanto à legalidade.','O juiz pergunta se o ato é legal ou se é a melhor ideia?');
+ca(14,DA,'O prazo do concurso',AG,'Constituição, art. 37, III',CF,1,
+'De acordo com a Constituição Federal, o prazo de validade do concurso público será de',
+[['até dois anos, prorrogável uma vez, por igual período.','O “até” permite prazo menor. E a prorrogação é uma só.'],
+['dois anos, no mínimo, prorrogável uma vez, por igual período.','Dois anos é o máximo de cada período, e não o mínimo.'],
+['até dois anos, prorrogável quantas vezes for necessário.','A prorrogação é uma só.'],
+['até três anos, prorrogável uma vez, por igual período.','O limite é de dois anos.'],
+['até dois anos, vedada a prorrogação.','Pode prorrogar uma vez.']],
+'Concurso: até 2 anos, mais uma prorrogação igual. Se vale um ano, prorroga por mais um.','“Por igual período” quer dizer igual ao prazo do edital, e não sempre dois anos.','Dois anos é o teto ou o piso?');
+ca(15,DA,'A professora com outro cargo',AG,'Constituição, art. 37, XVI, com a EC 138/2025',CF,3,
+'Uma professora da rede pública quer acumular esse cargo com um cargo administrativo em uma autarquia. De acordo com o texto atual da Constituição Federal, a acumulação é',
+[['permitida, se houver compatibilidade de horários.','Desde 2025, um cargo de professor pode ser somado a outro de qualquer natureza.'],
+['proibida, pois o segundo cargo não é técnico nem científico.','Era a regra antiga. Foi mudada em 2025.'],
+['permitida, ainda que os horários se choquem.','A compatibilidade de horários continua obrigatória.'],
+['proibida, pois professor só acumula com outro cargo de professor.','Também pode com outro cargo, de qualquer natureza.'],
+['permitida, pois a proibição não alcança autarquias.','A proibição alcança autarquias. O que permite é a exceção do professor.']],
+'Com horários compatíveis: dois de professor, um de professor com outro qualquer, dois da saúde.','Quase todo material ainda diz “técnico ou científico”. O texto mudou em dezembro de 2025.','Lembre-se da mudança de 2025. E confira se o horário foi respeitado.');
+ca(16,DA,'Recorrer da resposta',AG,'Lei 11.781/2000, de Pernambuco, arts. 48 e 59',PA,4,
+'Pela lei de processo administrativo do Estado de Pernambuco, salvo disposição específica, o prazo para interpor recurso administrativo é de',
+[['dez dias, contados da ciência ou da divulgação oficial da decisão.','A contagem começa quando a pessoa fica sabendo.'],
+['cinco dias, contados da ciência ou da divulgação oficial da decisão.','A lei fala em dez.'],
+['quinze dias, contados da assinatura da decisão.','Erra o prazo e o começo. Ninguém recorre do que ainda não sabe.'],
+['trinta dias, contados da ciência ou da divulgação oficial da decisão.','Trinta dias é o prazo, em regra, para o órgão decidir o recurso.'],
+['dez dias, contados da data do pedido inicial.','O prazo está certo, mas o começo está errado.']],
+'Recurso: 10 dias da ciência. Decisão do recurso: 30 dias, em regra. E a Administração tem o dever de responder.','Dez é o prazo de quem recorre. Trinta é o de quem decide.','Dois números na lei: 10 e 30. Qual deles é o da pessoa?');}
+</script>
 <script>/* Contas do plantão: 44 aulas curtas de Raciocínio Lógico, Estatística e Contabilidade, duas por plantão nos doze, e seis no extra 8, oito no 9 e seis no 10.
  c(id, cena depois da qual aparece, quem pede, matéria, assunto, fala, situação, desenho, passos, regra, questão)
  passo: [pergunta, resposta, dica, por quê]; resposta = número ou lista de opções com a posição da certa. No desenho, #1 vira a resposta do passo 1.
@@ -5619,6 +5878,161 @@ async j=>{
  j.fim('Nilza voltou ao cargo por reintegração. Na pasta azul, a última folha é a cópia do boletim.');
 }]};
 </script>
+<script>/* Extra 13: O portão do clube (Penal e Processo Penal). Fora da história dos doze. Nada de violência em cena: os crimes graves aparecem só como lei. */
+PLANTOES[25]={n:25,extra:1,nome:'O portão do clube',questoes:Array.from({length:15},(x,i)=>'p25q'+(i+1)),
+resumo:'Tereza foi ao baile de domingo com a roupa branca da sua religião. No portão, disseram que daquele jeito não.',
+mudou:m=>[{baile:'No domingo seguinte, Tereza voltou ao clube de branco. A orquestra abriu com a música que ela pediu.',casa:'Tereza não quis voltar ao clube. O baile foi até a travessa, com duas caixas de som e bolo de rolo.'}[m.tereza]||''].filter(Boolean),
+fontes:[{caso:'O portão do clube',rot:'comum',txt:'Barrar alguém por causa da religião em lugar aberto ao público é crime. O clube, o baile e as pessoas são inventados.'}],
+cenas:[
+async j=>{
+ await j.lugar('delegacia','manha','08:50');
+ j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('tereza',2.5,8.1,90);j.poe('igor',3,9.6,70);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('Plantão extra 13','O portão do clube','Balcão da delegacia. Oito e cinquenta.');
+ await j.fala('tereza','Fui ao baile de domingo. Paguei a entrada. No portão, olharam a minha roupa e disseram que assim não.');
+ await j.narra('Ela traz a saia dobrada num saco de pano. Branca, passada, com renda na barra.');
+ await j.fala('igor','Eu estava atrás dela na fila. Ouvi tudo. Era por causa da religião.');
+ await j.q('p25q2',{ok:async()=>{await j.fala('tereza','Então tem nome. Eu passei a noite achando que era exagero meu.');},x:async()=>{await j.fala('otavio','A lista da lei tem religião, sim. E o clube era aberto ao público.');}});
+ await j.fala('tereza','Uma amiga disse que já passou muito tempo, que ninguém vai atrás disso.');
+ await j.q('p25q3',{ok:async()=>{await j.fala('otavio','Este é dos que o tempo não apaga.');}});
+ j.decide('Registrei o fato como crime de discriminação religiosa.');
+ j.pista('A fila do baile','Igor estava atrás de Tereza e ouviu o que foi dito.');
+},
+async j=>{
+ await j.lugar('delegacia','manha','10:10');
+ j.poe('eu',9,3.2,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('amaro',7.4,2.5,50);j.poe('igor',10.8,3,-140);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('10:10','Duas versões','Mesa de Otávio');
+ await j.fala('amaro','Faço bico de porteiro no clube. Eu disse que a casa estava cheia. Foi só isso.');
+ await j.fala('igor','Não foi. Depois dela entraram seis pessoas. Eu contei.');
+ await j.q('p25q12',{ok:async()=>{await j.narra('Amaro olha para Igor. Depois olha para o chão.');}});
+ await j.fala('amaro','Está bem. Eu falei da roupa. Mas foi ordem do presidente, seu Arnaldo.');
+ await j.q('p25q14',{x:async()=>{await j.fala('otavio','Mudar a versão pode. Quem compara as versões com o resto é o juiz.');}});
+ await j.fala('igor','E este papel? Estava colado no portão. Tirei uma foto e guardei. Ainda dá tempo de entregar?');
+ await j.q('p25q13',{});
+ j.pista('O papel do portão','“Traje a critério da diretoria.” Assinado por Arnaldo.');
+ j.decide('Juntei a foto do aviso e a nova versão do porteiro.');
+},
+async j=>{
+ await j.lugar('delegacia','tarde','14:00');
+ j.poe('eu',9,6.4,180);j.poe('naira',8,8.4,150);j.poe('jurandir',10.4,7.6,-150);j.poe('caique',12.4,10.2,180);j.poe('arnaldo',1.3,10,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
+ await j.titulo('14:00','Bancada de Naira','Arnaldo espera no banco');
+ await j.fala('naira','A assinatura do aviso é dele. O laudo está pronto. Quem decide o que fazer com ele não sou eu.');
+ await j.q('p25q11',{});
+ await j.fala('arnaldo','Isso é uma coisa à toa! No máximo, uma contravenção. E ela nem entrou: foi só tentativa.');
+ await j.q('p25q1',{ok:async()=>{await j.fala('jurandir','Só que aqui não é contravenção, seu Arnaldo. E o portão fechou de verdade.');}});
+ await j.narra('Jurandir vira a página do caderno de estudos de Caíque.');
+ await j.fala('jurandir','Enquanto a delegada não chama, responda. O que faz um crime ser hediondo? Ser horrível?');
+ await j.q('p25q4',{x:async()=>{await j.fala('jurandir','Não é o tamanho do susto. É estar na lista.');}});
+ await j.q('p25q5',{});
+ await j.fala('caique','E quando o crime ainda está acontecendo, e a gente só precisa de um nome e um endereço?');
+ await j.q('p25q10',{ok:async()=>{await j.fala('naira','Vinte e quatro horas. Tem gente que está esperando do outro lado.');}});
+},
+async j=>{
+ await j.lugar('delegacia','tarde','16:00');
+ j.poe('eu',15.2,3,180);j.poe('caique',13.8,3.2,140);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('16:00','A roda de amanhã','Sala da delegada');
+ await j.fala('iracema','Amanhã vocês falam na escola, sobre proteção de crianças. Quero ouvir antes. Sem história triste, só o que ajuda.');
+ await j.q('p25q7',{ok:async()=>{await j.fala('iracema','Disque 100. Escrevam grande, no quadro.');},x:async()=>{await j.fala('iracema','É dever, e é de todo mundo. Disque 100. Escrevam grande.');}});
+ await j.q('p25q6',{});
+ await j.fala('caique','E se alguém perguntar se precisa da autorização da vítima para o processo andar?');
+ await j.q('p25q8',{ok:async()=>{await j.fala('iracema','Isso tira um peso das costas de quem já carrega demais.');}});
+ await j.fala('iracema','Vai haver jovem de quinze e jovem de vinte e oito. Os dois estão na mesma lei.');
+ await j.q('p25q9',{});
+ await j.fala('iracema','E uma última. A mãe de um aluno está presa. Ele pode perguntar.');
+ await j.q('p25q15',{x:async()=>{await j.fala('iracema','Sem violência, e o filho não foi vítima. A lei manda para casa. O menino vai querer saber disso.');}});
+ j.pista('A roda da escola','Disque 100, Conselho Tutelar ou polícia. Quem sabe, avisa.');
+},
+async j=>{
+ await j.lugar('travessa','tarde','17:30',{seco:1});
+ j.poe('eu',1.8,3.6,-150);j.poe('tereza',-.4,2.4,60);j.poe('igor',-3.4,2.4,60);j.poe('caique',4.4,3.4,-100);
+ await j.titulo('17:30','Travessa das Flores','A saia branca no varal');
+ await j.fala('igor','O clube tirou o aviso do portão. Mandaram um convite. Sem pedido de desculpa, só o convite.');
+ await j.humana('tereza','Tereza segura o convite pela ponta. O processo vai seguir de qualquer jeito.','O que você diz?',[
+  {t:'O salão também é seu. Quer companhia para voltar?',ef:{conf:5},m:'baile',d:'Ofereci companhia a Tereza para voltar ao baile.',faz:async()=>{await j.fala('tereza','Quero. E vou de branco.');}},
+  {t:'Você não precisa voltar para provar nada.',ef:{conf:5},m:'casa',d:'Disse a Tereza que ela não precisava voltar.',faz:async()=>{await j.fala('tereza','Então que o baile venha até aqui. A travessa é mais fresca.');}}],'tereza');
+ j.decide(j.certa('p25q2','p25q3')?'Expliquei a Tereza, com a lei na mão, que não era exagero.':'Reli a Lei 7.716 com Tereza, artigo por artigo.');
+ await j.narra('O vento levanta a barra da saia. Alguém, numa janela, começa a cantarolar.');
+ j.fim('O caso do clube seguiu para a Justiça. O aviso do portão está no processo, numa folha plástica.');
+}]};
+</script>
+<script>/* Extra 14: Sexta sem água (Constitucional e Administrativo). Fora da história dos doze. */
+PLANTOES[26]={n:26,extra:1,nome:'Sexta sem água',questoes:Array.from({length:16},(x,i)=>'p26q'+(i+1)),
+resumo:'Cortaram a água da travessa numa sexta-feira à tarde. Dizem que foi roubo de hidrômetro. O papel diz outra coisa.',
+mudou:m=>[{carta:'Dona Alzira escreveu a própria reclamação. A letra tremeu, mas o número da lei estava certo.',ajuda:'Lívia escreveu a reclamação, e Dona Alzira ditou. Nenhuma das duas aceitou tirar uma vírgula.'}[m.alzira]||''].filter(Boolean),
+fontes:[{caso:'Sexta sem água',rot:'comum',txt:'A lei permite o corte por falta de pagamento, com aviso, mas não deixa começar na sexta-feira. A empresa, a travessa e as pessoas são inventadas.'}],
+cenas:[
+async j=>{
+ await j.lugar('delegacia','tarde','15:10');
+ j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('alzira',2.5,8.1,90);j.poe('moacir',3,9.6,70);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('Plantão extra 14','Sexta sem água','Balcão da delegacia. Três e dez, sexta-feira.');
+ await j.fala('alzira','Roubaram a minha água! Abri a torneira e saiu um suspiro.');
+ await j.fala('moacir','A minha também. E tem massa crescendo lá dentro. Pão não espera segunda-feira.');
+ await j.narra('Alzira tira da bolsa um papel dobrado em oito. “Interrupção por falta de pagamento.” Data: hoje.');
+ await j.q('p26q9',{ok:async()=>{await j.fala('alzira','Então nem foi roubo, nem podia. Hoje é sexta!');},x:async()=>{await j.fala('otavio','Com aviso, pode. Na sexta, não. E hoje é sexta.');}});
+ await j.fala('caique','Mas quem manda na água? O prefeito, o governador, o Presidente?');
+ await j.q('p26q1',{});
+ j.pista('O papel do corte','Falta de pagamento, com corte iniciado em uma sexta-feira.');
+ j.decide('Não registrei furto: li primeiro o papel da empresa.');
+},
+async j=>{
+ await j.lugar('travessa','tarde','15:50');
+ j.poe('eu',1.8,3.6,-150);j.poe('caique',4.4,3.4,-100);j.poe('alzira',-3.4,2.4,60);j.poe('otto',-.4,2.4,60);
+ await j.titulo('15:50','Travessa das Flores','O carro-pipa de Otto');
+ await j.fala('otto','Eu tenho permissão da prefeitura para trazer água. Sozinho, eu e o caminhão. A empresa grande é outra coisa.');
+ await j.q('p26q10',{x:async()=>{await j.fala('otto','Eu passei por licitação também. Só que podem me tirar mais fácil.');}});
+ await j.explora('Descubra por que cortaram a rua toda',[
+  {id:'reg',em:[1.8,1],alt:1.7,rot:'Registro',faz:async()=>{await j.narra('Um lacre só, na entrada da travessa. Fecharam a rua inteira por causa de duas contas atrasadas.');j.pista('Um lacre para todos','A empresa fechou o registro da rua, e não o das casas.');j.ef({prova:4});}},
+  {id:'alz',npc:'alzira',rot:'Dona Alzira',faz:async()=>{await j.fala('alzira','A minha conta está paga. Tenho todas numa lata de biscoito, desde 1994.');j.pista('A lata de biscoito','As contas de Dona Alzira estão pagas.');j.ef({prova:4});}}]);
+ await j.fala('otto','Já é a quinta vez neste ano. A prefeitura não pode tomar o serviço dessa empresa?');
+ await j.q('p26q11',{ok:async()=>{await j.fala('otto','Caducidade. Até o nome parece coisa velha caindo.');}});
+ await j.fala('alzira','A prefeitura comprou canos novos no ano passado. Compraram até demais.');
+ await j.q('p26q12',{});
+},
+async j=>{
+ await j.lugar('delegacia','tarde','16:30');
+ j.poe('eu',9,6.4,180);j.poe('livia',8,8.4,150);j.poe('alzira',10.4,7.6,-150);j.poe('caique',12.4,10.2,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('16:30','A defensora','Lívia chegou com a pasta aberta');
+ await j.fala('livia','A senhora não precisa pagar advogado. Eu trabalho para quem precisa. Do outro lado, também haverá alguém.');
+ await j.q('p26q8',{ok:async()=>{await j.fala('alzira','Então cada um tem o seu. Gostei.');}});
+ await j.fala('caique','O juiz pode mandar a prefeitura trocar de empresa porque outra é melhor?');
+ await j.q('p26q13',{x:async()=>{await j.fala('livia','O juiz olha se é legal. Se é a melhor ideia, quem escolhe é quem administra.');}});
+ await j.fala('livia','E o juiz precisa decidir sem medo de ser mandado embora.');
+ await j.q('p26q7',{});
+ await j.fala('alzira','Eu pedi explicação à agência do Estado. Negaram. Isso foi há quatro dias.');
+ await j.q('p26q16',{ok:async()=>{await j.fala('livia','Ainda dá tempo. Seis dias, para ser exata.');}});
+ j.pista('O recurso','Alzira ainda está no prazo de dez dias.');
+},
+async j=>{
+ await j.lugar('delegacia','tarde','17:20');
+ j.poe('eu',9,3.2,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('lucia',7.4,2.5,50);j.poe('caique',10.8,3,-140);j.poe('moacir',1.3,10,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('17:20','Enquanto a água não volta','Mesa de Otávio');
+ await j.narra('Lívia está ao telefone com a empresa. Na sala, cada um tem uma solução.');
+ await j.fala('moacir','O governador devia tomar conta da cidade logo de uma vez!');
+ await j.q('p26q2',{});
+ await j.fala('caique','Ou o Presidente assina uma medida e cria o crime de cortar água na sexta.');
+ await j.q('p26q6',{ok:async()=>{await j.fala('otavio','Ainda bem. Imagine acordar e descobrir que virou criminoso durante a noite.');}});
+ await j.fala('moacir','Vou fundar um partido. O Partido do Pão. Só daqui do bairro.');
+ await j.q('p26q3',{ok:async()=>{await j.fala('moacir','Nacional? Então vai precisar de muito forno.');}});
+ await j.fala('lucia','O meu primo deputado promete investigar tudo. E diz que ninguém pode com ele.');
+ await j.q('p26q4',{});
+ await j.q('p26q5',{x:async()=>{await j.fala('otavio','Quase ninguém pode. Mas há uma exceção, e ela é bem estreita.');}});
+ await j.fala('lucia','Eu só queria dar aula de manhã e trabalhar na biblioteca do Estado à tarde. Diziam que não podia.');
+ await j.q('p26q15',{ok:async()=>{await j.fala('lucia','Pode! E os horários não se encostam. Vou me inscrever.');}});
+ await j.fala('caique','O concurso da biblioteca é antigo. Será que ainda vale?');
+ await j.q('p26q14',{});
+},
+async j=>{
+ await j.lugar('travessa','noite','18:40',{seco:1});
+ j.poe('eu',1.8,3.6,-150);j.poe('alzira',-.4,2.4,60);j.poe('livia',-3.4,2.4,60);j.poe('moacir',4.4,3.4,-100);
+ await j.titulo('18:40','A torneira','Travessa das Flores');
+ await j.narra('Um técnico corta o lacre. Primeiro vem o ar, depois um ronco, depois a água.');
+ await j.fala('moacir','Salvou a massa! Amanhã tem pão. Hoje também, se ninguém tiver pressa.');
+ await j.humana('alzira','Dona Alzira quer reclamar por escrito, para não acontecer de novo. Ela olha o papel em branco.','O que você sugere?',[
+  {t:'Escreva a senhora mesma. Eu digo o número da lei.',ef:{conf:5,leg:2},m:'carta',d:'Dei a Dona Alzira o número da lei, e ela escreveu a reclamação.',faz:async()=>{await j.fala('alzira','Oito mil, novecentos e oitenta e sete. Parece telefone.');}},
+  {t:'Dite para Lívia, do seu jeito.',ef:{conf:5},m:'ajuda',d:'Sugeri que Dona Alzira ditasse a reclamação para Lívia.',faz:async()=>{await j.fala('alzira','Comece assim: “Prezados senhores, hoje é sexta-feira”.');}}],'alzira');
+ j.decide(j.certa('p26q9','p26q16')?'Achei no papel da empresa a data que resolvia o caso.':'Aprendi a olhar o dia da semana antes de olhar a dívida.');
+ j.fim('A água voltou na mesma noite. A reclamação está protocolada, dentro do prazo, com cópia na lata de biscoito.');
+}]};
+</script>
 <script>/* Cidade: lugares e missões. Cada missão é um caso curto, com duas questões. Pessoas e fatos inventados. */
 window.LUGARES={
 delegacia:{nome:'Delegacia',cor:'#0f4a54',m:[36,36,28,59],luz:'manha',eu:[4.6,8.6,-120],gente:[['otavio',9,.95,0,1],['iracema',15.2,.95,0,1],['jurandir',13,7.85,0,1],['naira',15.7,12.9,90],['caique',4.9,9.4,-90]]},
@@ -5942,7 +6356,12 @@ window.AULAS={
 'Word e Excel':{t:'caique',i:'O programa faz o que você marcou, e não o que você queria dizer.',p:['Sumário procura estilos de título. Capa sem cabeçalho: Primeira Página Diferente.','PROCV(o que procuro; onde; número da coluna; FALSO). SUBSTITUIR(onde; sai; entra).','Ao classificar, expanda a seleção, para a linha inteira andar junto. Transpor troca linha por coluna.'],ex:'Título em letra grande é só letra grande. Título com estilo entra no sumário.',c:['Quero trocar “Sol” por “Lua” no texto de A1. Uso…',['PROCV','SUBSTITUIR','TRANSPOR'],1,'SUBSTITUIR troca um pedaço do texto por outro.']},
 'Windows, slides e nuvem':{t:'caique',i:'Pergunte sempre: onde isso fica guardado e quem consegue ver?',p:['Delete vai para a Lixeira. Shift + Delete pula a Lixeira.','Slide mestre muda todos os que dependem dele. Classificação de Slides serve para trocar a ordem.','SaaS: uso o programa. PaaS: publico o meu. IaaS: alugo a máquina. Intranet: só os de dentro.'],ex:'A janela anônima esquece o histórico no aparelho. A rede e o site ainda podem saber.',c:['Baixei um arquivo na janela anônima e fechei. O arquivo…',['sumiu','continua no computador','foi para a nuvem'],1,'A janela só esquece o histórico. O que foi baixado fica.']},
 'Servidor de Pernambuco':{t:'iracema',i:'Para saber o nome da volta, veja de onde a pessoa está voltando.',p:['Demitida ilegalmente: reintegração. Aposentada: reversão. Em disponibilidade: aproveitamento.','30 dias para a posse, 30 para o exercício, 3 anos de estágio probatório.','Demitir é só com o Governador. Acumulação proibida: de boa-fé, escolhe um cargo; de má-fé, perde todos.'],ex:'Quem ocupava a vaga da reintegrada sai, mas não é castigo. Por isso não é demissão.',c:['O aposentado que volta ao serviço passa por…',['reintegração','reversão','aproveitamento'],1,'Reversão é a volta do aposentado.']},
-'Segurança pública e carreira em PE':{t:'iracema',i:'Em lei estadual, uma palavra decide: “poderão”, “privativo”, “último nível”.',p:['Órgãos: Polícia Civil, Militar, Bombeiros, Polícia Penal, Guardas Municipais e órgãos de trânsito.','Quem dirige a Polícia Civil é delegado do último nível. A perícia tem independência técnica e científica.','Faixa é horizontal, classe é vertical. Delegado: 3 anos de atividade jurídica ou policial, na posse.'],ex:'O município “poderá” criar guarda. Se a questão disser “deverá”, está errada.',c:['Mudar de faixa na mesma classe é progressão…',['vertical','horizontal','por titulação'],1,'Mesma classe, mesmo andar: horizontal.']}
+'Segurança pública e carreira em PE':{t:'iracema',i:'Em lei estadual, uma palavra decide: “poderão”, “privativo”, “último nível”.',p:['Órgãos: Polícia Civil, Militar, Bombeiros, Polícia Penal, Guardas Municipais e órgãos de trânsito.','Quem dirige a Polícia Civil é delegado do último nível. A perícia tem independência técnica e científica.','Faixa é horizontal, classe é vertical. Delegado: 3 anos de atividade jurídica ou policial, na posse.'],ex:'O município “poderá” criar guarda. Se a questão disser “deverá”, está errada.',c:['Mudar de faixa na mesma classe é progressão…',['vertical','horizontal','por titulação'],1,'Mesma classe, mesmo andar: horizontal.']},
+'Hediondos, racismo e contravenção':{t:'jurandir',i:'Hediondo não é o que assusta mais. É o que está na lista da lei.',p:['Hediondo: crime da lista, consumado ou tentado. Roubo com arma de fogo está nela; roubo simples, não.','Lei 7.716: raça, cor, etnia, religião e procedência nacional. Racismo é inafiançável e imprescritível.','Contravenção é infração menor: a tentativa não se pune.'],ex:'Barrar alguém num clube aberto ao público por causa da religião é crime, mesmo sem empurrão.',c:['A tentativa de contravenção…',['é punida com pena menor','não é punida','é hedionda'],1,'A lei diz que não é punível.']},
+'Proteção de crianças e jovens':{t:'iracema',i:'Diante de uma criança em risco, a primeira pergunta é: quem pode agir agora?',p:['Afastar o agressor: juiz. Sem comarca, delegado. Sem os dois, o policial. O juiz é avisado em 24 horas.','Quem sabe de violência contra criança tem o dever de avisar: Disque 100, Conselho Tutelar ou polícia.','Crimes sexuais: a ação não depende de pedido da vítima. Jovem, para o Estatuto da Juventude: 15 a 29 anos.'],ex:'A vizinha que ouviu falar também deve avisar. Ela não precisa de prova: investigar é com a polícia.',c:['Quem tem o dever de avisar?',['só a família','qualquer pessoa que saiba','só a escola'],1,'A lei fala em qualquer pessoa.']},
+'Poderes e funções da Justiça':{t:'samira',i:'Descubra primeiro de quem é o trabalho. Metade das opções cai sozinha.',p:['CPI: um terço da Casa, fato determinado, prazo certo. Investiga, mas não julga.','Medida provisória não trata de direito penal. Deputado só é preso em flagrante de crime inafiançável.','Defensoria: quem não pode pagar. Procurador do Estado: o Estado. AGU: a União. Juiz: vitalício após 2 anos.'],ex:'Quem não pode pagar processa o Estado: de um lado, a Defensoria; do outro, o Procurador do Estado.',c:['Quem representa a União na Justiça?',['a Defensoria','a AGU','o Ministério Público'],1,'AGU é a advocacia da União.']},
+'Serviços públicos e contratos':{t:'otavio',i:'O serviço pode ser feito por empresa, mas continua sendo público.',p:['Concessão: empresa ou consórcio, com prazo. Permissão: também pessoa física, a título precário. As duas com licitação.','Caducidade: a empresa falhou. Encampação: interesse público, com lei e indenização antes.','Corte por falta de pagamento: com aviso e sem começar na sexta. Contrato: até 25%; acréscimo em reforma, até 50%.'],ex:'Cortaram a água na sexta-feira. Mesmo com dívida e aviso, o dia estava errado.',c:['A empresa descumpriu o contrato. A concessão acaba por…',['encampação','caducidade','reversão'],1,'Culpa da empresa: caducidade.']},
+'Agentes públicos e controle':{t:'otavio',i:'O juiz pergunta se é legal. Quem administra pergunta também se é conveniente.',p:['Judiciário anula ato ilegal, mas não revoga por conveniência. O controle externo é do Congresso, com o TCU.','Concurso: até 2 anos, com uma prorrogação igual. Professor pode somar outro cargo qualquer, se os horários couberem.','Recurso administrativo em Pernambuco: 10 dias da ciência, em regra.'],ex:'O concurso valia um ano. Prorrogado, vale mais um, e só.',c:['O juiz achou o ato legal, mas inconveniente. Ele…',['revoga','não pode revogar','anula'],1,'Conveniência é escolha da Administração.']}
 };
 </script>
 <script>/* Sons feitos por código (Web Audio). Nenhum arquivo externo. */
@@ -6603,10 +7022,10 @@ function telaCria(i,muda){const n=muda?{i,nome:S.nome,pron:S.pron,ap:limpaAp(S.a
  tela(`<h1>${muda?'Mudar o visual':'Quem é você?'}</h1><label class="campo">Seu nome<input id="nome" maxlength="18" autocomplete="off" placeholder="Como vão te chamar" value="${esc(n.nome)}"></label><fieldset><legend>Pronome</legend><div class="sw">${['ela','ele','elu'].map((p,j)=>`<button type="button" class="txt" data-p="${j}" aria-pressed="${j===n.pron}">${p}</button>`).join('')}</div></fieldset>${sw('roupa','Roupa')}<p class="nota">A roupa é só visual. Na história, você é da Polícia Civil, que investiga e trabalha sem farda. Quem usa farda e faz a ronda na rua é a Polícia Militar.</p>${sw('pele','Pele')}${sw('cab','Cabelo')}${sw('corCab','Cor do cabelo')}${sw('camisa','Camisa')}${sw('calca','Calça')}${sw('oculos','Óculos')}<div class="pe"><button type="button" class="ok" id="vai">${muda?'Salvar':'Começar'}</button><button type="button" class="ok sec" id="vol">Voltar</button></div>`,'cria');
  $$('[data-k]',TL).forEach(b=>b.onclick=()=>{n.ap[b.dataset.k]=b.dataset.v;$$(`[data-k=${b.dataset.k}]`,TL).forEach(x=>x.setAttribute('aria-pressed',x===b));refaz();});$$('[data-p]',TL).forEach(b=>b.onclick=()=>{n.pron=+b.dataset.p;refaz();$$('[data-p]',TL).forEach(x=>x.setAttribute('aria-pressed',x===b));});
  $('#vol').onclick=()=>{W3.olha(.86);W3.desloca(0,0);if(muda){fundo();telaPlantoes();}else telaInicio();};$('#vai').onclick=()=>{n.nome=$('#nome').value.trim().slice(0,18);if(!n.nome){$('#nome').focus();$('#nome').placeholder='Escreva um nome para começar';return;}if(muda)Object.assign(S,n);else S={...n,prim:{},quadro:{},diarios:{},feitos:{},marcas:{},cks:{}};grava();W3.olha(.86);W3.desloca(0,0);if(muda)fundo();telaPlantoes();};}
-const ROSTO=[,'caique','zuleide','naira','davi','gilson','celeste','marina','dalva','correg','caio','samira','iracema','zuleide','livia','moacir','caique','iara','nestor','celeste','lucia','valdemar','luzia','nestor','nilza'];
+const ROSTO=[,'caique','zuleide','naira','davi','gilson','celeste','marina','dalva','correg','caio','samira','iracema','zuleide','livia','moacir','caique','iara','nestor','celeste','lucia','valdemar','luzia','nestor','nilza','tereza','alzira'];
 function telaPlantoes(){run=null;barra();fecha();document.body.classList.remove('jogando');if(W3.nome!=='delegacia'||!W3.atores.jurandir)fundo();const due=vencidos().length,prontos=PLANTOES.filter(Boolean),prox=(prontos.find(p=>S.cks[p.n])||prontos.find(p=>!S.feitos[p.n])||prontos[prontos.length-1]).n;
  const feitos=prontos.filter(p=>S.feitos[p.n]).length,px=PLANTOES[prox],ck0=S.cks[prox],tudo=feitos===prontos.length&&!ck0,fala=ck0?(px.extra?'O plantão extra':'O '+px.n+'º plantão')+' ficou no meio. A cadeira ainda está quente.':tudo?'Você fechou todos os plantões. Que tal uma prova com relógio?':due?'Antes do próximo plantão, dê uma olhada no quadro. Tem caso voltando.':feitos?'Bom te ver de novo. O próximo caso já está na mesa.':'Seja bem-{vindo|vinda|vinde}. Comece pelo primeiro plantão. Eu fico por perto.';
- tela(`<div class="recebe"><img src="${ret('iracema')}" alt=""><div><h1>Olá, ${esc(S.nome)}</h1><p class="diz"><b>Iracema:</b> ${tx(fala)}</p><div class="prog" role="img" aria-label="${feitos} de ${prontos.length} plantões concluídos">${prontos.map(p=>`<i class="${S.feitos[p.n]?'f':p.n===prox?'a':''}"></i>`).join('')}</div><small>${feitos} de ${prontos.length} plantões concluídos</small></div></div>${tudo?'':`<button type="button" class="chama vez" data-a="${ck0?'cont':'novo'}" data-n="${prox}"><b>${ck0?'Continuar':feitos?'Próximo plantão':'Começar'}: ${px.extra?'extra E'+(prox-12):'plantão '+prox}</b><span>${esc(px.nome)}</span></button>`}${due?`<button type="button" class="chama" data-a="quadro"><b>${due} ${due===1?'caso voltou':'casos voltaram'} ao quadro</b><span>Revise antes do próximo plantão.</span></button>`:''}<button type="button" class="chama ctb" data-a="cidade"><b>Missões na cidade</b><span>${nMis()} de ${MISSOES.length} casos fechados. Ande pelo bairro, ajude alguém e atenda o rádio.</span></button>${chamaTutor()}<button type="button" class="chama ctb" data-a="contas"><b>Contas passo a passo</b><span>${Object.keys(S.contas||{}).length} de ${Object.keys(CONTAS).length} feitas. Lógica, Estatística e Contabilidade, do zero.</span></button><div class="pls">${prontos.map(p=>{const tt=p.n===13?'<h2 class="ext">Plantões extras</h2><p class="nota">Histórias soltas, com Português, Estatística, Raciocínio Lógico, lei penal no tempo, Contabilidade, Informática, Legislação Estadual, Administrativo e Constitucional. Não mudam o final da história principal.</p>':'', ck=S.cks[p.n],d=S.diarios[p.n],ok=S.feitos[p.n],nt=d?p.questoes.filter(i=>d.prim[i]===QUESTOES[i].g).length:0;return tt+`<details class="p1"${p.n===prox?' open':''}><summary><b>${p.extra?'E'+(p.n-12):p.n}</b><img src="${ret(ROSTO[p.n])}" alt=""><span>${esc(p.nome)}<small>${d?nt+' de '+p.questoes.length+' na primeira resposta'+(ok?'':' (só questões)'):ok?'Já jogado':ck?'Continue de onde parou':'Novo'}</small></span>${ok?'<em>Concluído</em>':ck?'<em class="and">Em andamento</em>':''}</summary><p>${esc(p.resumo)}</p>${p.aviso?`<p class="nota">Aviso de tema: ${esc(p.aviso)}</p>`:''}<div class="pe">${ck?`<button type="button" class="ok" data-a="cont" data-n="${p.n}">Continuar de onde parei</button>`:''}<button type="button" class="ok${ck?' sec':''}" data-a="novo" data-n="${p.n}">${ck?'Recomeçar':ok?'Jogar de novo':'Começar o plantão'}</button><button type="button" class="ok sec" data-a="dir" data-n="${p.n}">Ir direto para as questões</button>${d?`<button type="button" class="ok sec" data-a="dia" data-n="${p.n}">Ler o diário</button>`:''}</div></details>`;}).join('')}</div><p class="nota">A história segue a ordem dos números, mas você pode abrir qualquer plantão. ${S.finais?'Finais que você já viu: '+Object.keys(S.finais).map(k=>FINAIS[k].n).join(', ')+'. Há quatro.':'A história tem quatro finais.'}</p><div class="pe"><button type="button" class="ok sec" data-a="vis">Mudar o visual</button><button type="button" class="ok sec" data-a="ini">Trocar de jogo</button><button type="button" class="ok sec" data-a="apaga">Apagar este jogo</button></div>`);doca('ini');
+ tela(`<div class="recebe"><img src="${ret('iracema')}" alt=""><div><h1>Olá, ${esc(S.nome)}</h1><p class="diz"><b>Iracema:</b> ${tx(fala)}</p><div class="prog" role="img" aria-label="${feitos} de ${prontos.length} plantões concluídos">${prontos.map(p=>`<i class="${S.feitos[p.n]?'f':p.n===prox?'a':''}"></i>`).join('')}</div><small>${feitos} de ${prontos.length} plantões concluídos</small></div></div>${tudo?'':`<button type="button" class="chama vez" data-a="${ck0?'cont':'novo'}" data-n="${prox}"><b>${ck0?'Continuar':feitos?'Próximo plantão':'Começar'}: ${px.extra?'extra E'+(prox-12):'plantão '+prox}</b><span>${esc(px.nome)}</span></button>`}${due?`<button type="button" class="chama" data-a="quadro"><b>${due} ${due===1?'caso voltou':'casos voltaram'} ao quadro</b><span>Revise antes do próximo plantão.</span></button>`:''}<button type="button" class="chama ctb" data-a="cidade"><b>Missões na cidade</b><span>${nMis()} de ${MISSOES.length} casos fechados. Ande pelo bairro, ajude alguém e atenda o rádio.</span></button>${chamaTutor()}<button type="button" class="chama ctb" data-a="contas"><b>Contas passo a passo</b><span>${Object.keys(S.contas||{}).length} de ${Object.keys(CONTAS).length} feitas. Lógica, Estatística e Contabilidade, do zero.</span></button><div class="pls">${prontos.map(p=>{const tt=p.n===13?'<h2 class="ext">Plantões extras</h2><p class="nota">Histórias soltas, com Português, Estatística, Raciocínio Lógico, Penal e Processo Penal, Contabilidade, Informática, Legislação Estadual, Administrativo e Constitucional. Não mudam o final da história principal.</p>':'', ck=S.cks[p.n],d=S.diarios[p.n],ok=S.feitos[p.n],nt=d?p.questoes.filter(i=>d.prim[i]===QUESTOES[i].g).length:0;return tt+`<details class="p1"${p.n===prox?' open':''}><summary><b>${p.extra?'E'+(p.n-12):p.n}</b><img src="${ret(ROSTO[p.n])}" alt=""><span>${esc(p.nome)}<small>${d?nt+' de '+p.questoes.length+' na primeira resposta'+(ok?'':' (só questões)'):ok?'Já jogado':ck?'Continue de onde parou':'Novo'}</small></span>${ok?'<em>Concluído</em>':ck?'<em class="and">Em andamento</em>':''}</summary><p>${esc(p.resumo)}</p>${p.aviso?`<p class="nota">Aviso de tema: ${esc(p.aviso)}</p>`:''}<div class="pe">${ck?`<button type="button" class="ok" data-a="cont" data-n="${p.n}">Continuar de onde parei</button>`:''}<button type="button" class="ok${ck?' sec':''}" data-a="novo" data-n="${p.n}">${ck?'Recomeçar':ok?'Jogar de novo':'Começar o plantão'}</button><button type="button" class="ok sec" data-a="dir" data-n="${p.n}">Ir direto para as questões</button>${d?`<button type="button" class="ok sec" data-a="dia" data-n="${p.n}">Ler o diário</button>`:''}</div></details>`;}).join('')}</div><p class="nota">A história segue a ordem dos números, mas você pode abrir qualquer plantão. ${S.finais?'Finais que você já viu: '+Object.keys(S.finais).map(k=>FINAIS[k].n).join(', ')+'. Há quatro.':'A história tem quatro finais.'}</p><div class="pe"><button type="button" class="ok sec" data-a="vis">Mudar o visual</button><button type="button" class="ok sec" data-a="ini">Trocar de jogo</button><button type="button" class="ok sec" data-a="apaga">Apagar este jogo</button></div>`);doca('ini');
  const vai=r=>{SOM.ini();W3.desloca(0,0);some();pronta(r);};const A={cidade:()=>telaCidade(),contas:()=>telaContas(),treino:()=>telaTreino(),prova:()=>telaProva(),painel:()=>telaPainel(),cont:n=>vai(S.cks[n]),novo:n=>vai(novoRun(n)),dir:n=>vai(novoRun(n,true)),dia:n=>diario(S.diarios[n]),quadro:()=>telaQuadro().then(telaPlantoes),ini:telaInicio,vis:()=>{fundo();telaCria(S.i,true);},apaga:(n,b)=>{if(b.dataset.c){D.slots[S.i]=null;S=null;grava();telaInicio();}else{b.dataset.c=1;b.textContent='Toque de novo para apagar tudo';}}};
  $$('[data-a]',TL).forEach(b=>b.onclick=()=>A[b.dataset.a](+b.dataset.n,b));ligaTutor(telaPlantoes);}
 const vencidos=()=>Object.entries(S.quadro).filter(([i,c])=>QUESTOES[i]&&c.niv<3&&c.venc<=dia()).map(x=>x[0]);
@@ -6617,7 +7036,7 @@ async function contaSolta(id){const Q=QUESTOES[id];if(!await aula(id,h=>{tela(h)
  let sel=-1;tela(`<div class="folha">${htmlQ(Q,[],{titulo:'Agora, como na prova'})}<div class="pe"><button type="button" class="ok" id="resp" disabled>Responder</button></div></div>`);$$('.op',TL).forEach(b=>b.onclick=()=>{sel=+b.dataset.i;$$('.op',TL).forEach(x=>x.setAttribute('aria-checked',x===b));$('#resp').disabled=false;});
  $('#resp').onclick=()=>{const ok=anota(id,sel);grava();SOM.ef(ok?'certo':'erro');tela(`<div class="folha">${explica(Q,sel,true)}${ok?'':'<p class="nota">Ela foi para os Casos em Aberto e volta amanhã.</p>'}<div class="pe"><button type="button" class="ok" id="vol">Voltar às contas</button></div></div>`);$('#vol').onclick=telaContas;};}
 /* ---------- revisão: treino, prova e painel ---------- */
-const CHR='plantao24h-reais',ASS=['','Lei processual e direitos do preso','Inquérito policial','Provas e perícia','Crimes contra o patrimônio','Flagrante','Casa, buscas e prova ilícita','Violência doméstica','Teoria do crime e legítima defesa','Crimes contra a Administração','Crime organizado e drogas','Prisões cautelares e fiança','ECA, armas, trânsito e Juizado','Português','Lei penal no tempo e no espaço','Contabilidade','Informática','Direito Administrativo','Organização do Estado e Constituição','Verbos, concordância e escrita','Amostragem','Argumentos e quantificadores','Livros, contas e lançamentos','Word e Excel','Servidor de Pernambuco'],MATS=['Português','Direito Constitucional','Direito Penal','Processo Penal','Legislação Especial','Legislação Estadual','Raciocínio Lógico','Estatística','Contabilidade','Informática','Direito Administrativo'];
+const CHR='plantao24h-reais',ASS=['','Lei processual e direitos do preso','Inquérito policial','Provas e perícia','Crimes contra o patrimônio','Flagrante','Casa, buscas e prova ilícita','Violência doméstica','Teoria do crime e legítima defesa','Crimes contra a Administração','Crime organizado e drogas','Prisões cautelares e fiança','ECA, armas, trânsito e Juizado','Português','Lei penal no tempo e no espaço','Contabilidade','Informática','Direito Administrativo','Organização do Estado e Constituição','Verbos, concordância e escrita','Amostragem','Argumentos e quantificadores','Livros, contas e lançamentos','Word e Excel','Servidor de Pernambuco','Hediondos, racismo e contravenção','Serviços públicos e contratos'],MATS=['Português','Direito Constitucional','Direito Penal','Processo Penal','Legislação Especial','Legislação Estadual','Raciocínio Lógico','Estatística','Contabilidade','Informática','Direito Administrativo'];
 const plDe=i=>i[0]==='m'?0:QUESTOES[i].selo==='real'?QUESTOES[i].pl:+i.slice(1).split(/[qm]/)[0],assDe=i=>{const q=QUESTOES[i];return q.ass?q.ass:q.conta?q.mat:q.mural||q.mat==='Legislação Estadual'?'Legislação de Pernambuco':ASS[plDe(i)];};
 const nReais=()=>Object.keys(QUESTOES).filter(i=>QUESTOES[i].selo==='real').length;
 function poeReais(d){if(!d||d.app!=='plantao24h-reais'||!d.q||typeof d.q!=='object')return 0;const s=x=>typeof x==='string',L=Object.entries(d.q).filter(([i,q])=>/^r_\w+$/.test(i)&&q&&s(q.e)&&s(q.prova)&&s(q.tema)&&s(q.ass)&&s(q.f)&&MATS.includes(q.mat)&&Array.isArray(q.o)&&q.o.length===5&&q.o.every(s)&&Array.isArray(q.p)&&q.p.length===5&&q.p.every(s)&&Number.isInteger(q.g)&&q.g>=0&&q.g<5);
@@ -6687,7 +7106,7 @@ function telaMapa(){const onde=id=>{for(const s of W3.SALAS)if(id.x>=s.b[0]&&id.
 {const mm=$('#mini'),c=mm.querySelector('canvas'),x=c.getContext('2d'),K=c.width/24;mm.onclick=()=>$('#bmapa').click();
 setInterval(()=>{const v=W3.nome==='delegacia'&&TL.hidden&&ui.hidden&&document.body.classList.contains('anda')&&document.body.classList.contains('jogando');mm.hidden=!v;if(!v||!W3.atores.eu)return;x.fillStyle='#e9dcbd';x.fillRect(0,0,c.width,c.height);const eu=W3.onde('eu');let onde='Corredor';W3.SALAS.forEach(s=>{const b=s.b,d=eu.x>=b[0]&&eu.x<b[2]&&eu.z>=b[1]&&eu.z<b[3];if(d)onde=s.nome;x.fillStyle=s.cor;x.globalAlpha=d?1:.62;x.fillRect(b[0]*K+1.5,b[1]*K+1.5,(b[2]-b[0])*K-3,(b[3]-b[1])*K-3);});x.globalAlpha=1;const p=(q,r,f)=>{x.beginPath();x.arc(q.x*K,q.z*K,r,0,7);x.fillStyle=f;x.fill();x.lineWidth=2.5;x.strokeStyle='#fff6e0';x.stroke();};Object.keys(W3.atores).forEach(a=>a!=='eu'&&p(W3.onde(a),5,'#0b333b'));p(eu,8,'#e9b949');$('#mini b').textContent=onde;},180);}
 let passeando=false;
-const DICAS={iracema:i=>['Direito Constitucional','Legislação Estadual'].includes(QUESTOES[i].mat),otavio:i=>[2,5,11,13,15,17,19,22].includes(plDe(i)),naira:i=>[3,20].includes(plDe(i)),jurandir:i=>QUESTOES[i].mat==='Direito Penal',caique:i=>[1,12,16,21,23].includes(plDe(i))};
+const DICAS={iracema:i=>['Direito Constitucional','Legislação Estadual'].includes(QUESTOES[i].mat),otavio:i=>[2,5,11,13,15,17,19,22,26].includes(plDe(i)),naira:i=>[3,20].includes(plDe(i)),jurandir:i=>QUESTOES[i].mat==='Direito Penal',caique:i=>[1,12,16,21,23].includes(plDe(i))};
 /* ---------- cidade: lugares, missões e chamados do rádio ---------- */
 const nMis=()=>MISSOES.filter(m=>(S.missoes||{})[m.id]).length,proxMis=()=>MISSOES.find(m=>!(S.missoes||{})[m.id]);
 const FAMA=[[0,'Rosto novo no bairro'],[2,'Já chamam pelo nome'],[4,'Gente de casa'],[6,'Referência do bairro'],[9,'A rua pergunta por você'],[12,'Voz da Maré Alta'],[16,'Lenda da Maré Alta']];
