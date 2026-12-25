@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b333b"><title>Plantão 24h</title><style>:root{--noite:#0b333b;--noite2:#14555f;--papel:#fbf4e4;--papel2:#f0e4c9;--ink:#2a2420;--deb:#685c50;--lei:#a63f22;--hum:#2a5c88;--ambar:#e9b949;--ok:#2c6e49;--no:#9c3325;--lin:#d9c9a8}
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b333b"><title>Plantão 24h</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{--noite:#0b333b;--noite2:#14555f;--papel:#fbf4e4;--papel2:#f0e4c9;--ink:#2a2420;--deb:#685c50;--lei:#a63f22;--hum:#2a5c88;--ambar:#e9b949;--ok:#2c6e49;--no:#9c3325;--lin:#d9c9a8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}html,body{margin:0;height:100%;overflow:hidden;background:var(--noite);color:var(--ink);font-family:"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.45;overscroll-behavior:none}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;touch-action:manipulation}:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}h1,h2,h3,h4,p{margin:0}h1,h2,.tit h2,.diario{font-family:Georgia,"Noto Serif",serif}
 #cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}#marcas{position:fixed;inset:0;pointer-events:none;overflow:hidden}
@@ -1361,6 +1361,411 @@ nq('p15q14',CT,'O imposto que volta','','NBC TG 16 (R2), item 11',CFC+'NBCTG16(R
 ['R$ 1.800.','Esse é só o imposto, que vai para outra conta.'],
 ['R$ 9.100.','Aqui se tirou só metade do imposto: 10.000 − 900.']],
 'Imposto que volta não entra no estoque.','A palavra que decide é “recuperável”. Se não fosse, entraria no custo.','Se o imposto volta para você, ele é custo?');}
+</script>
+<script>/* Plantões extras 16 a 18: Informática, Administrativo e Constitucional. Mesmo formato de questoes13.js: a certa vem primeiro e vai para a posição g.
+ Constituição no texto em vigor em 2/10/2026 (item 21.32 do edital): as emendas 141 a 143, posteriores, não entram. */
+{const PL='https://www.planalto.gov.br/ccivil_03/',CF=PL+'constituicao/constituicao.htm',ADM=PL+'leis/l9784.htm',LIC=PL+'_ato2019-2022/2021/lei/l14133.htm',IMP=PL+'leis/l8429.htm';
+const CERT='https://cartilha.cert.br/livro/',MS='https://support.microsoft.com/pt-br/',RFC='https://www.rfc-editor.org/rfc/';
+const IN='Informática',DA='Direito Administrativo',DC='Direito Constitucional';
+const nq=(id,mat,tema,art,link,g,e,L,f,pg,dica)=>{const M=L.slice(1);M.splice(g,0,L[0]);QUESTOES[id]={mat,tema,selo:'treino',art,link,e,o:M.map(x=>x[0]),p:M.map(x=>x[1]),g,f,pg,dica};};
+
+/* ---------- 16: Informática ---------- */
+nq('p16q1',IN,'A fatura que não era fatura','CERT.br, Cartilha de Segurança para Internet',CERT,2,
+'Um servidor recebe um e-mail que imita o de um banco. A mensagem pede que ele clique em um link e informe a senha. Esse golpe é chamado de',
+[['phishing.','Vem de “pescar”: a mensagem falsa é a isca, e a senha é o peixe.'],
+['spam.','Spam é mensagem não solicitada, enviada a muita gente. Pode ser só propaganda.'],
+['backup.','Backup é cópia de segurança. É defesa, não golpe.'],
+['spyware.','Spyware é programa espião instalado no aparelho. Aqui a própria pessoa entrega a senha.'],
+['firewall.','Firewall é proteção da rede.']],
+'Mensagem falsa que pesca senha: phishing.','Todo phishing em massa parece spam, mas o que o define é o engano para roubar dados.','A palavra lembra pescaria.');
+nq('p16q2',IN,'O programa que pede resgate','CERT.br, página sobre ransomware','https://cartilha.cert.br/ransomware/',0,
+'Um programa malicioso embaralha os arquivos de um computador e cobra dinheiro para devolver o acesso. Trata-se de',
+[['ransomware.','“Ransom” quer dizer resgate. Ele prende os arquivos, em geral com criptografia, e cobra.'],
+['worm.','O worm se espalha sozinho pela rede. Cobrar resgate não é o que o define.'],
+['keylogger.','Keylogger registra as teclas digitadas, para roubar senhas.'],
+['adware.','Adware mostra propaganda.'],
+['cookie.','Cookie é um pequeno arquivo que o site grava no navegador. Não é programa malicioso.']],
+'Ransomware sequestra os arquivos. Pagar não garante a devolução. A melhor defesa é o backup.','A banca descreve um malware e dá o nome de outro. Guarde o que cada um faz.','Resgate, em inglês, é “ransom”.');
+nq('p16q3',IN,'Vírus ou worm','CERT.br, Cartilha de Segurança para Internet',CERT,4,
+'Em relação aos códigos maliciosos, o worm diferencia-se do vírus porque o worm',
+[['se espalha sozinho pela rede.','Ele envia cópias de si mesmo de um computador para outro.'],
+['só se espalha quando alguém abre o arquivo infectado.','Essa é a descrição do vírus, que precisa de um hospedeiro executado.'],
+['infecta apenas documentos de texto e planilhas.','Isso lembra o vírus de macro.'],
+['é um programa de proteção contra invasões.','Worm é código malicioso.'],
+['só funciona em computador sem internet.','É o contrário: ele aproveita a rede para se espalhar.']],
+'Vírus pega carona em um arquivo. Worm anda sozinho.','As duas primeiras ideias são verdadeiras, mas de donos trocados. É a troca mais comum do tema.','Um precisa de carona. Qual?');
+nq('p16q4',IN,'O que o backup incremental copia','CERT.br, fascículo Backup','https://cartilha.cert.br/fasciculos/backup/fasciculo-backup.pdf',1,
+'No domingo foi feito um backup completo. Na segunda e na terça, foram feitos backups incrementais. O backup de terça copiou',
+[['o que mudou desde o backup de segunda.','O incremental olha para o último backup feito, seja ele qual for.'],
+['o que mudou desde o backup de domingo.','Assim funciona o diferencial, que olha sempre para o último completo.'],
+['todos os arquivos, mudados ou não.','Isso é o backup completo.'],
+['apenas os arquivos apagados na terça.','Backup copia o que existe e mudou. Não busca os apagados.'],
+['apenas os arquivos do sistema operacional.','O tipo de backup não define esse recorte.']],
+'Incremental: desde o último backup. Diferencial: desde o último completo.','Se o enunciado tivesse só domingo e segunda, os dois copiariam o mesmo. A terça é que mostra a diferença.','O incremental dá um passo curto ou volta até o domingo?');
+nq('p16q5',IN,'O porteiro da rede','CERT.br, Cartilha de Segurança para Internet',CERT,3,
+'A ferramenta que controla o tráfego que entra na rede e sai dela, permitindo ou bloqueando conexões de acordo com regras, é o',
+[['firewall.','Funciona como um porteiro: olha a regra e decide quem passa.'],
+['antivírus.','Ele procura programas maliciosos no aparelho. Não é o porteiro da rede.'],
+['backup.','É a cópia de segurança. Ajuda depois do problema.'],
+['navegador.','É o programa que abre as páginas da internet.'],
+['certificado digital.','Ele comprova a identidade de uma pessoa ou de um site.']],
+'Firewall: porteiro da rede. Antivírus: médico do aparelho.','Um não substitui o outro. Opção que diz “o firewall dispensa o antivírus” está errada.','Quem fica na porta?');
+nq('p16q6',IN,'Quem envia o e-mail','RFC 5321 (SMTP) e RFC 9051 (IMAP)',RFC+'rfc5321.txt',1,
+'Os protocolos usados, respectivamente, para enviar e-mail e para ler as mensagens mantendo-as sincronizadas no servidor são',
+[['SMTP e IMAP.','SMTP envia. IMAP lê e deixa tudo igual em todos os aparelhos.'],
+['IMAP e SMTP.','São os dois certos, na ordem trocada.'],
+['POP3 e SMTP.','O POP3 recebe, não envia. E o SMTP não serve para ler.'],
+['SMTP e HTTP.','A primeira parte está certa. O HTTP é das páginas da internet.'],
+['FTP e POP3.','FTP transfere arquivos. O POP3 costuma baixar a mensagem para um aparelho.']],
+'SMTP: sai a mensagem. IMAP: igual em todos os aparelhos. POP3: puxa para um aparelho.','“Respectivamente” pede a ordem. A dupla invertida é a isca.','S de SMTP, S de saída.');
+nq('p16q7',IN,'A cópia que ninguém vê','RFC 5322; Ajuda do Gmail','https://support.google.com/mail/answer/2819488?hl=pt-BR',4,
+'Uma escrivã precisa mandar o mesmo e-mail a vinte testemunhas sem que uma veja o endereço da outra. Ela deve pôr os endereços no campo',
+[['Cco.','Cópia oculta: quem está ali recebe, mas não aparece para os outros.'],
+['Cc.','Cópia comum: todos veem todos.'],
+['Para.','É o campo dos destinatários principais, que todos veem.'],
+['Assunto.','Esse campo é para o tema da mensagem.'],
+['Responder a todos.','Não é um campo de endereço. É um comando de resposta.']],
+'O segundo “c” de Cco é o da palavra oculta: cópia oculta.','Cc e Cco diferem por uma letra. Leia devagar.','Qual deles tem um “o” de oculto?');
+nq('p16q8',IN,'Buscar em um site só','Ajuda da Pesquisa Google','https://support.google.com/websearch/answer/2466433?hl=pt-BR',0,
+'Para que o Google mostre apenas páginas do site do governo de Pernambuco que falem de edital, a busca correta é',
+[['edital site:pe.gov.br','O operador “site:” limita a busca àquele endereço, sem espaço depois dos dois-pontos.'],
+['edital -pe.gov.br','O sinal de menos retira resultados. Faria o contrário.'],
+['"edital pe.gov.br"','As aspas procuram essa frase exata, não o site.'],
+['edital filetype:pe.gov.br','“filetype:” é para tipo de arquivo, como pdf.'],
+['edital @pe.gov.br','O sinal de arroba não limita a busca a um site.']],
+'site: limita o lugar. filetype: limita o tipo. Aspas: frase exata. Menos: tira.','A banca troca “site:” por “filetype:”. Um é endereço, o outro é tipo de arquivo.','Você quer limitar o site ou o tipo de arquivo?');
+nq('p16q9',IN,'Deep web e dark web','CERT.br, Cartilha de Segurança para Internet',CERT,3,
+'A respeito da deep web e da dark web, é correto afirmar que',
+[['a deep web inclui páginas comuns, como a do seu e-mail.','Tudo o que exige senha ou não é catalogado pelos buscadores está nela. Você a usa todo dia.'],
+['a deep web é formada apenas por páginas de crimes.','A maior parte é comum: e-mail, banco, sistemas internos.'],
+['a deep web e a dark web são a mesma coisa.','A dark web é uma parte pequena da deep web.'],
+['a dark web é acessada por qualquer navegador comum, sem ajuste.','Em regra, ela pede programa próprio, como o Tor.'],
+['a dark web aparece nas buscas comuns do Google.','Ela não é catalogada pelos buscadores comuns.']],
+'Deep web: o que o buscador não mostra. Dark web: um pedaço dela, com acesso por programa próprio.','O nome assusta e leva a marcar “só crimes”.','Sua caixa de e-mail aparece no Google?');
+nq('p16q10',IN,'Arrastar para o pendrive','Microsoft, ajuda do Windows',MS+'windows',2,
+'No Windows, com a configuração padrão, um usuário arrasta com o botão esquerdo do mouse um arquivo do disco C: para um pendrive. O resultado é que o arquivo',
+[['é copiado, e o original continua no disco C:.','Entre unidades diferentes, arrastar copia.'],
+['é movido, e some do disco C:.','Isso acontece quando se arrasta entre pastas da mesma unidade.'],
+['vira um atalho no pendrive.','Para criar atalho, há outro comando ou a tecla Alt ao arrastar.'],
+['vai para a Lixeira.','Só iria se fosse arrastado para a Lixeira ou excluído.'],
+['é compactado antes de ser gravado.','Arrastar não compacta.']],
+'Mesma unidade: move. Unidade diferente: copia.','A banca fala só em “arrastar”. Procure o destino: é a mesma unidade ou outra?','Pendrive e disco C: são a mesma casa?');
+nq('p16q11',IN,'Só uma página deitada','Microsoft, Usar quebras de seção no Word',MS+'word/use-section-breaks-to-change-the-layout-or-formatting-in-one-section-of-your-word-document',1,
+'Um relatório no Word tem dez páginas em pé. Para que só a página 5, com uma tabela larga, fique deitada, o recurso adequado é inserir',
+[['quebras de seção antes e depois dela e mudar a orientação dessa seção.','Cada seção pode ter orientação, margens e colunas próprias.'],
+['quebras de página antes e depois dela e mudar a orientação do documento.','A quebra de página não cria seção. A mudança pegaria o documento todo.'],
+['um cabeçalho diferente nessa página.','O cabeçalho muda o texto do alto, não a orientação.'],
+['duas colunas nessa página.','Colunas dividem o texto, mas a folha continua em pé.'],
+['um estilo de título na tabela.','Estilo muda a aparência do texto, não a orientação da folha.']],
+'Só um pedaço diferente? Quebra de seção.','Quebra de página só manda o texto para a folha seguinte. Quebra de seção permite outra formatação.','A folha 5 precisa de regras só dela.');
+nq('p16q12',IN,'Quem mudou o quê no texto','Microsoft, Controlar alterações no Word',MS+'word',3,
+'Três pessoas vão revisar o mesmo relatório no Word. Para que fique visível o que cada uma incluiu ou retirou, e para que se possa aceitar ou rejeitar, deve-se ativar',
+[['Controlar Alterações, na guia Revisão.','Ele marca inclusões e exclusões, com autor, e permite aceitar ou rejeitar.'],
+['Localizar e Substituir, na guia Página Inicial.','Ele troca palavras, mas não registra quem mudou.'],
+['Correção Automática, nas opções do programa.','Ela conserta erros ao digitar. Não mostra autoria.'],
+['Quebra de Seção, na guia Layout.','Ela separa partes com formatação própria.'],
+['Mala Direta, na guia Correspondências.','Ela gera cartas iguais para várias pessoas.']],
+'Controlar Alterações: mostra, aceita e rejeita. Fica em Revisão.','Todas as opções existem no Word. A pergunta é qual delas guarda quem mudou.','Em qual guia você revisa um texto?');
+nq('p16q13',IN,'O cifrão que segura','Microsoft, referências relativas, absolutas e mistas',MS+'excel/switch-between-relative-absolute-and-mixed-references',0,
+'No Excel, a célula C2 contém a fórmula =A2*$B$1. Ao copiar essa fórmula para a célula C4, o resultado será a fórmula',
+[['=A4*$B$1','Desceu duas linhas: A2 virou A4. O cifrão segurou o B1.'],
+['=A2*$B$1','A parte sem cifrão acompanha a mudança. Não fica parada.'],
+['=A4*$B$3','O cifrão antes do 1 trava a linha. O B1 não desce.'],
+['=C4*$B$1','A coluna não mudou: foi de C para C. O A continua A.'],
+['=A3*$B$1','De C2 para C4 são duas linhas, não uma.']],
+'Sem cifrão, anda junto. Com cifrão, fica preso.','Conte quantas linhas a fórmula desceu e mexa só no que não tem cifrão.','De 2 para 4, quantas linhas?');
+nq('p16q14',IN,'A média e a célula vazia','Microsoft, função MÉDIA',MS+'excel/functions/average-function',4,
+'No Excel, A1 contém 10, A2 está vazia e A3 contém 20. A fórmula =MÉDIA(A1:A3) retorna',
+[['15.','A célula vazia não entra na conta: 10 + 20 = 30, e 30 ÷ 2 = 15.'],
+['10.','Aqui se dividiu por 3: 30 ÷ 3 = 10. Seria assim se A2 tivesse o número zero.'],
+['30.','Essa é a soma.'],
+['20.','Esse é o maior valor.'],
+['uma mensagem de erro.','A célula vazia não causa erro. Ela só é ignorada.']],
+'Vazia não conta na média. Zero digitado conta.','Vazio e zero parecem iguais, mas para a média não são.','Quantos números existem de verdade ali?');
+nq('p16q15',IN,'O efeito é do slide ou do texto?','Microsoft, ajuda do PowerPoint',MS+'powerpoint',2,
+'No PowerPoint, o efeito aplicado à passagem de um slide para o seguinte e o efeito aplicado a um texto dentro do slide são chamados, respectivamente, de',
+[['transição e animação.','Transição é entre slides. Animação é no que está dentro do slide.'],
+['animação e transição.','São os nomes certos, na ordem trocada.'],
+['layout e tema.','Layout é a posição das caixas. Tema é o conjunto de cores e fontes.'],
+['transição e layout.','A primeira está certa. Layout não é efeito.'],
+['slide mestre e animação.','O slide mestre é o molde dos outros slides.']],
+'Transição: de um slide para outro. Animação: do objeto.','A banca inverte a dupla e confia na pressa.','Trânsito é ir de um lugar para outro.');
+nq('p16q16',IN,'Segredo para uma pessoa só','ITI, ICP-Brasil; NIST, conceitos de chave pública','https://repositorio.iti.gov.br/resolucoes/Resolucao179_DOC-ICP-04_compilada.htm',1,
+'Na criptografia assimétrica, para mandar uma mensagem que só Naira consiga ler, o remetente deve cifrá-la com',
+[['a chave pública de Naira.','É como fechar com o cadeado dela, que todos podem usar. Só a chave privada dela abre.'],
+['a chave privada de Naira.','Essa só ela tem. Se alguém mais tiver, acabou o segredo.'],
+['a chave privada do remetente.','Isso é usado na assinatura digital, para provar quem enviou.'],
+['a chave pública do remetente.','Quem abriria seria o remetente, não Naira.'],
+['uma chave única, combinada entre os dois.','Isso é a criptografia simétrica, de uma chave só.']],
+'Segredo: chave pública de quem recebe. Assinatura: chave privada de quem envia.','A banca troca segredo por assinatura. Pergunte sempre: quero esconder ou quero provar?','Só Naira deve abrir. Qual chave só ela tem? A outra do par fecha.');
+
+/* ---------- 17: Administrativo ---------- */
+nq('p17q1',DA,'Quem faz e o que faz','Doutrina; CF, art. 37',CF,1,
+'A expressão “administração pública”, em sentido subjetivo, também chamado formal ou orgânico, refere-se',
+[['aos órgãos, às entidades e aos agentes que exercem a função administrativa.','Subjetivo lembra sujeito: é quem faz.'],
+['à atividade administrativa em si, como a polícia administrativa e o serviço público.','Esse é o sentido objetivo, ou material: o que se faz.'],
+['apenas ao Poder Executivo federal.','Todos os Poderes e todos os entes têm função administrativa.'],
+['ao povo que usa os serviços públicos.','O usuário recebe o serviço. Não é a administração.'],
+['à função de fazer as leis.','Essa é a função legislativa.']],
+'Subjetivo, formal, orgânico: QUEM. Objetivo, material, funcional: O QUÊ.','São três nomes para cada lado. A banca troca só um deles.','Subjetivo vem de sujeito.');
+nq('p17q2',DA,'Corrigir o próprio erro','Súmula 473 do STF; Lei 9.784/1999, art. 53',ADM,3,
+'O poder que a administração tem de anular os próprios atos ilegais, sem precisar pedir ao juiz, decorre do princípio da',
+[['autotutela.','Ela cuida dos próprios atos: anula os ilegais e pode revogar os inconvenientes.'],
+['publicidade.','É o dever de dar transparência aos atos.'],
+['inércia.','Inércia é do juiz, que em regra espera ser chamado. A administração pode agir sozinha.'],
+['tutela.','Tutela é o controle da administração direta sobre as entidades que ela criou.'],
+['continuidade.','É a ideia de que o serviço público não deve parar.']],
+'Autotutela: corrige a si mesma. Tutela: fiscaliza a entidade que criou.','Tutela e autotutela diferem por quatro letras. “Auto” quer dizer “a si mesmo”.','Quem corrige a si mesmo faz auto...');
+nq('p17q3',DA,'A placa com o nome do chefe','CF, art. 37, caput e § 1º',CF,0,
+'Depois de uma reforma, uma placa traz o nome e a foto do chefe do órgão, com elogios ao trabalho dele. A placa contraria principalmente o princípio da',
+[['impessoalidade.','A obra é do poder público, não da pessoa. A Constituição proíbe nome e imagem que façam promoção pessoal.'],
+['publicidade.','Divulgar a obra é permitido, com fim educativo ou informativo. O problema é a promoção pessoal.'],
+['eficiência.','Eficiência é fazer bem, com bom resultado. A placa não trata disso.'],
+['continuidade.','É sobre o serviço não parar.'],
+['autotutela.','É sobre a administração corrigir os próprios atos.']],
+'Publicidade informa. Promoção pessoal fere a impessoalidade.','A palavra “placa” puxa para publicidade. Veja quem ganha com ela.','A placa fala da obra ou da pessoa?');
+nq('p17q4',DA,'Dividir por dentro ou passar para outro','Doutrina; Decreto-Lei 200/1967, art. 4º',PL+'decreto-lei/del0200.htm',4,
+'Uma secretaria estadual cria, dentro da própria estrutura, três novas diretorias para dividir o trabalho. Trata-se de',
+[['desconcentração.','A tarefa foi dividida entre órgãos da mesma pessoa jurídica. Tudo continua na mesma casa.'],
+['descentralização.','Seria passar a tarefa para outra pessoa jurídica, como uma autarquia.'],
+['delegação a particular.','Nenhuma empresa recebeu o serviço.'],
+['privatização.','Nada foi vendido.'],
+['avocação.','Avocar é o chefe puxar para si, por um tempo, a tarefa do subordinado.']],
+'Desconcentração: cria órgão na mesma casa. Descentralização: outra casa, outra pessoa jurídica.','Os nomes são quase iguais. Guarde: descOncentração, Órgão; descEntralização, Entidade.','Surgiu outra pessoa jurídica ou só mais salas?');
+nq('p17q5',DA,'Empresa pública','Lei 13.303/2016, arts. 3º e 4º',PL+'_ato2015-2018/2016/lei/l13303.htm',2,
+'A empresa pública distingue-se da sociedade de economia mista porque, na empresa pública,',
+[['o capital é todo público.','Só o poder público é dono. Na economia mista, há sócio particular, mas o controle é público.'],
+['a personalidade jurídica é de direito público.','As duas são pessoas jurídicas de direito privado.'],
+['a forma é sempre a de sociedade anônima.','Isso é da economia mista. A empresa pública pode ter outras formas.'],
+['a maioria do capital é de particulares.','Em nenhuma das duas. Na economia mista, o poder público tem o controle.'],
+['não há necessidade de concurso para contratar.','As duas fazem concurso para seus empregados.']],
+'Empresa pública: capital 100% público, qualquer forma. Economia mista: capital misturado, sempre S.A.','O nome “pública” faz pensar em direito público. As duas são de direito privado.','“Mista” quer dizer misturada. E a outra?');
+nq('p17q6',DA,'Multa na empresa contratada','Doutrina; Lei 14.133/2021, art. 156',LIC,4,
+'Uma empresa contratada para consertar viaturas atrasa a entrega, e a administração lhe aplica a multa prevista no contrato. Essa punição decorre do poder',
+[['disciplinar.','Ele pune servidores e também quem tem vínculo especial com a administração, como a contratada.'],
+['de polícia.','Esse alcança as pessoas em geral, sem vínculo especial. Exemplo: multa de trânsito.'],
+['hierárquico.','A empresa não é subordinada. Hierarquia existe dentro da mesma pessoa jurídica.'],
+['regulamentar.','É o poder de editar normas para a lei ser cumprida.'],
+['constituinte.','É o poder de fazer ou mudar a Constituição.']],
+'Tem vínculo especial? Disciplinar. É qualquer pessoa na rua? De polícia.','“Multa” faz pensar em poder de polícia. Veja quem foi multado.','A empresa tinha contrato?');
+nq('p17q7',DA,'A remoção por vingança','Lei 4.717/1965, art. 2º, parágrafo único, e',PL+'leis/l4717.htm',1,
+'Um chefe com competência para remover servidores muda um deles de cidade só para castigá-lo por uma discussão. O vício desse ato é',
+[['desvio de finalidade.','Ele podia remover, mas para atender ao serviço. Usou o poder para outro fim.'],
+['excesso de poder.','Seria assim se ele não tivesse competência ou passasse do limite dela.'],
+['falta de publicidade.','O enunciado não diz que o ato foi escondido.'],
+['incompetência.','Ele era competente para remover.'],
+['inexistência do ato.','O ato existe. Só que é ilegal e pode ser anulado.']],
+'Excesso: foi além do que podia. Desvio: podia, mas por motivo torto.','As duas são formas de abuso de poder. Pergunte: ele tinha competência?','Ele podia remover? Então o erro está no “para quê”.');
+nq('p17q8',DA,'Chamar para si','Lei 9.784/1999, arts. 11 a 15',ADM,3,
+'Segundo a Lei nº 9.784/1999, a avocação de competência é',
+[['excepcional, temporária e justificada.','O chefe puxa para si a tarefa do subordinado, por um tempo e com justificativa.'],
+['a transferência definitiva da competência ao superior.','Definitiva, não. É temporária.'],
+['a transferência de tarefa do superior para o subordinado.','Isso é delegação, que vai no sentido contrário.'],
+['possível em relação a órgão superior.','Só de baixo para cima: o superior avoca a competência do inferior.'],
+['livre, sem necessidade de justificativa.','A lei exige motivo relevante e justificado.']],
+'Avocar: o de cima puxa, por um tempo. Delegar: passa a tarefa, e pode até para quem não é subordinado.','A opção errada mais bonita diz “definitiva”.','A regra ou a exceção? Para sempre ou por um tempo?');
+nq('p17q9',DA,'As cinco peças do ato','Lei 4.717/1965, art. 2º',PL+'leis/l4717.htm',2,
+'São requisitos, ou elementos, do ato administrativo:',
+[['competência, finalidade, forma, motivo e objeto.','COM-FI-FOR-MOB: quem, para quê, como, por quê e o quê.'],
+['presunção de legitimidade, imperatividade e autoexecutoriedade.','São atributos: qualidades do ato pronto, não as peças dele.'],
+['legalidade, impessoalidade, moralidade, publicidade e eficiência.','São os princípios do art. 37 da Constituição.'],
+['competência, finalidade, imperatividade, motivo e objeto.','Quase. Imperatividade é atributo. O que falta é a forma.'],
+['anulação, revogação e convalidação.','São jeitos de desfazer ou consertar o ato.']],
+'Elementos: COM-FI-FOR-MOB. Atributos: PATI (presunção, autoexecutoriedade, tipicidade, imperatividade).','A opção com quatro certas e uma intrusa é a que mais pega.','Procure as cinco letras: C, F, F, M, O.');
+nq('p17q10',DA,'A multa que ninguém pagou','Doutrina: atributos do ato administrativo',PL+'leis/l6830.htm',0,
+'Um comerciante não pagou uma multa administrativa. Para tomar os bens dele e receber o valor à força, a administração deve',
+[['recorrer ao Poder Judiciário.','Aplicar a multa ela pode sozinha. Cobrar à força quem não paga, não.'],
+['tomar os bens diretamente, porque todo ato é autoexecutório.','Nem todo ato tem essa qualidade. A cobrança de multa é o exemplo clássico.'],
+['prender o comerciante até o pagamento.','Não há prisão por multa administrativa não paga.'],
+['revogar a multa e aplicar outra maior.','Isso não cobra nada nem tem base no caso.'],
+['desistir, porque a multa não tem valor sem o juiz.','A multa vale desde que aplicada. Só a cobrança forçada depende do juiz.']],
+'Aplicar a multa: sozinha. Cobrar à força: com o juiz.','A banca diz que a multa é o exemplo típico de autoexecutoriedade. É o exemplo típico do contrário.','São dois momentos: aplicar e cobrar.');
+nq('p17q11',DA,'Licença ou autorização','Doutrina: espécies de atos administrativos',CF,3,
+'Quem cumpre todos os requisitos legais para construir tem direito à licença. Por isso, a licença é ato',
+[['vinculado, e não pode ser negada por conveniência.','A lei já decidiu: cumpriu, recebe.'],
+['discricionário, e a administração pode negá-la quando quiser.','Essa é a ideia da autorização, que depende de conveniência.'],
+['precário, e pode ser retirada a qualquer momento.','Precária é a autorização. A licença dá mais segurança.'],
+['bilateral, porque o interessado fez o pedido.','O pedido não faz dela um contrato. O ato é só da administração.'],
+['normativo, porque vale para todas as pessoas.','Ela vale para um caso e uma pessoa.']],
+'Licença: vinculada, é direito. Autorização: discricionária, é favor que pode acabar.','Licença e autorização parecem sinônimos na conversa. Na prova, são opostas.','Cumpriu tudo. A administração ainda pode dizer “não quero”?');
+nq('p17q12',DA,'Anular ou revogar','Súmula 473 do STF; Lei 9.784/1999, art. 53',ADM,1,
+'Um ato administrativo era legal, mas deixou de ser conveniente. A administração pode',
+[['revogá-lo, com efeitos dali para a frente.','Ato legal e inconveniente se revoga. O que ele já produziu fica de pé.'],
+['anulá-lo, com efeitos desde o início.','Anulação é para ato ilegal.'],
+['revogá-lo, com efeitos desde o início.','A revogação não volta no tempo, porque o ato era legal.'],
+['pedir que o juiz o revogue por conveniência.','O juiz não decide a conveniência do ato de outro Poder. Ele controla a legalidade.'],
+['convalidá-lo, para corrigir a ilegalidade.','Convalidar conserta defeito. Aqui não há defeito.']],
+'Ilegal: anula, desde o começo. Inconveniente: revoga, dali para a frente.','São duas perguntas na mesma opção: o nome e o efeito. Confira os dois.','O ato tinha defeito ou só perdeu a utilidade?');
+nq('p17q13',DA,'A viatura bateu','CF, art. 37, § 6º; STF, Tema 940',CF,4,
+'Em serviço, um policial civil bate a viatura e destrói a porta de uma oficina. Para receber a indenização, a dona da oficina deve cobrar',
+[['do Estado, sem precisar provar a culpa do policial.','A responsabilidade do Estado é objetiva: basta mostrar a ação, o dano e a ligação entre os dois.'],
+['do Estado, desde que prove a culpa do policial.','Para a vítima, não é preciso provar culpa.'],
+['do policial, diretamente, porque era ele quem dirigia.','O STF decidiu, no Tema 940, que a ação da vítima é contra o Estado, não contra o agente.'],
+['da delegacia, porque a viatura é dela.','A delegacia é um órgão, sem personalidade própria. Quem responde é o Estado.'],
+['de ninguém, porque o policial estava em serviço.','É justamente por estar em serviço que o Estado responde.']],
+'A vítima cobra do Estado, sem provar culpa. Depois, o Estado cobra do agente, provando dolo ou culpa.','A banca mistura as duas cobranças. Culpa só importa na segunda.','São duas contas: vítima com Estado, Estado com policial.');
+nq('p17q14',DA,'Quando a vítima também errou','CF, art. 37, § 6º; Código Civil, art. 945',PL+'leis/2002/l10406compilada.htm',0,
+'Em um acidente com veículo oficial, ficou provado que a vítima também contribuiu para a batida. Nesse caso, a indenização devida pelo Estado',
+[['diminui, conforme a participação da vítima.','Culpa concorrente divide a conta.'],
+['desaparece por completo.','Isso ocorre quando a culpa é só da vítima, a culpa exclusiva.'],
+['continua integral, porque o Estado sempre responde por tudo.','O Brasil adota o risco administrativo, que aceita defesa. Não é o risco integral.'],
+['passa a ser paga pelo agente público.','A culpa da vítima não muda quem responde.'],
+['depende de lei específica para cada acidente.','Não há essa exigência.']],
+'Culpa concorrente diminui. Culpa exclusiva da vítima afasta.','Uma palavra decide: concorrente ou exclusiva.','A vítima errou sozinha ou junto?');
+nq('p17q15',DA,'Descuido é improbidade?','Lei 8.429/1992, art. 1º, §§ 1º a 3º',IMP,2,
+'Por descuido, sem intenção, um servidor deixa vencer um lote de material e causa prejuízo ao Estado. Segundo a Lei de Improbidade em vigor, ele',
+[['não comete improbidade, porque a lei exige dolo.','Desde 2021, os três tipos de improbidade pedem intenção. Ele ainda pode responder por outras vias.'],
+['comete improbidade culposa por prejuízo ao erário.','A forma culposa acabou com a Lei 14.230/2021.'],
+['comete improbidade, porque todo prejuízo ao erário é ímprobo.','Sem dolo, não há improbidade.'],
+['comete improbidade apenas se ocupar cargo efetivo.','O tipo de cargo não substitui a intenção.'],
+['não responde de nenhuma forma pelo prejuízo.','Pode haver processo disciplinar e dever de ressarcir.']],
+'Improbidade só com dolo. Descuido pode dar outra consequência, mas não essa.','Material antigo ainda fala em improbidade culposa. Caiu em 2021.','Ele quis causar o prejuízo?');
+nq('p17q16',DA,'Dispensa ou inexigibilidade','Lei 14.133/2021, arts. 74 e 75',LIC,3,
+'Uma peça de um equipamento da perícia é vendida por um único fornecedor em todo o país, o que torna impossível a competição. A contratação direta, nesse caso, é por',
+[['inexigibilidade de licitação.','Não há como competir: só existe um. A lei chama isso de inviabilidade de competição.'],
+['dispensa de licitação.','Na dispensa, a competição é possível, mas a lei permite não fazer. Exemplo: baixo valor.'],
+['concorrência.','É uma modalidade de licitação. Precisa de vários interessados.'],
+['pregão.','Também é modalidade de licitação, para bens e serviços comuns.'],
+['leilão.','Serve para vender bens da administração, não para comprar.']],
+'Não dá para competir: inexigibilidade. Dá, mas a lei deixa não fazer: dispensa.','As duas são contratação direta. A diferença é se existe concorrente.','Existe outro vendedor?');
+
+/* ---------- 18: Constitucional ---------- */
+nq('p18q1',DC,'O que o Brasil é e o que quer fazer','CF, arts. 1º, 3º e 4º',CF,3,
+'De acordo com a Constituição Federal, constitui objetivo fundamental da República',
+[['erradicar a pobreza.','Está no art. 3º. Os objetivos começam com verbo: são tarefas.'],
+['a dignidade da pessoa humana.','É fundamento, do art. 1º: o que sustenta o Brasil.'],
+['o pluralismo político.','É fundamento, do art. 1º.'],
+['a soberania.','É fundamento, do art. 1º.'],
+['a prevalência dos direitos humanos.','Está no art. 4º, sobre as relações com outros países.']],
+'Fundamento é o que o Brasil é: SO-CI-DI-VA-PLU. Objetivo é o que ele quer fazer: verbo.','Todas as opções são bonitas e estão na Constituição. Só muda a lista.','Procure a única que começa com verbo.');
+nq('p18q2',DC,'Livre, até a lei apertar','CF, art. 5º, XIII',CF,1,
+'A Constituição garante o livre exercício de qualquer trabalho, atendidas as qualificações que a lei estabelecer. Quanto à aplicabilidade, essa norma é de eficácia',
+[['contida, pois vale já, mas pode ser restringida.','Sem lei, a profissão é livre. Vindo a lei, ela pode exigir, por exemplo, um diploma.'],
+['limitada, pois só vale depois que a lei for feita.','Se fosse limitada, ninguém poderia trabalhar até surgir a lei.'],
+['plena, pois nenhuma lei pode restringi-la.','A própria norma permite que a lei exija qualificações.'],
+['programática, pois traça apenas uma meta para o futuro.','Ela garante um direito que já se exerce.'],
+['suspensa, pois depende de decisão do STF.','Essa espécie não existe na classificação.']],
+'Contida: vale já, e a lei pode apertar. Limitada: espera a lei para funcionar.','As duas falam em lei. Pergunte o que acontece enquanto a lei não vem.','Sem lei nenhuma, a pessoa já pode trabalhar?');
+nq('p18q3',DC,'Quando não se emenda','CF, art. 60, §§ 1º, 2º e 4º',CF,4,
+'A Constituição Federal não pode ser emendada',
+[['durante intervenção federal, estado de defesa ou estado de sítio.','Em crise, não se mexe na regra do jogo.'],
+['em ano de eleição para Presidente da República.','A Constituição não traz esse limite.'],
+['durante o recesso do Supremo Tribunal Federal.','O STF não participa da votação de emendas.'],
+['nos cinco primeiros anos de cada governo.','Não existe esse prazo.'],
+['sem a sanção do Presidente da República.','Emenda não vai à sanção. Quem a promulga são as Mesas da Câmara e do Senado.']],
+'Intervenção, defesa e sítio: Constituição parada. Emenda: dois turnos, três quintos, duas Casas, sem sanção.','“Sanção” parece natural, porque lei comum tem. Emenda não tem.','Pense em três situações de crise.');
+nq('p18q4',DC,'Fechar uma associação','CF, art. 5º, XIX',CF,0,
+'Para que uma associação seja dissolvida contra a vontade dos associados, a Constituição exige',
+[['decisão judicial com trânsito em julgado.','Dissolver é definitivo, então a decisão também tem de ser.'],
+['decisão judicial, ainda que provisória.','Basta para suspender as atividades. Não para dissolver.'],
+['ordem do delegado de polícia.','O delegado não pode dissolver nem suspender associação.'],
+['decreto do prefeito.','O poder público não pode interferir no funcionamento por decreto.'],
+['voto da maioria dos moradores do bairro.','Quem não é da associação não vota sobre ela.']],
+'Suspender: juiz. Dissolver: juiz, e decisão definitiva.','A banca troca suspensão por dissolução. Uma é pausa, a outra é fim.','É uma pausa ou é para sempre?');
+nq('p18q5',DC,'Meus dados, meu remédio','CF, art. 5º, LXXII',CF,2,
+'Uma pessoa quer conhecer as informações sobre ela mesma guardadas no banco de dados de um órgão público, que se negou a mostrá-las. O remédio constitucional adequado é o',
+[['habeas data.','Serve para conhecer ou corrigir dados da própria pessoa em banco público ou de caráter público.'],
+['habeas corpus.','Protege a liberdade de ir e vir.'],
+['mandado de injunção.','É para quando falta uma norma que permita usar um direito.'],
+['mandado de segurança.','Protege direito líquido e certo quando não cabe habeas corpus nem habeas data. Aqui cabe habeas data.'],
+['direito de greve.','Não é remédio constitucional para isso.']],
+'Dados MEUS: habeas data. Andar livre: habeas corpus. Falta norma: injunção.','Se fosse uma certidão negada, e não os dados em si, seria mandado de segurança.','“Data” lembra dados.');
+nq('p18q6',DC,'O direito que espera uma lei','CF, art. 5º, LXXI',CF,0,
+'A Constituição prevê um direito, mas ninguém consegue exercê-lo porque falta a norma que o regulamente. O remédio adequado é',
+[['o mandado de injunção.','Ele existe para esse vazio: falta de norma que torna inviável o exercício do direito.'],
+['a ação popular.','É do cidadão, para anular ato que lesa o patrimônio público, entre outros bens.'],
+['o habeas data.','É para dados da própria pessoa.'],
+['o habeas corpus.','É para a liberdade de ir e vir.'],
+['o mandado de segurança coletivo.','Protege direito líquido e certo de um grupo. O problema aqui é a falta de norma.']],
+'Falta norma: mandado de injunção.','Habeas data e mandado de injunção vivem trocados. Um é sobre dados, o outro é sobre lei que falta.','O que está faltando: um dado, a liberdade ou a norma?');
+nq('p18q7',DC,'Idade para trabalhar','CF, art. 7º, XXXIII',CF,3,
+'Um adolescente de 15 anos recebeu uma proposta de emprego. Segundo a Constituição, ele',
+[['só pode trabalhar como aprendiz.','A partir dos 14, como aprendiz. A partir dos 16, em trabalho comum que não seja noturno, perigoso ou insalubre.'],
+['pode trabalhar em qualquer função, de dia.','Trabalho comum só a partir dos 16.'],
+['pode trabalhar à noite, com autorização dos pais.','Trabalho noturno é proibido antes dos 18, com ou sem autorização.'],
+['não pode trabalhar de nenhuma forma.','Como aprendiz, pode desde os 14.'],
+['pode trabalhar em atividade perigosa, se ganhar mais.','Atividade perigosa é proibida antes dos 18.']],
+'14: aprendiz. 16: trabalho comum. 18: noturno, perigoso e insalubre.','A autorização dos pais aparece para enganar. Ela não muda essas idades.','Três degraus: 14, 16 e 18.');
+nq('p18q8',DC,'Virou cidadã de outro país','CF, art. 12, § 4º (EC 131/2023)',CF,2,
+'Uma brasileira nata mora fora e se torna, por vontade própria, cidadã de outro país. Segundo o texto atual da Constituição, ela',
+[['continua brasileira nata.','Desde a Emenda 131, de 2023, é preciso um pedido expresso para deixar de ser brasileira.'],
+['perde automaticamente a nacionalidade brasileira.','Era a regra antiga. Mudou em 2023.'],
+['passa a ser brasileira naturalizada.','Nato não vira naturalizado por ter outra nacionalidade.'],
+['perde a nacionalidade por decisão do Presidente.','Não existe essa decisão.'],
+['fica com os direitos políticos cassados.','A Constituição proíbe a cassação de direitos políticos.']],
+'Ter outra nacionalidade não tira a brasileira. Só pedido expresso ou, no naturalizado, cancelamento por sentença.','Material de antes de 2023 dá a resposta antiga.','A regra mudou em 2023. Para mais aberta ou mais fechada?');
+nq('p18q9',DC,'O militar candidato','CF, art. 14, § 8º',CF,1,
+'Um militar alistável, com quinze anos de serviço, quer se candidatar a deputado. Segundo a Constituição, ele',
+[['pode se candidatar, sendo agregado pela autoridade superior.','Com mais de dez anos de serviço, é agregado. Se for eleito, passa para a inatividade na diplomação.'],
+['não pode se candidatar em nenhum caso.','O militar alistável é elegível, com condições.'],
+['pode se candidatar, mas deve se afastar para sempre da atividade.','Isso é para quem tem menos de dez anos de serviço.'],
+['pode se candidatar sem nenhuma condição.','A Constituição impõe condições conforme o tempo de serviço.'],
+['só pode se candidatar a vereador.','Não há esse limite de cargo.']],
+'Menos de 10 anos: afasta-se. Mais de 10: é agregado e, se eleito, vai para a inatividade.','As duas regras são verdadeiras. O tempo de serviço diz qual usar.','Quinze anos é mais ou menos do que dez?');
+nq('p18q10',DC,'Quem faz a lei da Polícia Civil','CF, art. 24, XVI',CF,4,
+'Um deputado quer propor regras sobre a carreira e a organização da Polícia Civil. Segundo a Constituição, fazer leis sobre esse assunto é competência',
+[['concorrente da União, dos estados e do Distrito Federal.','A União faz as regras gerais. Os estados completam.'],
+['privativa da União.','Direito penal e processual são privativos da União. A organização da Polícia Civil, não.'],
+['exclusiva dos municípios.','O município não organiza a Polícia Civil.'],
+['privativa do governador, por decreto.','Legislar é fazer lei. Decreto do governador não ocupa esse lugar.'],
+['comum da União, dos estados e dos municípios.','Competência comum é para fazer e cuidar, não para legislar. E ela está no art. 23.']],
+'Concorrente: União dá a regra geral, estado completa. Está no art. 24.','“Comum” e “concorrente” parecem iguais. Comum é executar, concorrente é legislar.','A Polícia Civil é do estado, mas há regra geral para todos.');
+nq('p18q11',DC,'Quem assume a Presidência','CF, arts. 79 e 80',CF,3,
+'Se o Presidente e o Vice-Presidente da República estiverem impedidos ao mesmo tempo, serão chamados a exercer a Presidência, nesta ordem, os presidentes',
+[['da Câmara dos Deputados, do Senado Federal e do Supremo Tribunal Federal.','Primeiro a casa do povo, depois a dos estados, por último o Judiciário.'],
+['do Senado Federal, da Câmara dos Deputados e do Supremo Tribunal Federal.','A Câmara vem antes do Senado.'],
+['do Supremo Tribunal Federal, da Câmara dos Deputados e do Senado Federal.','O STF é o último.'],
+['da Câmara dos Deputados, do Supremo Tribunal Federal e do Senado Federal.','O Senado vem antes do STF.'],
+['do Senado Federal, do Supremo Tribunal Federal e do Tribunal de Contas da União.','O TCU não está na lista, e falta a Câmara.']],
+'CÂ-SE-SU: Câmara, Senado, Supremo.','O presidente do Senado preside também o Congresso, e isso faz parecer que ele vem primeiro.','Povo, estados, justiça.');
+nq('p18q12',DC,'O que o Presidente pode delegar','CF, art. 84, parágrafo único',CF,0,
+'O Presidente da República pode delegar a ministro de Estado a atribuição de',
+[['conceder indulto e comutar penas.','Pode delegar três coisas: esse perdão, certos decretos de organização e prover cargos.'],
+['sancionar projeto de lei.','Sancionar é só do Presidente.'],
+['editar medida provisória.','Não está entre as atribuições delegáveis.'],
+['decretar o estado de sítio.','Não está entre as atribuições delegáveis.'],
+['celebrar tratado internacional, nos termos do art. 84.','O parágrafo único não inclui esse inciso entre os delegáveis.']],
+'Delega: decreto de organização, indulto e provimento de cargos. Para ministros, PGR ou AGU.','As grandes decisões, como sanção, medida provisória e sítio, ficam com ele.','São três: organizar, perdoar pena e prover cargos.');
+nq('p18q13',DC,'Como o estável perde o cargo','CF, art. 41, § 1º',CF,2,
+'O servidor público estável pode perder o cargo em razão de',
+[['processo administrativo em que tenha ampla defesa.','É uma das formas. As outras: sentença definitiva e avaliação periódica de desempenho, na forma de lei complementar.'],
+['simples vontade do chefe imediato.','A estabilidade protege justamente contra isso.'],
+['sentença judicial ainda sujeita a recurso.','A Constituição exige sentença transitada em julgado.'],
+['mudança de governador.','O cargo efetivo não depende de quem governa.'],
+['pedido da comunidade, por abaixo-assinado.','Um pedido pode levar a apuração, mas não tira o cargo.']],
+'Estável cai por: sentença definitiva, processo com defesa ou avaliação de desempenho com defesa.','A banca escreve “sentença judicial” e esconde se já é definitiva.','Em qual opção ele pôde se defender até o fim?');
+nq('p18q14',DC,'Quem fiscaliza a polícia','CF, art. 129, VII',CF,1,
+'O controle externo da atividade policial é função institucional',
+[['do Ministério Público.','Está entre as funções do art. 129. Externo porque vem de fora da polícia.'],
+['da Corregedoria da polícia.','A Corregedoria faz o controle interno, de dentro.'],
+['da Defensoria Pública.','Ela orienta e defende quem precisa.'],
+['da Advocacia-Geral da União.','Ela representa a União e assessora o Executivo.'],
+['da Câmara Municipal.','Ela fiscaliza o município, e a polícia civil é do estado.']],
+'Controle externo da polícia: Ministério Público. Interno: Corregedoria.','A Corregedoria também controla. A palavra “externo” decide.','Quem olha de fora?');
+nq('p18q15',DC,'O que cabe à Polícia Civil','CF, art. 144, §§ 4º a 6º',CF,4,
+'Segundo a Constituição, no texto exigido pelo edital, cabem à Polícia Civil, ressalvada a competência da União,',
+[['as funções de polícia judiciária e a apuração de infrações penais, exceto as militares.','É investigar. Ela é dirigida por delegado de carreira e subordinada ao governador.'],
+['a polícia ostensiva e a preservação da ordem pública.','Isso é da Polícia Militar.'],
+['as funções de polícia judiciária e a apuração de infrações penais, inclusive as militares.','As militares ficam de fora.'],
+['a execução de atividades de defesa civil.','Isso é do Corpo de Bombeiros Militar.'],
+['a segurança dos estabelecimentos penais.','Isso é da Polícia Penal.']],
+'Civil investiga. Militar faz a ronda. Penal cuida do presídio. Bombeiro, da defesa civil.','A palavra “inclusive” no lugar de “exceto” derruba muita gente.','Civil investiga. O que fica de fora?');
+nq('p18q16',DC,'Greve na polícia','STF, Tema 541; CF, art. 9º, § 1º, e art. 37, VII',CF,2,
+'Segundo o Supremo Tribunal Federal, o exercício do direito de greve pelos policiais civis é',
+[['vedado, mas o sindicato é permitido.','É o Tema 541, que vale para todos os que atuam diretamente na segurança pública. A categoria pode buscar mediação com o poder público.'],
+['permitido, desde que mantidos 30% do efetivo.','O STF não abriu essa exceção.'],
+['permitido, porque só os militares são proibidos.','A proibição dos militares está na Constituição. O STF estendeu a vedação aos policiais civis.'],
+['permitido, se houver autorização do governador.','Autorização não muda a vedação.'],
+['vedado, assim como a participação em sindicato.','O policial civil pode ter sindicato. Quem não pode é o militar.']],
+'Policial civil: sindicato pode, greve não. Militar: nenhum dos dois.','A última opção começa certa e termina errada.','Separe duas coisas: greve e sindicato.');
+nq('p18q17',DC,'Defesa ou sítio','CF, arts. 136 e 137',CF,0,
+'A respeito do estado de defesa e do estado de sítio, é correto afirmar que',
+[['no estado de sítio, o Presidente precisa de autorização do Congresso antes de decretar.','No de defesa é o contrário: ele decreta e submete ao Congresso em 24 horas.'],
+['no estado de defesa, o Presidente precisa de autorização do Congresso antes de decretar.','No estado de defesa, o Congresso decide depois.'],
+['o parecer dos Conselhos da República e de Defesa Nacional obriga o Presidente.','Os Conselhos só opinam. São ouvidos, mas não mandam.'],
+['os dois podem ser decretados pelo governador do estado.','Os dois são do Presidente da República.'],
+['no estado de defesa, o preso pode ficar incomunicável.','A Constituição proíbe expressamente a incomunicabilidade.']],
+'Defesa: decreta e depois pergunta. Sítio: pergunta antes. Conselhos só opinam.','A banca inverte antes e depois.','O mais grave dos dois pede licença antes.');}
 </script>
 <script>/* Contas do plantão: 24 aulas curtas de Raciocínio Lógico, Estatística e Contabilidade, duas por plantão.
  c(id, cena depois da qual aparece, quem pede, matéria, assunto, fala, situação, desenho, passos, regra, questão)
@@ -3347,6 +3752,246 @@ async j=>{
  j.fim('Não houve furto: o forno estava na conta errada, e os 50 reais eram juros. Ninguém foi acusado no papel.');
 }]};
 </script>
+<script>/* Extra 4: Não abra o anexo (Informática). Fora da história dos doze. */
+PLANTOES[16]={n:16,extra:1,nome:'Não abra o anexo',questoes:Array.from({length:16},(x,i)=>'p16q'+(i+1)),
+resumo:'Caíque clicou em uma fatura falsa, e os arquivos da equipe travaram. Há um relatório para entregar de manhã.',
+mudou:m=>[{limpo:'Caíque contou a Iracema sobre o clique e virou o primeiro a avisar quando chega mensagem estranha.',calma:'Caíque dormiu quarenta minutos. Depois, contou tudo a Iracema por conta própria.'}[m.clique]||''].filter(Boolean),
+fontes:[{caso:'A fatura falsa',rot:'comum',txt:'Alguém cansado clica em uma mensagem que parece verdadeira. A delegacia, a fatura e os arquivos são inventados. As orientações de defesa seguem a Cartilha de Segurança do CERT.br.',link:'https://cartilha.cert.br/livro/'}],
+cenas:[
+async j=>{
+ await j.lugar('delegacia','noite','21:15');
+ j.poe('eu',9,6.4,180);j.poe('caique',7.4,5,120);j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
+ await j.titulo('Plantão extra 4','Não abra o anexo','Cartório. Nove e quinze da noite.');
+ await j.fala('caique','{nome}... eu acho que fiz uma besteira. Chegou uma fatura do banco. Pedia para clicar. Eu cliquei.');
+ await j.narra('Na tela de Caíque, os nomes dos arquivos viraram uma sopa de letras. No meio, um aviso com um relógio andando para trás.');
+ await j.fala('otavio','Tirem o cabo da rede. Agora.');
+ await j.narra('Caíque puxa o cabo com as duas mãos, como quem tira uma panela do fogo.');
+ await j.fala('caique','Mas a mensagem tinha até o desenho do banco!');
+ await j.q('p16q1',{ok:async()=>{await j.fala('otavio','A isca era boa. Por isso funciona. Da próxima, olhe o endereço de quem mandou.');}});
+ await j.fala('jurandir','E esse relógio? Está pedindo dinheiro?');
+ await j.q('p16q2',{ok:async()=>{await j.fala('otavio','E ninguém aqui vai pagar. Pagar não garante nada.');}});
+ await j.fala('jurandir','Isso pula para o meu computador também?');
+ await j.q('p16q3',{x:async()=>{await j.fala('otavio','Um precisa de carona, o outro anda sozinho. Por isso eu mandei tirar o cabo.');}});
+ j.decide('Tiramos o computador de Caíque da rede antes de qualquer outra coisa.');
+},
+async j=>{
+ await j.lugar('delegacia','noite','22:00');
+ j.poe('eu',16.9,13.2,180);j.poe('naira',16.9,11.1,0);j.poe('caique',15.4,12.8,110);j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
+ await j.titulo('22:00','A gaveta de Naira','Bancada de Naira');
+ await j.narra('Naira abre uma gaveta com chave. Dentro, três discos com etiquetas: domingo, segunda e terça.');
+ await j.fala('naira','Eu faço cópia todo dia e guardo fora da rede. Riam de mim em março. Podem rir agora.');
+ await j.q('p16q4',{ok:async()=>{await j.fala('naira','Então preciso dos três, na ordem. Domingo primeiro.');},x:async()=>{await j.fala('naira','Se cada um guardasse tudo, eu só precisaria do último. Olhe as etiquetas de novo.');}});
+ await j.ordem('Devolver os arquivos','Coloque na ordem mais segura.',['Tirar o computador da rede','Avisar a equipe e guardar o registro do que houve','Limpar o computador atingido','Trazer de volta o backup completo','Trazer os incrementais, do mais antigo ao mais novo','Abrir alguns arquivos para conferir'],'Naira encaixa o disco de domingo. Uma barrinha verde começa a andar.');
+ j.pista('Três discos','Backup completo no domingo e incrementais na segunda e na terça, guardados fora da rede.');
+ await j.fala('caique','E não tinha ninguém vigiando a porta da rede?');
+ await j.q('p16q5',{ok:async()=>{await j.fala('naira','Tinha. Mas quem abriu a porta por dentro foi você. Porteiro nenhum resolve isso sozinho.');}});
+ await j.narra('Caíque ri, mas não muito. Ele ainda não contou nada a Iracema, e a luz do gabinete está acesa.');
+ await j.humana('caique','Os arquivos vão voltar. Caíque esfrega os olhos e olha para a sala da delegada.','O que você diz?',[
+  {t:'Vamos contar agora. Eu entro com você.',ef:{conf:5,ener:-2},m:'limpo',d:'Fui com Caíque contar a Iracema sobre o clique.',faz:async()=>{await j.fala('iracema','Obrigada por avisar cedo. Quem esconde é que me dá trabalho.');}},
+  {t:'Descanse um pouco. Depois você conta.',ef:{conf:3,ener:3},m:'calma',d:'Mandei Caíque descansar antes de contar o que houve.',faz:async()=>{await j.narra('Ele apaga no sofá em dois minutos, com o crachá ainda no pescoço.');}}],'clique');
+},
+async j=>{
+ await j.lugar('delegacia','noite','23:10');
+ j.poe('eu',4.9,8,-90);j.poe('lucia',2.5,8.1,90);j.poe('igor',1.3,10,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
+ await j.titulo('23:10','Perguntas no balcão','A professora e o aluno');
+ await j.fala('lucia','Boa noite. Recebi a mesma fatura e não cliquei. Quero avisar os outros professores por e-mail.');
+ await j.q('p16q6',{});
+ await j.fala('lucia','São quarenta pessoas. Não quero mostrar o endereço de uma para a outra.');
+ await j.q('p16q7',{ok:async()=>{await j.fala('lucia','Um “o” que esconde quarenta endereços. Vou ensinar isso na segunda.');}});
+ await j.fala('igor','Professora, achei a página do governo sobre golpes. Mas vieram mil resultados.');
+ await j.q('p16q8',{x:async()=>{await j.fala('igor','Continua vindo de todo lado. Eu queria só o site do governo.');}});
+ await j.fala('igor','E isso tudo aí é coisa da deep web, não é? Coisa de crime.');
+ await j.q('p16q9',{ok:async()=>{await j.fala('igor','Então eu uso a deep web para ver minhas notas. Vou contar isso na escola.');}});
+ j.pista('A mesma fatura','A professora Lúcia recebeu o golpe também e avisou os colegas.');
+},
+async j=>{
+ await j.lugar('delegacia','noite','01:30');
+ j.poe('eu',10.7,2.5,-130);j.poe('otavio',9,.95,0,{senta:1});j.poe('naira',7.3,2.1,60);j.poe('caique',11.7,1.6,-100);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
+ await j.titulo('01:30','O relatório das oito','Mesa de Otávio');
+ await j.narra('A barrinha verde chegou ao fim. Os nomes dos arquivos voltaram a ser nomes. Falta o relatório, para as oito da manhã.');
+ await j.fala('otavio','Primeiro, uma cópia no pendrive. Eu arrasto, mas tenho medo de o arquivo sumir daqui.');
+ await j.q('p16q10',{});
+ await j.fala('naira','A minha tabela não cabe na folha em pé. Só a página 5 precisa deitar.');
+ await j.q('p16q11',{x:async()=>{await j.fala('naira','Agora deitou tudo. O relatório inteiro está dormindo.');}});
+ await j.fala('caique','Todo mundo vai mexer no texto. Como eu sei quem mudou o quê?');
+ await j.q('p16q12',{ok:async()=>{await j.fala('otavio','E assim eu descubro quem tira as minhas vírgulas.');}});
+ await j.fala('naira','A planilha dos custos. Copiei a fórmula para baixo, e quero ter certeza do que ela virou.');
+ await j.q('p16q13',{});
+ await j.q('p16q14',{x:async()=>{await j.fala('naira','Quantos números há de verdade ali? Conte com o dedo.');}});
+},
+async j=>{
+ await j.lugar('delegacia','manha','07:30');
+ j.poe('eu',15.2,3,180);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('caique',13.8,3.2,140);j.poe('naira',16.8,3.6,-160);j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('07:30','Meia hora antes','Sala da delegada');
+ await j.narra('O relatório está impresso, ainda morno. Iracema quer mostrar tudo em cinco slides.');
+ await j.fala('iracema','Caíque, por que o texto entra girando? Isso é uma reunião, não um circo.');
+ await j.q('p16q15',{ok:async()=>{await j.fala('caique','Tirei a animação. Deixei só a transição, bem quietinha.');}});
+ await j.fala('naira','Última coisa. Quero receber o arquivo de um jeito que só eu consiga abrir.');
+ await j.q('p16q16',{x:async()=>{await j.fala('naira','Pense em um cadeado. Todo mundo pode fechar. Só eu tenho a chave que abre.');}});
+ await j.narra('Às oito em ponto, o relatório está na mesa. Na tela de Caíque há um papel colado: “Fatura? Eu nem tenho conta nesse banco.”');
+ j.decide(j.certa('p16q1','p16q2')?'Reconheci o golpe pelo que ele fazia, não pelo nome bonito.':'Anotei a diferença entre os golpes para não confundir de novo.');
+ j.fim('Os arquivos voltaram pelo backup, sem pagar nada. O relatório foi entregue às oito.');
+}]};
+</script>
+<script>/* Extra 5: A viatura e a porta (Direito Administrativo). Fora da história dos doze. */
+PLANTOES[17]={n:17,extra:1,nome:'A viatura e a porta',questoes:Array.from({length:16},(x,i)=>'p17q'+(i+1)),
+resumo:'Jurandir bateu a viatura na porta da oficina de Iara. Ninguém se feriu. Agora é preciso descobrir quem paga e quem decide.',
+mudou:m=>[{verdade:'Jurandir assinou o próprio relato, com a parte ruim incluída.',tempo:'Jurandir escreveu o relato no dia seguinte. Faltava uma linha, e ele mesmo voltou para completar.'}[m.jur]||''].filter(Boolean),
+fontes:[{caso:'A viatura e a porta',rot:'real',txt:'STF, Tema 940: a vítima de dano causado por agente público deve processar o Estado, e não o agente. O Estado pode cobrar do agente depois, se houver dolo ou culpa. A oficina, a viatura e as pessoas são inventadas.',link:'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'},
+{caso:'A remoção por vingança',rot:'comum',txt:'Um chefe usa um poder que tem para um fim que a lei não permite. O caso é inventado.'}],
+cenas:[
+async j=>{
+ await j.lugar('farol','manha','07:50');
+ j.poe('eu',5.6,3,-160);j.poe('iara',4.4,1.1,30);j.poe('jurandir',6.8,2.2,-110);j.poe('nestor',2.2,3,80);
+ await j.titulo('Plantão extra 5','A viatura e a porta','Rua do Farol. Dez para as oito.');
+ await j.narra('A porta da oficina está torta. A viatura, com o farol quebrado. Ninguém se feriu. Jurandir, que dirigia, não olha para a porta.');
+ await j.fala('iara','Eu só quero trabalhar. Quem conserta a minha porta? Ele? O delegado? A prefeitura?');
+ await j.q('p17q13',{ok:async()=>{await j.fala('iara','Do Estado. E sem eu ter de provar que ele errou. Já é alguma coisa.');},x:async()=>{await j.fala('iara','Então cada um vai me mandar para outra porta. E eu já estou sem uma.');}});
+ await j.fala('nestor','Mas ela tinha deixado um cavalete na rua! Eu vi. Isso não conta?');
+ await j.q('p17q14',{});
+ j.pista('O cavalete','Seu Nestor viu um cavalete da oficina no meio da rua.');
+ await j.narra('Jurandir mede a distância com passos. Mede de novo. Depois chega perto, falando baixo.');
+ await j.fala('jurandir','Eu olhei o celular. Dois segundos. Precisa escrever isso?');
+ await j.humana('jurandir','Ele está pálido. O relato do acidente é dele, e você vai ler antes de entregar.','O que você responde?',[
+  {t:'Precisa. Escreva você mesmo, do jeito que aconteceu.',ef:{leg:4,conf:2},m:'verdade',d:'Disse a Jurandir para escrever a verdade com a própria mão.',faz:async()=>{await j.fala('jurandir','Dois segundos. Está bem. Ponho os dois.');}},
+  {t:'Precisa. Respire, e escreva amanhã com calma.',ef:{conf:4,ener:2},m:'tempo',d:'Dei a Jurandir uma noite para escrever a verdade com calma.',faz:async()=>{await j.narra('Ele faz que sim. Fica olhando para o farol quebrado como se fosse um espelho.');}}],'jur');
+},
+async j=>{
+ await j.lugar('delegacia','manha','09:20');
+ j.poe('eu',15.2,3,180);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('caique',13.8,3.2,140);j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('09:20','A palavra “administração”','Sala da delegada');
+ await j.fala('caique','Doutora, no ofício eu escrevi “a administração”. Isso é quem trabalha ou é o trabalho?');
+ await j.q('p17q1',{x:async()=>{await j.fala('iracema','Subjetivo vem de sujeito. Quem é o sujeito da frase?');}});
+ await j.fala('iracema','Outra coisa. Saiu uma portaria com erro, assinada por mim. Vou precisar de um juiz para desfazer?');
+ await j.q('p17q2',{ok:async()=>{await j.fala('iracema','Ótimo. Eu errei, eu conserto. Hoje mesmo.');}});
+ await j.fala('iracema','E esta outra não tem erro nenhum. Só deixou de fazer sentido depois da reforma.');
+ await j.q('p17q12',{});
+ await j.narra('No corredor, dois homens penduram uma placa: a foto do antigo diretor, sorrindo, maior que o nome da delegacia.');
+ await j.q('p17q3',{ok:async()=>{await j.fala('iracema','Tirem a foto. Deixem a data e o nome da obra. Obrigada.');}});
+ j.decide('Separei o que se anula do que se revoga.');
+},
+async j=>{
+ await j.lugar('delegacia','tarde','13:40');
+ j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('arnaldo',2.5,8.1,90);j.poe('gilson',1.3,10,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('13:40','Papéis no balcão','Duas dúvidas e uma multa');
+ await j.fala('arnaldo','Cumpri tudo o que a lei pede para a minha obra. E me disseram: “vamos ver se é conveniente”. Pode isso?');
+ await j.q('p17q11',{ok:async()=>{await j.fala('arnaldo','Então não é favor. Vou voltar lá com a lista na mão.');}});
+ await j.fala('gilson','Eu levei uma multa e não paguei. Vão entrar na minha barraca e levar os tomates?');
+ await j.q('p17q10',{x:async()=>{await j.fala('caique','Acho que aplicar é uma coisa, e cobrar à força é outra.');}});
+ await j.fala('caique','E como eu confiro se um ato está completo? Tem uma lista?');
+ await j.q('p17q9',{});
+ await j.ordem('As peças do ato','Responda às perguntas na ordem do macete COM-FI-FOR-MOB.',['Quem pode fazer? (competência)','Para quê? (finalidade)','De que jeito? (forma)','Por quê? (motivo)','O que muda? (objeto)'],'Caíque escreve o macete no canto do monitor. Já não há muito canto livre.');
+},
+async j=>{
+ await j.lugar('delegacia','tarde','15:30');
+ j.poe('eu',10.4,6.6,-40);j.poe('jurandir',12.2,6.4,-90);j.poe('nelio',9,8.4,30);j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',12.4,10.2,180);j.poe('iracema',15.2,.95,0,{senta:1});
+ await j.titulo('15:30','Quem manda em quê','Sala da equipe');
+ await j.fala('nelio','Meu antigo chefe me mudou de cidade. Ele podia. Mas foi só porque eu discordei dele numa reunião.');
+ await j.q('p17q7',{ok:async()=>{await j.fala('nelio','Então ele podia mudar, mas não por aquilo. Vou guardar o e-mail em que ele escreveu o motivo.');}});
+ await j.fala('jurandir','E quando o chefe pega para si a tarefa que era minha?');
+ await j.q('p17q8',{});
+ await j.fala('nelio','A secretaria criou três diretorias novas. É outra entidade?');
+ await j.q('p17q4',{x:async()=>{await j.fala('jurandir','Ganhou CNPJ novo ou só uma placa nova na porta?');}});
+ await j.fala('jurandir','Já a companhia de água do meu irmão tem até sócio. É empresa pública?');
+ await j.q('p17q5',{});
+},
+async j=>{
+ await j.lugar('delegacia','tarde','17:10');
+ j.poe('eu',10.7,2.5,-130);j.poe('otavio',9,.95,0,{senta:1});j.poe('naira',7.3,2.1,60);j.poe('iracema',11.7,1.6,-100);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('caique',12.4,10.2,180);
+ await j.titulo('17:10','O conserto','Mesa de Otávio');
+ await j.fala('otavio','A empresa que conserta as viaturas atrasou de novo. O contrato prevê multa. Que poder é esse?');
+ await j.q('p17q6',{x:async()=>{await j.fala('otavio','Ela assinou um contrato com a gente. Não é uma pessoa qualquer passando na rua.');}});
+ await j.fala('naira','Aproveitando: preciso de uma peça que só uma fábrica vende. Uma, no país inteiro.');
+ await j.q('p17q16',{});
+ await j.fala('otavio','E isto me tira o sono. Deixei vencer uma caixa de reagentes. Foi descuido. Vou responder por improbidade?');
+ await j.q('p17q15',{ok:async()=>{await j.fala('otavio','Vou contar o que houve e repor a caixa. Mas durmo hoje.');},x:async()=>{await j.fala('iracema','Otávio, você quis causar o prejuízo? Então comece a resposta por aí.');}});
+ await j.narra('O telefone toca. É Iara. O pedido de conserto foi recebido, com número e tudo. Ela pergunta se pode deixar o cavalete na calçada, desta vez.');
+ j.decide(j.certa('p17q13')?'Expliquei a Iara quem paga e o que ela precisa mostrar.':'Quase mandei Iara cobrar da pessoa errada.');
+ j.fim('Iara cobrou de quem devia, e Jurandir contou a verdade. A porta nova foi pintada de amarelo.');
+}]};
+</script>
+<script>/* Extra 6: O áudio que parou a feira (Direito Constitucional). Fora da história dos doze. */
+PLANTOES[18]={n:18,extra:1,nome:'O áudio que parou a feira',questoes:Array.from({length:17},(x,i)=>'p18q'+(i+1)),
+resumo:'Um áudio falso diz que haverá estado de sítio no bairro. A feira começa a fechar. A resposta está na Constituição.',
+mudou:m=>[{voz:'Seu Nestor gravou outro áudio, pedindo desculpas. Esse também correu o bairro.',papel:'Seu Nestor pregou um cartaz na feira, com a própria letra: “Eu me enganei”.'}[m.nestor]||''].filter(Boolean),
+fontes:[{caso:'O áudio que parou a feira',rot:'comum',txt:'Uma mensagem falsa assusta um bairro inteiro. A história é inventada. As regras são as da Constituição, no texto em vigor em 2/10/2026, que é o que o edital cobra.'},
+{caso:'A pergunta de Rui',rot:'real',txt:'STF, Tema 541: policiais civis e demais servidores que atuam diretamente na segurança pública não podem fazer greve. Os personagens são inventados.',link:'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'}],
+cenas:[
+async j=>{
+ await j.lugar('feira','manha','08:30');
+ j.poe('eu',2.6,3.4,130);j.poe('joana',4.5,.1,20);j.poe('jurandir',4,3.7,160);j.poe('gilson',-1.8,-1.45,0);j.poe('fig2',5.7,1.2,-110);j.poe('nestor',.8,2.2,60);
+ await j.titulo('Plantão extra 6','O áudio que parou a feira','Feira da Maré Alta. Oito e meia.');
+ await j.narra('Metade das bancas está fechando. As pessoas olham o celular e apertam o passo.');
+ await j.fala('joana','Está no áudio! O governador vai decretar estado de sítio hoje. Ninguém mais pode sair de casa.');
+ await j.fala('jurandir','O governador? Sítio? {nome}, me ajude aqui, antes que levem as lonas.');
+ await j.q('p18q17',{ok:async()=>{await j.fala('joana','O governador nem pode fazer isso? Gilson! Abra a banca de volta!');},x:async()=>{await j.fala('joana','Agora é que eu não entendi mais nada. Vou guardar os tomates.');}});
+ await j.fala('gilson','O áudio também diz que vão mudar a Constituição amanhã, no meio da crise.');
+ await j.q('p18q3',{});
+ await j.explora('Descubra de onde veio o áudio',[
+  {id:'joa',npc:'joana',rot:'Joana',faz:async()=>{await j.fala('joana','Recebi do Gilson, que recebeu do primo, que recebeu de um grupo de dominó.');j.pista('O caminho do áudio','Joana, Gilson, o primo dele e um grupo de dominó.');j.ef({prova:3});}},
+  {id:'nes',npc:'nestor',rot:'Seu Nestor',faz:async()=>{await j.fala('nestor','Dominó? Eu... eu jogo dominó. Mas eu só repeti o que ouvi no rádio. Ouvi mal, talvez.');j.pista('Seu Nestor','Ele ouviu mal uma notícia do rádio sobre um sítio, daqueles com galinhas.');j.ef({prova:3,conf:2});}}]);
+ await j.narra('No rádio, a notícia era sobre a venda de um sítio. Com pomar, poço e galinhas.');
+ await j.humana('nestor','Seu Nestor tira o boné. A feira inteira fechou por causa da voz dele, e ele sabe disso.','O que você sugere?',[
+  {t:'Grave outro áudio, contando o que houve de verdade.',ef:{conf:5},m:'voz',d:'Sugeri que seu Nestor desmentisse o áudio com a própria voz.',faz:async()=>{await j.fala('nestor','“Aqui é o Nestor. O sítio tem galinha. Podem abrir a feira.” Ficou bom?');}},
+  {t:'Escreva um cartaz. Eu ajudo a pregar.',ef:{conf:4,ener:-2},m:'papel',d:'Ajudei seu Nestor a pregar um cartaz na feira.',faz:async()=>{await j.narra('Ele escreve devagar, com letra de escola. Você segura a fita adesiva.');}}],'nestor');
+},
+async j=>{
+ await j.lugar('delegacia','manha','10:40');
+ j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('zeca',2.5,8.1,90);j.poe('marina',1.3,10,0,{senta:1});j.poe('lucia',1.3,5.7,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('10:40','O bairro tem perguntas','Balcão da delegacia');
+ await j.fala('zeca','Querem fechar o clube de dominó por causa do áudio. Somos uma associação, com ata e tudo!');
+ await j.q('p18q4',{ok:async()=>{await j.fala('zeca','Decisão definitiva de juiz. Então hoje tem jogo.');}});
+ await j.fala('marina','Eu pedi a um órgão os dados que ele tem sobre mim. Disseram que não mostram.');
+ await j.q('p18q5',{});
+ await j.fala('lucia','E o meu caso é outro. A Constituição me dá um direito, mas ninguém fez a norma para eu usar.');
+ await j.q('p18q6',{x:async()=>{await j.fala('lucia','O que me falta não é um dado. É a regra.');}});
+ await j.fala('caique','Isso me lembrou uma dúvida. Preciso de lei para poder trabalhar no que eu quiser?');
+ await j.q('p18q2',{});
+ j.decide(j.certa('p18q5','p18q6')?'Dei a cada pessoa o nome certo do remédio.':'Misturei os remédios da Constituição. Anotei para rever.');
+},
+async j=>{
+ await j.lugar('praca','tarde','14:20');
+ j.poe('eu',-1.6,3.4,-140);j.poe('bel',-3.6,-1.45,0,{senta:1});j.poe('nando',-2.8,2,60);j.poe('henrik',.2,2.7,-110);j.poe('zuleide',.9,3.9,-110);
+ await j.titulo('14:20','Roda de conversa','Praça da Maré Alta');
+ await j.fala('nando','Fui chamado para um emprego de noite, na padaria. Meu primo de 15 também. Ele pode?');
+ await j.q('p18q7',{ok:async()=>{await j.fala('nando','Aprendiz, e de dia. E eu, com 16, também só de dia. Vou falar com o Moacir.');}});
+ await j.fala('henrik','Minha esposa é brasileira e virou cidadã do meu país. Perdeu o Brasil?');
+ await j.q('p18q8',{ok:async()=>{await j.fala('henrik','Ela vai chorar. De alegria. Ela chora de alegria também.');}});
+ await j.fala('zuleide','No áudio diziam que o Brasil não tem objetivo. Está escrito em algum lugar?');
+ await j.q('p18q1',{x:async()=>{await j.fala('zuleide','Isso é bonito, mas é tarefa? Objetivo, para mim, é coisa de fazer.');}});
+},
+async j=>{
+ await j.lugar('delegacia','tarde','16:30');
+ j.poe('eu',10.4,6.6,-40);j.poe('pmrui',12.2,6.4,-90);j.poe('iracema',11.4,4.6,180);j.poe('caique',9,8.4,30);j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('16:30','Cada um no seu lugar','Sala da equipe');
+ await j.fala('pmrui','Eu fiquei na rua acalmando o povo. Vocês foram atrás do áudio. Está certo assim?');
+ await j.q('p18q15',{ok:async()=>{await j.fala('pmrui','Rua comigo, investigação com vocês. Está escrito.');}});
+ await j.fala('caique','E a lei que organiza a nossa polícia? É de Brasília ou daqui?');
+ await j.q('p18q10',{});
+ await j.fala('caique','E quem olha se a polícia está fazendo direito?');
+ await j.q('p18q14',{});
+ await j.fala('pmrui','Estou há quinze anos na polícia. Querem que eu seja candidato. Posso?');
+ await j.q('p18q9',{ok:async()=>{await j.fala('pmrui','Posso. Mas minha mãe já disse que não vota em mim.');}});
+ await j.fala('caique','E se a gente parar tudo para pedir aumento?');
+ await j.q('p18q16',{x:async()=>{await j.fala('iracema','Separe as coisas, Caíque: ter sindicato e fazer greve.');}});
+},
+async j=>{
+ await j.lugar('delegacia','noite','18:50');
+ j.poe('eu',15.2,3,180);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',13.8,3.2,140);j.poe('caique',16.8,3.6,-160);j.poe('jurandir',13,7.85,0,{senta:1});
+ await j.titulo('18:50','A Constituição de bolso','Sala da delegada');
+ await j.narra('Iracema tira da gaveta uma Constituição pequena, com a capa mole de tanto uso.');
+ await j.fala('otavio','No áudio diziam que, sem Presidente e sem Vice, quem assume é o governador.');
+ await j.q('p18q11',{});
+ await j.fala('otavio','E que o Presidente pode passar qualquer tarefa a um ministro.');
+ await j.q('p18q12',{x:async()=>{await j.fala('iracema','Qualquer uma, não. São três, e nenhuma é das maiores.');}});
+ await j.fala('caique','E vocês, que são estáveis? Nunca podem perder o cargo?');
+ await j.q('p18q13',{ok:async()=>{await j.fala('iracema','Pode acontecer. Mas com defesa, e não por um áudio.');}});
+ await j.ordem('Áudio chegou. E agora?','Coloque na ordem antes de passar adiante.',['Parar e não repassar','Perguntar quem disse e quando','Procurar a fonte oficial','Avisar quem mandou, com calma'],'Caíque lê a lista em voz alta e apaga três mensagens do próprio celular.');
+ await j.narra('Lá fora, a feira noturna acendeu as lâmpadas. Em uma das bancas, alguém vende ovos com uma placa: “Direto do sítio”.');
+ j.decide('Respondi a um boato com o texto da Constituição, uma pergunta por vez.');
+ j.fim('A feira reabriu antes do meio-dia. O único sítio daquele dia tinha pomar, poço e galinhas.');
+}]};
+</script>
 <script>/* Sons feitos por código (Web Audio). Nenhum arquivo externo. */
 (function(){'use strict';let C=null,m,chuva,mus,ligado=true,tm=null,passo=0;
 const AC=[[196,246.9,293.7,370],[164.8,207.7,246.9,329.6],[146.8,220,277.2,329.6],[130.8,196,246.9,329.6]],MEL=[587.3,493.9,440,370,329.6,293.7];
@@ -3842,7 +4487,7 @@ let tA;function aviso(h,ms=2600){const a=$('#aviso');a.innerHTML=h;a.hidden=fals
 function objetivo(t){const o=$('#obj');o.hidden=!t;o.textContent=t||'';}
 
 /* ---------- pergunta ---------- */
-function htmlQ(q,ops,o){return `<div class="cab lei"><b>${o.titulo||(q.mat==='Português'?'Como fica no papel?':q.mat==='Contabilidade'?'O que o caderno mostra?':q.conta?'Qual é a conta?':'O que a lei permite?')}</b><span class="selo">${q.selo==='real'?'Prova real: '+esc(q.prova):'Criada para treino'}</span></div><p class="en">${tx(q.e)}</p><div class="ops" role="radiogroup">${q.o.map((t,i)=>`<button type="button" class="op${ops.includes(i)?' ja':''}" role="radio" aria-checked="false" data-i="${i}" ${ops.includes(i)?'disabled':''}><b>${LET[i]}</b><span>${tx(t)}</span></button>`).join('')}</div>`;}
+function htmlQ(q,ops,o){return `<div class="cab lei"><b>${o.titulo||(q.mat==='Português'?'Como fica no papel?':q.mat==='Contabilidade'?'O que o caderno mostra?':q.mat==='Informática'?'O que o computador faz?':q.conta?'Qual é a conta?':'O que a lei permite?')}</b><span class="selo">${q.selo==='real'?'Prova real: '+esc(q.prova):'Criada para treino'}</span></div><p class="en">${tx(q.e)}</p><div class="ops" role="radiogroup">${q.o.map((t,i)=>`<button type="button" class="op${ops.includes(i)?' ja':''}" role="radio" aria-checked="false" data-i="${i}" ${ops.includes(i)?'disabled':''}><b>${LET[i]}</b><span>${tx(t)}</span></button>`).join('')}</div>`;}
 async function escolheQ(q,ja,o){abre(`<div class="folha">${htmlQ(q,ja,q.conta?{...o,titulo:'Agora, como na prova'}:o)}<div class="pe">${o.dica?`<button type="button" class="dica" ${o.dica.pode?'':'disabled'}>${o.dica.pode?'Dica de '+o.dica.nome+' (−6 Energia)':'Sem Energia para pedir dica'}</button>`:''}<button type="button" class="ok" disabled>Responder</button></div><p class="nota">Ficou na dúvida? Marque a que parece melhor. Na sua prova, errar não tira ponto, e em branco não ganha nada.</p></div>`,'quest');
  let sel=-1;$$('.op',ui).forEach(b=>b.addEventListener('click',()=>{sel=+b.dataset.i;$$('.op',ui).forEach(x=>x.setAttribute('aria-checked',x===b));$('.ok',ui).disabled=false;}));
  const d=$('.dica',ui);d&&d.addEventListener('click',()=>{ef({ener:-6});d.outerHTML=`<p class="dicat"><b>${o.dica.nome}:</b> ${tx(q.dica)}</p>`;});
@@ -3964,22 +4609,22 @@ function tela(h,cls=''){$('#doca').hidden=true;TL.className=cls;TL.innerHTML='<d
 function some(){$('#doca').hidden=true;TL.hidden=true;TL.innerHTML='';}
 function espFecha(){return new Promise(r=>{fechaTela=()=>{fechaTela=null;some();r();};$$('[data-f]',TL).forEach(b=>b.onclick=()=>fechaTela&&fechaTela());});}
 function fundo(){W3.seco(false);SOM.chuva(true);W3.cena('delegacia','noite');Object.keys(W3.atores).forEach(a=>W3.tira(a));[['iracema',15.2,.95,0,1],['otavio',9,.95,0,1],['jurandir',13,7.85,0,1],['caique',8,12,0]].forEach(a=>W3.poe(a[0],ELENCO[a[0]].ap,a[1],a[2],a[3],{senta:!!a[4],rotina:a[4]?null:[[8,12],[5,8.5],[11,7],[12,12.4]]}));W3.desloca(0,0);W3.livre(true);W3.segue('jurandir',largo()?17:24);W3.corta2();}
-let entrou=false;function fachada(){W3.seco(false);SOM.chuva(true);W3.cena('fachada','noite');Object.keys(W3.atores).forEach(a=>W3.tira(a));W3.livre(false);W3.desloca(largo()?-.17:0,largo()?0:.2,largo()?1:1.5);W3.corta2();W3.giro(.3);}
+let entrou=false,INST=null;function fachada(){W3.seco(false);SOM.chuva(true);W3.cena('fachada','noite');Object.keys(W3.atores).forEach(a=>W3.tira(a));W3.livre(false);W3.desloca(largo()?-.17:0,largo()?0:.2,largo()?1:1.5);W3.corta2();W3.giro(.3);}
 function telaInicio(){S=null;run=null;document.body.classList.remove('jogando');barra();fecha();fachada();
  if(!entrou){tela(`<div class="capa">${SIMB}<h1>Plantão <em>24h</em></h1><p>Delegacia da Maré Alta, Recife. Chove, e a luz está acesa.</p><button type="button" class="entrar" id="entrar">Entrar</button></div>`,'capa');$('#entrar').onclick=()=>{SOM.ini();entrou=true;telaInicio();};return;}
- tela(`<div class="capa menor">${SIMB}<h1>Plantão <em>24h</em></h1><p>Quem está de plantão hoje?</p><div class="slots">${D.slots.map((s,i)=>s?`<button type="button" class="slot" data-i="${i}"><b>${esc(s.nome)}</b><span>${Object.keys(ajeita(s).cks).length?'Plantão em andamento':Object.keys(s.feitos).length?(n=>n===1?'1 plantão concluído':n+' plantões concluídos')(Object.keys(s.feitos).length):'Pront{o|a|e} para começar'.replace(/\{.*?\}/,['a','o','e'][s.pron])}</span></button>`:`<button type="button" class="slot novo" data-i="${i}"><b>Novo jogo</b><span>Espaço ${i+1}</span></button>`).join('')}</div><div class="pe"><button type="button" class="ok sec" data-a="pref">Ajustes</button><button type="button" class="ok sec" data-a="copia">Guardar ou trazer cópia</button><button type="button" class="ok sec" data-a="cred">Créditos</button></div>${guarda?'':'<p class="alerta">Este navegador não deixou salvar. Antes de sair, use “Guardar cópia”.</p>'}</div>`,'capa');
+ tela(`<div class="capa menor">${SIMB}<h1>Plantão <em>24h</em></h1><p>Quem está de plantão hoje?</p><div class="slots">${D.slots.map((s,i)=>s?`<button type="button" class="slot" data-i="${i}"><b>${esc(s.nome)}</b><span>${Object.keys(ajeita(s).cks).length?'Plantão em andamento':Object.keys(s.feitos).length?(n=>n===1?'1 plantão concluído':n+' plantões concluídos')(Object.keys(s.feitos).length):'Pront{o|a|e} para começar'.replace(/\{.*?\}/,['a','o','e'][s.pron])}</span></button>`:`<button type="button" class="slot novo" data-i="${i}"><b>Novo jogo</b><span>Espaço ${i+1}</span></button>`).join('')}</div><div class="pe"><button type="button" class="ok sec" data-a="pref">Ajustes</button><button type="button" class="ok sec" data-a="copia">Guardar ou trazer cópia</button>${INST?'<button type="button" class="ok sec" data-a="inst">Instalar no aparelho</button>':''}<button type="button" class="ok sec" data-a="cred">Créditos</button></div>${guarda?'':'<p class="alerta">Este navegador não deixou salvar. Antes de sair, use “Guardar cópia”.</p>'}</div>`,'capa');
  $$('.slot',TL).forEach(b=>b.onclick=()=>{SOM.ini();const i=+b.dataset.i;if(D.slots[i]){S=ajeita(D.slots[i]);S.ap=limpaAp(S.ap);telaPlantoes();}else{fundo();telaCria(i);}});
- $('[data-a=pref]').onclick=()=>telaPref().then(telaInicio);$('[data-a=copia]').onclick=()=>telaCopia().then(telaInicio);$('[data-a=cred]').onclick=()=>{tela('<h1>Créditos</h1><p>História, desenho, bonecos, cenários, música e sons foram feitos por código para este jogo.</p><p>O 3D usa a biblioteca Three.js, de licença livre MIT. Copyright 2010-2023 Three.js Authors.</p><p>As leis vêm do Planalto e da Alepe. As decisões vêm das páginas do STF e do STJ. O texto segue a lei em vigor em 2/10/2026. Os personagens, a delegacia e o bairro são inventados.</p><p>Este jogo é para estudo. Ele não dá orientação jurídica para casos reais.</p><div class="pe"><button type="button" class="ok" data-f>Voltar</button></div>');espFecha().then(telaInicio);};}
+ if(INST)$('[data-a=inst]').onclick=async()=>{const e=INST;if(!e)return;e.prompt();await e.userChoice;INST=null;telaInicio();};$('[data-a=pref]').onclick=()=>telaPref().then(telaInicio);$('[data-a=copia]').onclick=()=>telaCopia().then(telaInicio);$('[data-a=cred]').onclick=()=>{tela('<h1>Créditos</h1><p>História, desenho, bonecos, cenários, música e sons foram feitos por código para este jogo.</p><p>O 3D usa a biblioteca Three.js, de licença livre MIT. Copyright 2010-2023 Three.js Authors.</p><p>As leis vêm do Planalto e da Alepe. As decisões vêm das páginas do STF e do STJ. O texto segue a lei em vigor em 2/10/2026. Os personagens, a delegacia e o bairro são inventados.</p><p>Este jogo é para estudo. Ele não dá orientação jurídica para casos reais.</p><div class="pe"><button type="button" class="ok" data-f>Voltar</button></div>');espFecha().then(telaInicio);};}
 function telaCria(i,muda){const n=muda?{i,nome:S.nome,pron:S.pron,ap:limpaAp(S.ap)}:{i,nome:'',pron:0,ap:apPadrao()};W3.livre(false);const mostra=()=>{W3.poe('eu',apEu(n),9.4,9.9,25);};
  const refaz=()=>{W3.tira('eu');mostra();};mostra();W3.foco(['eu'],4.6);W3.corta();W3.olha(1.12);W3.desloca(largo()?.24:0,largo()?-.02:.29,largo()?1:1.5);W3.corta();
  const sw=(k,t)=>`<fieldset><legend>${t}</legend><div class="sw">${OP[k].map((v,j)=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${n.ap[k]===v}" aria-label="${t} ${j+1}" ${NOMES[k]?'class="txt"':`style="--v:${v||'transparent'}"`}>${NOMES[k]?NOMES[k][v]:k==='oculos'&&!v?'Sem':''}</button>`).join('')}</div></fieldset>`;
  tela(`<h1>${muda?'Mudar o visual':'Quem é você?'}</h1><label class="campo">Seu nome<input id="nome" maxlength="18" autocomplete="off" placeholder="Como vão te chamar" value="${esc(n.nome)}"></label><fieldset><legend>Pronome</legend><div class="sw">${['ela','ele','elu'].map((p,j)=>`<button type="button" class="txt" data-p="${j}" aria-pressed="${j===n.pron}">${p}</button>`).join('')}</div></fieldset>${sw('roupa','Roupa')}<p class="nota">A roupa é só visual. Na história, você é da Polícia Civil, que investiga e trabalha sem farda. Quem usa farda e faz a ronda na rua é a Polícia Militar.</p>${sw('pele','Pele')}${sw('cab','Cabelo')}${sw('corCab','Cor do cabelo')}${sw('camisa','Camisa')}${sw('calca','Calça')}${sw('oculos','Óculos')}<div class="pe"><button type="button" class="ok" id="vai">${muda?'Salvar':'Começar'}</button><button type="button" class="ok sec" id="vol">Voltar</button></div>`,'cria');
  $$('[data-k]',TL).forEach(b=>b.onclick=()=>{n.ap[b.dataset.k]=b.dataset.v;$$(`[data-k=${b.dataset.k}]`,TL).forEach(x=>x.setAttribute('aria-pressed',x===b));refaz();});$$('[data-p]',TL).forEach(b=>b.onclick=()=>{n.pron=+b.dataset.p;refaz();$$('[data-p]',TL).forEach(x=>x.setAttribute('aria-pressed',x===b));});
  $('#vol').onclick=()=>{W3.olha(.86);W3.desloca(0,0);if(muda){fundo();telaPlantoes();}else telaInicio();};$('#vai').onclick=()=>{n.nome=$('#nome').value.trim().slice(0,18);if(!n.nome){$('#nome').focus();$('#nome').placeholder='Escreva um nome para começar';return;}if(muda)Object.assign(S,n);else S={...n,prim:{},quadro:{},diarios:{},feitos:{},marcas:{},cks:{}};grava();W3.olha(.86);W3.desloca(0,0);if(muda)fundo();telaPlantoes();};}
-const ROSTO=[,'caique','zuleide','naira','davi','gilson','celeste','marina','dalva','correg','caio','samira','iracema','zuleide','livia','moacir'];
+const ROSTO=[,'caique','zuleide','naira','davi','gilson','celeste','marina','dalva','correg','caio','samira','iracema','zuleide','livia','moacir','caique','iara','nestor'];
 function telaPlantoes(){run=null;barra();fecha();document.body.classList.remove('jogando');if(W3.nome!=='delegacia'||!W3.atores.jurandir)fundo();const due=vencidos().length,prontos=PLANTOES.filter(Boolean),prox=(prontos.find(p=>S.cks[p.n])||prontos.find(p=>!S.feitos[p.n])||prontos[prontos.length-1]).n;
  const feitos=prontos.filter(p=>S.feitos[p.n]).length,px=PLANTOES[prox],ck0=S.cks[prox],tudo=feitos===prontos.length&&!ck0,fala=ck0?(px.extra?'O plantão extra':'O '+px.n+'º plantão')+' ficou no meio. A cadeira ainda está quente.':tudo?'Você fechou todos os plantões. Que tal uma prova com relógio?':due?'Antes do próximo plantão, dê uma olhada no quadro. Tem caso voltando.':feitos?'Bom te ver de novo. O próximo caso já está na mesa.':'Seja bem-{vindo|vinda|vinde}. Comece pelo primeiro plantão. Eu fico por perto.';
- tela(`<div class="recebe"><img src="${ret('iracema')}" alt=""><div><h1>Olá, ${esc(S.nome)}</h1><p class="diz"><b>Iracema:</b> ${tx(fala)}</p><div class="prog" role="img" aria-label="${feitos} de ${prontos.length} plantões concluídos">${prontos.map(p=>`<i class="${S.feitos[p.n]?'f':p.n===prox?'a':''}"></i>`).join('')}</div><small>${feitos} de ${prontos.length} plantões concluídos</small></div></div>${due?`<button type="button" class="chama" data-a="quadro"><b>${due} ${due===1?'caso voltou':'casos voltaram'} ao quadro</b><span>Revise antes do próximo plantão.</span></button>`:''}<button type="button" class="chama ctb" data-a="contas"><b>Contas passo a passo</b><span>${Object.keys(S.contas||{}).length} de ${Object.keys(CONTAS).length} feitas. Lógica, Estatística e Contabilidade, do zero.</span></button><div class="pls">${prontos.map(p=>{const tt=p.n===13?'<h2 class="ext">Plantões extras</h2><p class="nota">Histórias soltas, com Português, lei penal no tempo e Contabilidade. Não mudam o final da história principal.</p>':'', ck=S.cks[p.n],d=S.diarios[p.n],ok=S.feitos[p.n],nt=d?p.questoes.filter(i=>d.prim[i]===QUESTOES[i].g).length:0;return tt+`<details class="p1"${p.n===prox?' open':''}><summary><b>${p.extra?'E'+(p.n-12):p.n}</b><img src="${ret(ROSTO[p.n])}" alt=""><span>${esc(p.nome)}<small>${d?nt+' de '+p.questoes.length+' na primeira resposta'+(ok?'':' (só questões)'):ok?'Já jogado':ck?'Continue de onde parou':'Novo'}</small></span>${ok?'<em>Concluído</em>':ck?'<em class="and">Em andamento</em>':''}</summary><p>${esc(p.resumo)}</p>${p.aviso?`<p class="nota">Aviso de tema: ${esc(p.aviso)}</p>`:''}<div class="pe">${ck?`<button type="button" class="ok" data-a="cont" data-n="${p.n}">Continuar de onde parei</button>`:''}<button type="button" class="ok${ck?' sec':''}" data-a="novo" data-n="${p.n}">${ck?'Recomeçar':ok?'Jogar de novo':'Começar o plantão'}</button><button type="button" class="ok sec" data-a="dir" data-n="${p.n}">Ir direto para as questões</button>${d?`<button type="button" class="ok sec" data-a="dia" data-n="${p.n}">Ler o diário</button>`:''}</div></details>`;}).join('')}</div><p class="nota">A história segue a ordem dos números, mas você pode abrir qualquer plantão. ${S.finais?'Finais que você já viu: '+Object.keys(S.finais).map(k=>FINAIS[k].n).join(', ')+'. Há quatro.':'A história tem quatro finais.'}</p><div class="pe"><button type="button" class="ok sec" data-a="vis">Mudar o visual</button><button type="button" class="ok sec" data-a="ini">Trocar de jogo</button><button type="button" class="ok sec" data-a="apaga">Apagar este jogo</button></div>`);doca('ini');
+ tela(`<div class="recebe"><img src="${ret('iracema')}" alt=""><div><h1>Olá, ${esc(S.nome)}</h1><p class="diz"><b>Iracema:</b> ${tx(fala)}</p><div class="prog" role="img" aria-label="${feitos} de ${prontos.length} plantões concluídos">${prontos.map(p=>`<i class="${S.feitos[p.n]?'f':p.n===prox?'a':''}"></i>`).join('')}</div><small>${feitos} de ${prontos.length} plantões concluídos</small></div></div>${due?`<button type="button" class="chama" data-a="quadro"><b>${due} ${due===1?'caso voltou':'casos voltaram'} ao quadro</b><span>Revise antes do próximo plantão.</span></button>`:''}<button type="button" class="chama ctb" data-a="contas"><b>Contas passo a passo</b><span>${Object.keys(S.contas||{}).length} de ${Object.keys(CONTAS).length} feitas. Lógica, Estatística e Contabilidade, do zero.</span></button><div class="pls">${prontos.map(p=>{const tt=p.n===13?'<h2 class="ext">Plantões extras</h2><p class="nota">Histórias soltas, com Português, lei penal no tempo, Contabilidade, Informática, Administrativo e Constitucional. Não mudam o final da história principal.</p>':'', ck=S.cks[p.n],d=S.diarios[p.n],ok=S.feitos[p.n],nt=d?p.questoes.filter(i=>d.prim[i]===QUESTOES[i].g).length:0;return tt+`<details class="p1"${p.n===prox?' open':''}><summary><b>${p.extra?'E'+(p.n-12):p.n}</b><img src="${ret(ROSTO[p.n])}" alt=""><span>${esc(p.nome)}<small>${d?nt+' de '+p.questoes.length+' na primeira resposta'+(ok?'':' (só questões)'):ok?'Já jogado':ck?'Continue de onde parou':'Novo'}</small></span>${ok?'<em>Concluído</em>':ck?'<em class="and">Em andamento</em>':''}</summary><p>${esc(p.resumo)}</p>${p.aviso?`<p class="nota">Aviso de tema: ${esc(p.aviso)}</p>`:''}<div class="pe">${ck?`<button type="button" class="ok" data-a="cont" data-n="${p.n}">Continuar de onde parei</button>`:''}<button type="button" class="ok${ck?' sec':''}" data-a="novo" data-n="${p.n}">${ck?'Recomeçar':ok?'Jogar de novo':'Começar o plantão'}</button><button type="button" class="ok sec" data-a="dir" data-n="${p.n}">Ir direto para as questões</button>${d?`<button type="button" class="ok sec" data-a="dia" data-n="${p.n}">Ler o diário</button>`:''}</div></details>`;}).join('')}</div><p class="nota">A história segue a ordem dos números, mas você pode abrir qualquer plantão. ${S.finais?'Finais que você já viu: '+Object.keys(S.finais).map(k=>FINAIS[k].n).join(', ')+'. Há quatro.':'A história tem quatro finais.'}</p><div class="pe"><button type="button" class="ok sec" data-a="vis">Mudar o visual</button><button type="button" class="ok sec" data-a="ini">Trocar de jogo</button><button type="button" class="ok sec" data-a="apaga">Apagar este jogo</button></div>`);doca('ini');
  const vai=r=>{SOM.ini();W3.desloca(0,0);some();pronta(r);};const A={contas:()=>telaContas(),treino:()=>telaTreino(),prova:()=>telaProva(),painel:()=>telaPainel(),cont:n=>vai(S.cks[n]),novo:n=>vai(novoRun(n)),dir:n=>vai(novoRun(n,true)),dia:n=>diario(S.diarios[n]),quadro:()=>telaQuadro().then(telaPlantoes),ini:telaInicio,vis:()=>{fundo();telaCria(S.i,true);},apaga:(n,b)=>{if(b.dataset.c){D.slots[S.i]=null;S=null;grava();telaInicio();}else{b.dataset.c=1;b.textContent='Toque de novo para apagar tudo';}}};
  $$('[data-a]',TL).forEach(b=>b.onclick=()=>A[b.dataset.a](+b.dataset.n,b));}
 const vencidos=()=>Object.entries(S.quadro).filter(([i,c])=>QUESTOES[i]&&c.niv<3&&c.venc<=dia()).map(x=>x[0]);
@@ -3990,7 +4635,7 @@ async function contaSolta(id){const Q=QUESTOES[id];if(!await aula(id,h=>{tela(h)
  let sel=-1;tela(`<div class="folha">${htmlQ(Q,[],{titulo:'Agora, como na prova'})}<div class="pe"><button type="button" class="ok" id="resp" disabled>Responder</button></div></div>`);$$('.op',TL).forEach(b=>b.onclick=()=>{sel=+b.dataset.i;$$('.op',TL).forEach(x=>x.setAttribute('aria-checked',x===b));$('#resp').disabled=false;});
  $('#resp').onclick=()=>{const ok=anota(id,sel);grava();SOM.ef(ok?'certo':'erro');tela(`<div class="folha">${explica(Q,sel,true)}${ok?'':'<p class="nota">Ela foi para os Casos em Aberto e volta amanhã.</p>'}<div class="pe"><button type="button" class="ok" id="vol">Voltar às contas</button></div></div>`);$('#vol').onclick=telaContas;};}
 /* ---------- revisão: treino, prova e painel ---------- */
-const CHR='plantao24h-reais',ASS=['','Lei processual e direitos do preso','Inquérito policial','Provas e perícia','Crimes contra o patrimônio','Flagrante','Casa, buscas e prova ilícita','Violência doméstica','Teoria do crime e legítima defesa','Crimes contra a Administração','Crime organizado e drogas','Prisões cautelares e fiança','ECA, armas, trânsito e Juizado','Português','Lei penal no tempo e no espaço','Contabilidade'],MATS=['Português','Direito Constitucional','Direito Penal','Processo Penal','Legislação Especial','Legislação Estadual','Raciocínio Lógico','Estatística','Contabilidade'];
+const CHR='plantao24h-reais',ASS=['','Lei processual e direitos do preso','Inquérito policial','Provas e perícia','Crimes contra o patrimônio','Flagrante','Casa, buscas e prova ilícita','Violência doméstica','Teoria do crime e legítima defesa','Crimes contra a Administração','Crime organizado e drogas','Prisões cautelares e fiança','ECA, armas, trânsito e Juizado','Português','Lei penal no tempo e no espaço','Contabilidade','Informática','Direito Administrativo','Organização do Estado e Constituição'],MATS=['Português','Direito Constitucional','Direito Penal','Processo Penal','Legislação Especial','Legislação Estadual','Raciocínio Lógico','Estatística','Contabilidade','Informática','Direito Administrativo'];
 const plDe=i=>QUESTOES[i].selo==='real'?QUESTOES[i].pl:+i.slice(1).split(/[qm]/)[0],assDe=i=>{const q=QUESTOES[i];return q.ass?q.ass:q.conta?q.mat:q.mural||q.mat==='Legislação Estadual'?'Legislação de Pernambuco':ASS[plDe(i)];};
 const nReais=()=>Object.keys(QUESTOES).filter(i=>QUESTOES[i].selo==='real').length;
 function poeReais(d){if(!d||d.app!=='plantao24h-reais'||!d.q||typeof d.q!=='object')return 0;const s=x=>typeof x==='string',L=Object.entries(d.q).filter(([i,q])=>/^r_\w+$/.test(i)&&q&&s(q.e)&&s(q.prova)&&s(q.tema)&&s(q.ass)&&s(q.f)&&MATS.includes(q.mat)&&Array.isArray(q.o)&&q.o.length===5&&q.o.every(s)&&Array.isArray(q.p)&&q.p.length===5&&q.p.every(s)&&Number.isInteger(q.g)&&q.g>=0&&q.g<5);
@@ -4061,7 +4706,7 @@ function telaMapa(){const aqui=!!(run||passeando),onde=id=>{for(const s of W3.SA
 {const mm=$('#mini'),c=mm.querySelector('canvas'),x=c.getContext('2d'),K=c.width/24;mm.onclick=()=>$('#bmapa').click();
 setInterval(()=>{const v=W3.nome==='delegacia'&&TL.hidden&&ui.hidden&&document.body.classList.contains('anda')&&document.body.classList.contains('jogando');mm.hidden=!v;if(!v||!W3.atores.eu)return;x.fillStyle='#e9dcbd';x.fillRect(0,0,c.width,c.height);const eu=W3.onde('eu');let onde='Corredor';W3.SALAS.forEach(s=>{const b=s.b,d=eu.x>=b[0]&&eu.x<b[2]&&eu.z>=b[1]&&eu.z<b[3];if(d)onde=s.nome;x.fillStyle=s.cor;x.globalAlpha=d?1:.62;x.fillRect(b[0]*K+1.5,b[1]*K+1.5,(b[2]-b[0])*K-3,(b[3]-b[1])*K-3);});x.globalAlpha=1;const p=(q,r,f)=>{x.beginPath();x.arc(q.x*K,q.z*K,r,0,7);x.fillStyle=f;x.fill();x.lineWidth=2.5;x.strokeStyle='#fff6e0';x.stroke();};Object.keys(W3.atores).forEach(a=>a!=='eu'&&p(W3.onde(a),5,'#0b333b'));p(eu,8,'#e9b949');$('#mini b').textContent=onde;},180);}
 let passeando=false;
-const DICAS={iracema:i=>['Direito Constitucional','Legislação Estadual'].includes(QUESTOES[i].mat),otavio:i=>[2,5,11,13,15].includes(plDe(i)),naira:i=>plDe(i)===3,jurandir:i=>QUESTOES[i].mat==='Direito Penal',caique:i=>[1,12].includes(plDe(i))};
+const DICAS={iracema:i=>['Direito Constitucional','Legislação Estadual'].includes(QUESTOES[i].mat),otavio:i=>[2,5,11,13,15,17].includes(plDe(i)),naira:i=>plDe(i)===3,jurandir:i=>QUESTOES[i].mat==='Direito Penal',caique:i=>[1,12,16].includes(plDe(i))};
 async function passeia(s){passeando=true;some();fecha();document.body.classList.add('jogando');W3.seco(false);W3.cena('delegacia','tarde');Object.keys(W3.atores).forEach(a=>W3.tira(a));
  [['iracema',15.2,.95,0,1],['otavio',9,.95,0,1],['jurandir',13,7.85,0,1],['caique',4.9,9.4,-90],['naira',15.7,12.9,90]].forEach(a=>J.poe(a[0],a[1],a[2],a[3],{senta:!!a[4]}));J.poe('eu',s.v[0],s.v[1],180);$('#segue').textContent='Voltar ao início';W3.segue('eu');W3.corta();
  const usou={},alvos=Object.keys(DICAS).map(id=>({id,npc:id,rot:ELENCO[id].nome,livre:1,sempre:1,faz:async()=>{const L=banco('treino',i=>!QUESTOES[i].conta&&DICAS[id](i)).filter(i=>!usou[i]),i=mistura(L)[0];if(!i){await J.fala(id,'Por hoje você já ouviu tudo o que eu sei.');return;}usou[i]=1;await J.fala(id,'[b]'+QUESTOES[i].tema+'.[/b] '+QUESTOES[i].f);}}));
@@ -4086,6 +4731,8 @@ addEventListener('resize',()=>{if(!ui.hidden){const f=/quest|humana|result/.test
 le();leReais();try{W3.inicia($('#cv'),$('#marcas'),{leve:D.pref.leve,rapido:teste});}catch(e){document.body.innerHTML='<p style="padding:24px;font:18px sans-serif">Este navegador não conseguiu abrir o 3D. Tente pelo Chrome atualizado.</p>';throw e;}
 W3.aoLento=()=>{if(D.pref.leve)return;D.pref.leve=true;W3.modoLeve(true);grava();aviso('<span class="mais">Modo leve ligado para o jogo ficar mais fluido</span>',4000);};
 aplica();telaInicio();
+/* Aplicativo: só pelo site. No arquivo baixado, não há o que instalar. */
+if(location.protocol==='https:'||/[?&]app\b/.test(location.search)){if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;if($('#tela .slots')&&!$('[data-a=inst]'))telaInicio();});addEventListener('appinstalled',()=>{INST=null;const b=$('[data-a=inst]');if(b)b.remove();});}
 if(teste)window.T24={leReais,FINAIS,set rel(n){PV&&(PV.resta=n);},get run(){return run;},get S(){return S;},get D(){return D;},dia,tx};
 })();
 </script>

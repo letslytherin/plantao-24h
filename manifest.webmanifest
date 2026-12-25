@@ -1,0 +1,18 @@
+{
+ "id": "./plantao-24h.html",
+ "name": "Plantão 24h",
+ "short_name": "Plantão 24h",
+ "description": "Jogo de estudo em 3D para Agente da PC-PE",
+ "start_url": "./plantao-24h.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "lang": "pt-BR",
+ "background_color": "#0b333b",
+ "theme_color": "#0b333b",
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
