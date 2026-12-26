@@ -32,7 +32,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('rua','noite','22:45',{seco:1});
- j.poe('eu',2.6,3.6,-60);j.poe('jurandir',3.8,3.8,-90);j.poe('artur',2,.35,0,{senta:1});j.poe('pmdan',.6,2,60);j.poe('silvio',3.4,1.4,-60);j.poe('fig1',-2.4,1.8,80);
+ j.poe('eu',2.6,3.6,-60);j.poe('jurandir',4.6,1.9,-90);j.poe('artur',2,.35,0,{senta:1});j.poe('pmdan',.6,2,60);j.poe('silvio',3.4,1.4,-60);j.poe('fig1',-2.4,1.8,80);
  await j.titulo('22:45','O carro que não parou','Segunda ocorrência');
  await j.narra('Música em três janelas diferentes. Na esquina, uma bicicleta torta e um senhor sentado no degrau, com a perna esticada e um saco de gelo. Está bem, e está bravo.');
  await j.fala('artur','O primeiro bateu em mim e foi embora! O segundo, coitado, freou, a roda escorregou e me empurrou de novo. Mas esse ficou. Esse chamou ajuda.');
@@ -44,7 +44,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','noite','00:15',{seco:1});
- j.poe('eu',21,3.35,180,{senta:1});j.poe('otto',21,1.1,0,{senta:1});j.poe('samira',22.25,2.2,-90,{senta:1});j.poe('otavio',19.75,2.2,90,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});j.poe('naira',16.9,11.1,0);j.poe('caique',12.4,10.2,180);
+ j.poe('eu',21,3.35,180,{senta:1});j.poe('otto',21,1.1,0,{senta:1});j.poe('samira',22.25,2.2,-90,{senta:1});j.poe('otavio',19.75,2.2,90,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});j.poe('naira',16.9,11.42,0);j.poe('caique',12.4,10.2,180);
  await j.titulo('00:15','O porta-malas','Sala de oitivas');
  await j.fala('otto','Eu saí porque ninguém é obrigado a se acusar. Está na Constituição. Não está, doutora?');
  await j.narra('Samira abre a boca, pensa e fecha. Olha para você, curiosa.');
@@ -61,7 +61,7 @@ async j=>{
 async j=>{
  const a=j.antes;
  await j.lugar('delegacia','noite','01:40',{seco:1});
- j.poe('eu',4.9,8,-90);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('naira',16.9,11.1,0);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('caique',6.85,12.7,90,{senta:1});j.poe('samira',14,2.9,130);
+ j.poe('eu',4.9,8,-90);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('naira',16.9,11.42,0);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('caique',6.85,12.7,90,{senta:1});j.poe('samira',14,2.9,130);
  await j.titulo('01:40','Quem volta','Recepção');
  await j.narra('Noite de festa é assim: a porta não para. Só que, hoje, ninguém veio registrar nada.');
  j.poe('marina',2.5,8.1,90);

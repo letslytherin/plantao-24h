@@ -4,7 +4,7 @@
 const T=THREE,V3=T.Vector3;
 if(T.ColorManagement){T.ColorManagement.enabled=true;T.ColorManagement.legacyMode=false;}
 let ESC=1,R,cv,cena,cam,W=1,H=1,nome='',hora='manha',leve=false,rapido=false,K=null,lab,aoChao=null,aoAlvo=null;
-const atores={},rot=[];let paredes=[],portais=[],emFoco=[],alvos=[],chuva=null,anel,luzes={},t0=0,quadros=0,lento=0;
+const atores={},rot=[];let paredes=[],divisas=[],portais=[],emFoco=[],alvos=[],chuva=null,anel,luzes={},t0=0,quadros=0,lento=0;
 const orb={az:.55,po:.86,d:17,c:new V3(12,0,8),alvo:{d:17,c:new V3(12,0,8),az:null,po:null},ox:0,oy:0,tox:0,toy:0,zz:1,tz:1};
 
 /* ---------- geometria junta: quase tudo vira uma malha só ---------- */
@@ -38,7 +38,7 @@ const mtx=(x,y,z,o={},w=1,h=1,d=1)=>new T.Matrix4().compose(new V3(x,y,z),new T.
 const caixa=new T.BoxGeometry(1,1,1);
 function construtor(){const L={liso:new Lote(),luz:new Lote(),vidro:new Lote(),fosco:new Lote(),espelho:new Lote()},sol=[];let M=new T.Matrix4(),alvoL=null,prof=0;
  const k={L,sol,extra:[],
- poe(g,c,m,o){const f=M.clone().multiply(m);(alvoL||(o.luz?L.luz:o.vidro?L.vidro:o.fosco?L.fosco:o.espelho?L.espelho:L.liso)).add(g,c,f);return f;},
+ poe(g,c,m,o){const f=M.clone().multiply(m);(alvoL&&alvoL.liso?alvoL[o.vidro?'vidro':o.fosco?'fosco':'liso']:alvoL||(o.luz?L.luz:o.vidro?L.vidro:o.fosco?L.fosco:o.espelho?L.espelho:L.liso)).add(g,c,f);return f;},
  solido(f,w,h,d){const a=[9e9,-9e9,9e9,-9e9];let y0=9e9,y1=-9e9;for(let i=0;i<8;i++){v.set((i&1?.5:-.5)*w,(i&2?.5:-.5)*h,(i&4?.5:-.5)*d).applyMatrix4(f);a[0]=Math.min(a[0],v.x);a[1]=Math.max(a[1],v.x);a[2]=Math.min(a[2],v.z);a[3]=Math.max(a[3],v.z);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y);}if(y0<1&&y1>.18)sol.push(a);},
  b(w,h,d,c,x=0,y=0,z=0,o={}){const f=k.poe(rbox(w,h,d,o.r??.035),c,mtx(x,y+h/2,z,o),o);if(!o.oco)k.solido(f,w,h,d);return k;},
  c(r,h,c,x=0,y=0,z=0,o={}){const f=k.poe(cil(o.r2??r,r,h,o.s||18),c,mtx(x,y+h/2,z,o),o);if(!o.oco)k.solido(f,r*2,h,r*2);return k;},

@@ -37,7 +37,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','noite','19:00');
- j.poe('eu',15.2,3,180);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('amaro',21,8.1,0,{senta:1});j.poe('naira',16.9,11.1,0);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('caique',12.4,10.2,180);
+ j.poe('eu',15.2,3,180);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('amaro',21,8.1,0,{senta:1});j.poe('naira',16.9,11.42,0);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('caique',12.4,10.2,180);
  await j.titulo('19:00','Cada ferramenta tem uma chave','Sala da delegada');
  await j.fala('caique','E a escuta? Agora pode? No segundo plantão, a senhora disse que era cedo.');
  await j.fala('iracema','Era cedo. Me diga o que faria ser proibido ainda hoje.');

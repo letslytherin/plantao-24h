@@ -69,7 +69,7 @@ cena:async j=>{await j.lugar('farol','manha','08:00');j.poe('eu',5.6,3.2,-160);j
 pede:'Hoje a rua vai andar de vela na mão até a prefeitura acender os postes. Disseram que a gente precisa de licença. Precisa?',
 depois:'Acenderam quatro postes. Faltam dois. Já guardei as velas para quinta-feira.',
 fim:m=>m.a==='ok'?'Trinta pessoas andaram de vela na mão. Ninguém pediu licença. Todo mundo foi avisado.':'A caminhada atrasou uma hora por causa de uma licença que não existe. As velas queimaram pela metade.',
-cena:async j=>{await j.lugar('rua','tarde','17:20');j.poe('eu',2.6,3.6,-60);j.poe('alzira',.6,2.4,60);j.poe('arnaldo',3.4,1.4,-60);j.poe('fig1',-2.4,1.8,80);j.poe('jurandir',4.8,3.9,-90);
+cena:async j=>{await j.lugar('rua','tarde','17:20');j.poe('eu',2.6,3.6,-60);j.poe('alzira',.6,2.4,60);j.poe('arnaldo',3.4,1.4,-60);j.poe('fig1',-2.4,1.8,80);j.poe('jurandir',4.6,1.9,-90);
  await j.fala('arnaldo','Eu trabalho com um vereador. Ele acha esta reunião muito inconveniente.');
  await j.explora('Leia o aviso e ouça Arnaldo',[{id:'j',npc:'jurandir',rot:'Jurandir',faz:async()=>{await j.fala('jurandir','Ela mandou aviso por escrito, com dia, hora e caminho. Não há outra reunião marcada aqui. E a coisa mais perigosa que vi foi uma vela.');j.pista('O aviso','Enviado antes, com dia, hora e caminho. Sem outra reunião no local.');}},
   {id:'a',npc:'arnaldo',rot:'Arnaldo',faz:async()=>{await j.fala('arnaldo','Se não der para proibir a caminhada, o vereador quer fechar a associação delas. De vez.');j.pista('Arnaldo','O vereador quer acabar com a associação.');}}]);

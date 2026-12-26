@@ -87,7 +87,7 @@ async j=>{
 async j=>{
  await j.lugar('delegacia','manha','10:30');
  const ok=j.certa('p3q1','p3q5')&&j.m('mao')==='parou';
- j.poe('eu',16.9,13.6,180);j.poe('naira',16.9,11.1,0);j.poe('jurandir',18.4,12.4,-90);j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',8,12,0);
+ j.poe('eu',16.9,13.6,180);j.poe('naira',16.9,11.42,0);j.poe('jurandir',15.4,12.8,110);j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',8,12,0);
  await j.titulo('10:30','Vestígios','A cápsula vai falar');
  await j.fala('naira','Vou abrir para comparar com o banco de armas. Quem está perto aprende. O que eu faço com este lacre depois que romper?');
  await j.q('p3q7',{ok:async()=>{await j.narra('Ela põe o lacre velho dentro da embalagem nova, como quem guarda uma carta antiga.');},x:async()=>{await j.fala('naira','Daqui a um ano alguém vai perguntar se fui eu mesma que abri. O papel precisa responder por mim.');}});

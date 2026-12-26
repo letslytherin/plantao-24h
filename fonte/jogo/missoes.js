@@ -2,7 +2,7 @@
 window.LUGARES={
 delegacia:{nome:'Delegacia',cor:'#0f4a54',m:[36,36,28,59],luz:'manha',eu:[4.6,8.6,-120],gente:[['otavio',9,.95,0,1],['iracema',15.2,.95,0,1],['jurandir',13,7.85,0,1],['naira',15.7,12.9,90],['caique',4.9,9.4,-90]]},
 loja:{nome:'Armarinho',cor:'#a8691c',m:[3,5,26,24],luz:'manha',eu:[5.5,7.2,180],gente:[['caique',3.4,6.4,120]]},
-rua:{nome:'Rua dos Sobrados',cor:'#7c2f42',m:[35,5,29,24],luz:'tarde',eu:[2.6,3.6,-60],gente:[['jurandir',4.6,3.9,-90],['fig1',-2.4,1.8,80]]},
+rua:{nome:'Rua dos Sobrados',cor:'#7c2f42',m:[35,5,29,24],luz:'tarde',eu:[2.6,3.6,-60],gente:[['jurandir',4.6,1.9,-110],['fig1',-2.4,1.8,80]]},
 praca:{nome:'Praça',cor:'#4b7a35',m:[3,36,28,27],luz:'tarde',eu:[2.4,3.6,-150],gente:[['caique',4.6,3.8,-120],['nestor',6,-.2,-90]]},
 feira:{nome:'Feira',cor:'#b5583f',m:[70,36,27,27],luz:'manha',eu:[-3.4,2.8,-160],gente:[['jurandir',-6.4,3,120],['gilson',2.6,1.9,180]]},
 farol:{nome:'Rua do Farol',cor:'#3d5566',m:[70,5,27,24],luz:'manha',eu:[5.6,3.2,-160],gente:[['naira',7.6,2.6,-110],['ivone',9.4,.75,0,1]]},
@@ -75,7 +75,7 @@ cena:async j=>{await j.lugar('delegacia','manha','10:05');j.poe('eu',5.4,7.4,60)
 pede:'Tem uma ambulância parada na esquina e uma moto no meio da rua. Preciso de alguém calmo aqui.',
 depois:'A senhora da ambulância voltou para casa. Mandou bolo. Já acabou.',
 fim:m=>m.a==='ok'&&m.b==='ok'?'A ambulância passou, e os dois fatos foram para o papel com os nomes certos.':'A ambulância passou. No papel, porém, um dos nomes saiu trocado e precisou de correção.',
-cena:async j=>{await j.lugar('rua','tarde','16:30');j.poe('eu',2.6,3.6,-60);j.poe('pmdan',.6,2.4,60);j.poe('silvio',3.4,1.4,-60);j.poe('beto',-2.4,1.8,80);j.poe('jurandir',4.8,3.9,-90);
+cena:async j=>{await j.lugar('rua','tarde','16:30');j.poe('eu',2.6,3.6,-60);j.poe('pmdan',.6,2.4,60);j.poe('silvio',3.4,1.4,-60);j.poe('beto',-2.4,1.8,80);j.poe('jurandir',4.6,1.9,-90);
  await j.fala('pmdan','Senhor Sílvio, a ambulância precisa passar. Tire a moto do meio da rua, por favor. É uma ordem.');
  await j.narra('Sílvio olha para a moto. Olha para a cabo. Cruza os braços e não sai do lugar.');
  await j.explora('Entenda o que houve',[{id:'s',npc:'silvio',rot:'Sílvio',faz:async()=>{await j.fala('silvio','Não falei nada. Não encostei em ninguém. Só não estou com vontade.');j.pista('Sílvio','Entendeu a ordem e não cumpriu. Sem ofensa e sem violência.');}},

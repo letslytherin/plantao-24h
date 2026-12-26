@@ -27,7 +27,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','noite','19:15');
- j.poe('eu',16.9,13.6,180);j.poe('naira',16.9,11.1,0);j.poe('caique',18.4,12.4,-90);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});
+ j.poe('eu',16.9,13.6,180);j.poe('naira',16.9,11.42,0);j.poe('caique',15.4,12.8,110);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});
  await j.titulo('19:15','Dois celulares na mesa','Segunda ocorrência');
  await j.fala('naira','Este caiu na calçada quando um homem fugiu da feira, ontem. Ninguém sabe quem é. E este estava no bolso de Leandro.');
  await j.fala('caique','Os dois estão sem senha. Dá para olhar agora, rapidinho?');

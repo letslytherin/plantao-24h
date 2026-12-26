@@ -9,7 +9,7 @@ fontes:[
 cenas:[
 async j=>{
  await j.lugar('delegacia','manha','Dia 1, 10:00');
- j.poe('eu',19.4,12.1,90);j.poe('heitor',21.6,14.15,180,{senta:1});j.poe('samira',20.2,11.2,60);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',12.4,10.2,180);j.poe('jurandir',13,7.85,0,{senta:1});
+ j.poe('eu',19.4,12.1,90);j.poe('heitor',21.6,14.15,180,{senta:1});j.poe('samira',20.3,11.7,60);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',12.4,10.2,180);j.poe('jurandir',13,7.85,0,{senta:1});
  await j.titulo('Plantão 11','Cinco dias','Dia 1. Segunda-feira, dez da manhã.');
  await j.narra('O juiz leu o depoimento de Amaro, as etiquetas e o contrato do galpão. Decretou a prisão temporária de Heitor por cinco dias.');
  await j.fala('heitor','Isto é um engano. Eu alugo um galpão. Quem aluga casa responde pelo que o inquilino cozinha?');

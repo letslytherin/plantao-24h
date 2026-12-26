@@ -28,7 +28,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','noite','01:30');
- j.poe('eu',18.6,12.4,-60);j.poe('naira',16.9,11.1,0);j.poe('jurandir',14.8,12.2,90);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('arnaldo',21,1.1,0,{senta:1});
+ j.poe('eu',16.9,13.4,180);j.poe('naira',16.9,11.42,0);j.poe('jurandir',14.8,12.2,90);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('arnaldo',21,1.1,0,{senta:1});
  await j.titulo('01:30','A linha do tempo','Sala de vestígios');
  await j.narra('Naira prende uma fita no chão, de parede a parede. Põe quatro cartões na sua mão. A câmera da padaria em frente gravou tudo, sem som.');
  await j.ordem('A linha do tempo','O que aconteceu primeiro?',['Edson entra pela janela dos fundos.','Arnaldo desce a escada e acende a luz.','Edson larga a caixa e corre para a rua.','Arnaldo chega à porta e atira.'],'Quatro cartões, onze segundos. Entre o terceiro e o quarto, Naira deixa um espaço vazio. “É aqui”, ela diz.');
@@ -88,7 +88,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','tarde','14:20');
- j.poe('eu',21,3.35,180,{senta:1});j.poe('cicero',21,1.1,0,{senta:1});j.poe('otavio',19.75,2.2,90,{senta:1});j.poe('naira',16.9,11.1,0);j.poe('caique',12.4,10.2,180);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
+ j.poe('eu',21,3.35,180,{senta:1});j.poe('cicero',21,1.1,0,{senta:1});j.poe('otavio',19.75,2.2,90,{senta:1});j.poe('naira',16.9,11.42,0);j.poe('caique',12.4,10.2,180);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
  await j.titulo('14:20','“Defendi minha honra”','Primeira ocorrência');
  await j.narra('A esposa de Cícero está em outro lugar, segura, com o irmão dela. Aqui, só ele, a mesa e a digitação de Otávio.');
  await j.fala('cicero','Escreva aí: legítima defesa da honra. Meu tio usou isso uma vez. Foi absolvido.');

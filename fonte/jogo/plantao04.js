@@ -10,7 +10,7 @@ fontes:[
 cenas:[
 async j=>{
  await j.lugar('delegacia','manha','09:00');
- j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('beto',2.5,8.1,90);j.poe('lucia',1.3,10,0,{senta:1});j.poe('davi',1.3,5.7,0,{senta:1});j.poe('moacir',1.8,11.2,60);j.poe('alzira',2.9,10,0);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('beto',2.5,8.1,90);j.poe('lucia',1.3,10,0,{senta:1});j.poe('davi',1.3,5.7,0,{senta:1});j.poe('moacir',1.9,9,60);j.poe('alzira',2.9,10,0);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
  await j.titulo('Plantão 4','Quem levou?','Sexta-feira de chuva. Cinco pessoas, um balcão.');
  await j.narra('A fila faz uma curva em volta do vaso de planta. Todo mundo perdeu alguma coisa. Ninguém perdeu do mesmo jeito.');
  await j.fala('caique','Vou chamar todos de “vítima de roubo”. Assim anda mais rápido.');
@@ -90,7 +90,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','tarde','17:20');
- j.poe('eu',21,3.35,180,{senta:1});j.poe('tiago',21,1.1,0,{senta:1});j.poe('otavio',19.75,2.2,90,{senta:1});j.poe('iracema',18.8,4.6,60);j.poe('jurandir',13,7.85,0,{senta:1});
+ j.poe('eu',21,3.35,180,{senta:1});j.poe('tiago',21,1.1,0,{senta:1});j.poe('otavio',19.75,2.2,90,{senta:1});j.poe('iracema',18.8,5.1,60);j.poe('jurandir',13,7.85,0,{senta:1});
  await j.titulo('17:20','Barato demais','Segunda ocorrência');
  await j.fala('tiago','Eu mesmo vim. Comprei este celular ontem, na feira. Quando liguei, apareceu um aviso: “Aparelho bloqueado por roubo”.');
  await j.fala('tiago','Era um décimo do preço. Sem caixa, sem nota. O homem disse que era promoção de mudança. Eu quis acreditar.');

@@ -20,7 +20,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','noite','20:40');
- j.poe('eu',16.9,13.4,180);j.poe('naira',16.9,11.1,0);j.poe('livia',18.2,12.6,-110);j.poe('jurandir',15.4,12.8,110);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
+ j.poe('eu',16.9,13.4,180);j.poe('naira',16.9,11.42,0);j.poe('livia',17.45,13.9,-150);j.poe('jurandir',15.4,12.8,110);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
  await j.titulo('20:40','Papel no varal','Bancada de Naira');
  await j.narra('Naira estendeu um barbante. As folhas secam em fila, presas com pregadores. O cheiro é de chuva e cola velha.');
  await j.fala('naira','Esta aqui fala de uma lei que durou três meses. Já acabou. Jogo fora?');
@@ -50,7 +50,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','noite','23:50');
- j.poe('eu',9,6.4,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('livia',10.6,4.6,-140);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('caique',7.4,5,120);j.poe('iracema',12.2,4.6,-120);
+ j.poe('eu',9,6.4,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('livia',10.6,5.1,-140);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('caique',7.4,5,120);j.poe('iracema',12.2,5.1,-120);
  await j.titulo('23:50','Coisa pequena','As últimas quatro pastas');
  await j.narra('Sobraram quatro pastas finas. Na primeira, um homem levou um xampu de um mercado e foi absolvido.');
  await j.fala('jurandir','Absolvido? Mas ele levou. Está na câmera.');

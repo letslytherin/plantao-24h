@@ -22,7 +22,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','noite','22:00');
- j.poe('eu',16.9,13.2,180);j.poe('naira',16.9,11.1,0);j.poe('caique',15.4,12.8,110);j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
+ j.poe('eu',16.9,13.2,180);j.poe('naira',16.9,11.42,0);j.poe('caique',15.4,12.8,110);j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
  await j.titulo('22:00','A gaveta de Naira','Bancada de Naira');
  await j.narra('Naira abre uma gaveta com chave. Dentro, três discos com etiquetas: domingo, segunda e terça.');
  await j.fala('naira','Eu faço cópia todo dia e guardo fora da rede. Riam de mim em março. Podem rir agora.');

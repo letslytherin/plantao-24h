@@ -138,7 +138,7 @@ h1,h2,h3,h4,button,legend,summary,.cab,.tit,.selo,.mem,#hora,.pvt b,.alvo,.nome,
 h1,h2,.tit h2,.diario h1,.diario h2,.pls summary>b,.pls summary span,.finalt b,.entrar,.mapa b,.cidade b,.capa h1,#hora,.mem{font-family:var(--fz);letter-spacing:.005em}.op,.op b{font-family:inherit}
 .papel h1{font-weight:700}.papel p,.folha p,.fala p{font-family:"Segoe UI",Roboto,system-ui,sans-serif}
 .papel{border:1px solid #ffffff;box-shadow:0 24px 60px #050d1899;border-radius:24px}#tela{background:linear-gradient(#0a1626c9,#0a1626e6);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}#tela.capa{-webkit-backdrop-filter:none;backdrop-filter:none}#tela.cria{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.fala{border:1px solid #fff;border-left:9px solid var(--p,var(--deb));background:#fbfcfdf5;border-radius:20px;box-shadow:0 14px 40px #050d1880}.fala img{border-radius:16px;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--p,var(--ambar))}.fala h3{font-size:1.18rem;font-weight:700}.fala h3 small{font-size:.9rem;font-weight:500}
+.fala{border:1px solid #fff;border-left:9px solid var(--p,var(--deb));background:#fbfcfd;border-radius:20px;box-shadow:0 14px 40px #050d1880}.fala img{border-radius:16px;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--p,var(--ambar))}.fala h3{font-size:1.18rem;font-weight:700}.fala h3 small{font-size:.9rem;font-weight:500}
 .fala.narra{background:var(--vd);border:1px solid var(--bd);border-left:9px solid var(--ambar)}.narra p{font-style:normal;font-size:1.12rem}
 .fala .seg,.ok,#segue,#usar,.entrar{border-radius:30px}.fala .seg{font-size:1rem}.ok{box-shadow:0 6px 16px #0a162640;background:linear-gradient(#27507d,#1a3a5e)}.ok.sec{background:#e4eaf0;box-shadow:none}.entrar{background:linear-gradient(#f1cd78,#dba93f);color:#14253a;box-shadow:0 10px 26px #050d1866}
 #ui.quest,#ui.result,#ui.humana{border-left:0;box-shadow:-14px 0 44px #050d1880;border-radius:24px 0 0 24px}.tit{background:var(--vd);border:1px solid var(--bd);box-shadow:0 24px 60px #050d18aa}.tit h2{font-weight:700}
@@ -4016,7 +4016,7 @@ async j=>{
 async j=>{
  await j.lugar('delegacia','manha','10:30');
  const ok=j.certa('p3q1','p3q5')&&j.m('mao')==='parou';
- j.poe('eu',16.9,13.6,180);j.poe('naira',16.9,11.1,0);j.poe('jurandir',18.4,12.4,-90);j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',8,12,0);
+ j.poe('eu',16.9,13.6,180);j.poe('naira',16.9,11.42,0);j.poe('jurandir',15.4,12.8,110);j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',8,12,0);
  await j.titulo('10:30','Vestígios','A cápsula vai falar');
  await j.fala('naira','Vou abrir para comparar com o banco de armas. Quem está perto aprende. O que eu faço com este lacre depois que romper?');
  await j.q('p3q7',{ok:async()=>{await j.narra('Ela põe o lacre velho dentro da embalagem nova, como quem guarda uma carta antiga.');},x:async()=>{await j.fala('naira','Daqui a um ano alguém vai perguntar se fui eu mesma que abri. O papel precisa responder por mim.');}});
@@ -4044,7 +4044,7 @@ fontes:[
 cenas:[
 async j=>{
  await j.lugar('delegacia','manha','09:00');
- j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('beto',2.5,8.1,90);j.poe('lucia',1.3,10,0,{senta:1});j.poe('davi',1.3,5.7,0,{senta:1});j.poe('moacir',1.8,11.2,60);j.poe('alzira',2.9,10,0);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ j.poe('eu',4.9,8,-90);j.poe('caique',4.9,9.4,-90);j.poe('beto',2.5,8.1,90);j.poe('lucia',1.3,10,0,{senta:1});j.poe('davi',1.3,5.7,0,{senta:1});j.poe('moacir',1.9,9,60);j.poe('alzira',2.9,10,0);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
  await j.titulo('Plantão 4','Quem levou?','Sexta-feira de chuva. Cinco pessoas, um balcão.');
  await j.narra('A fila faz uma curva em volta do vaso de planta. Todo mundo perdeu alguma coisa. Ninguém perdeu do mesmo jeito.');
  await j.fala('caique','Vou chamar todos de “vítima de roubo”. Assim anda mais rápido.');
@@ -4124,7 +4124,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','tarde','17:20');
- j.poe('eu',21,3.35,180,{senta:1});j.poe('tiago',21,1.1,0,{senta:1});j.poe('otavio',19.75,2.2,90,{senta:1});j.poe('iracema',18.8,4.6,60);j.poe('jurandir',13,7.85,0,{senta:1});
+ j.poe('eu',21,3.35,180,{senta:1});j.poe('tiago',21,1.1,0,{senta:1});j.poe('otavio',19.75,2.2,90,{senta:1});j.poe('iracema',18.8,5.1,60);j.poe('jurandir',13,7.85,0,{senta:1});
  await j.titulo('17:20','Barato demais','Segunda ocorrência');
  await j.fala('tiago','Eu mesmo vim. Comprei este celular ontem, na feira. Quando liguei, apareceu um aviso: “Aparelho bloqueado por roubo”.');
  await j.fala('tiago','Era um décimo do preço. Sem caixa, sem nota. O homem disse que era promoção de mudança. Eu quis acreditar.');
@@ -4286,7 +4286,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','noite','19:15');
- j.poe('eu',16.9,13.6,180);j.poe('naira',16.9,11.1,0);j.poe('caique',18.4,12.4,-90);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});
+ j.poe('eu',16.9,13.6,180);j.poe('naira',16.9,11.42,0);j.poe('caique',15.4,12.8,110);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});
  await j.titulo('19:15','Dois celulares na mesa','Segunda ocorrência');
  await j.fala('naira','Este caiu na calçada quando um homem fugiu da feira, ontem. Ninguém sabe quem é. E este estava no bolso de Leandro.');
  await j.fala('caique','Os dois estão sem senha. Dá para olhar agora, rapidinho?');
@@ -4536,7 +4536,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','noite','01:30');
- j.poe('eu',18.6,12.4,-60);j.poe('naira',16.9,11.1,0);j.poe('jurandir',14.8,12.2,90);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('arnaldo',21,1.1,0,{senta:1});
+ j.poe('eu',16.9,13.4,180);j.poe('naira',16.9,11.42,0);j.poe('jurandir',14.8,12.2,90);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('arnaldo',21,1.1,0,{senta:1});
  await j.titulo('01:30','A linha do tempo','Sala de vestígios');
  await j.narra('Naira prende uma fita no chão, de parede a parede. Põe quatro cartões na sua mão. A câmera da padaria em frente gravou tudo, sem som.');
  await j.ordem('A linha do tempo','O que aconteceu primeiro?',['Edson entra pela janela dos fundos.','Arnaldo desce a escada e acende a luz.','Edson larga a caixa e corre para a rua.','Arnaldo chega à porta e atira.'],'Quatro cartões, onze segundos. Entre o terceiro e o quarto, Naira deixa um espaço vazio. “É aqui”, ela diz.');
@@ -4596,7 +4596,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','tarde','14:20');
- j.poe('eu',21,3.35,180,{senta:1});j.poe('cicero',21,1.1,0,{senta:1});j.poe('otavio',19.75,2.2,90,{senta:1});j.poe('naira',16.9,11.1,0);j.poe('caique',12.4,10.2,180);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
+ j.poe('eu',21,3.35,180,{senta:1});j.poe('cicero',21,1.1,0,{senta:1});j.poe('otavio',19.75,2.2,90,{senta:1});j.poe('naira',16.9,11.42,0);j.poe('caique',12.4,10.2,180);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
  await j.titulo('14:20','“Defendi minha honra”','Primeira ocorrência');
  await j.narra('A esposa de Cícero está em outro lugar, segura, com o irmão dela. Aqui, só ele, a mesa e a digitação de Otávio.');
  await j.fala('cicero','Escreva aí: legítima defesa da honra. Meu tio usou isso uma vez. Foi absolvido.');
@@ -4769,7 +4769,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','noite','19:00');
- j.poe('eu',15.2,3,180);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('amaro',21,8.1,0,{senta:1});j.poe('naira',16.9,11.1,0);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('caique',12.4,10.2,180);
+ j.poe('eu',15.2,3,180);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('amaro',21,8.1,0,{senta:1});j.poe('naira',16.9,11.42,0);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('caique',12.4,10.2,180);
  await j.titulo('19:00','Cada ferramenta tem uma chave','Sala da delegada');
  await j.fala('caique','E a escuta? Agora pode? No segundo plantão, a senhora disse que era cedo.');
  await j.fala('iracema','Era cedo. Me diga o que faria ser proibido ainda hoje.');
@@ -4849,7 +4849,7 @@ fontes:[
 cenas:[
 async j=>{
  await j.lugar('delegacia','manha','Dia 1, 10:00');
- j.poe('eu',19.4,12.1,90);j.poe('heitor',21.6,14.15,180,{senta:1});j.poe('samira',20.2,11.2,60);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',12.4,10.2,180);j.poe('jurandir',13,7.85,0,{senta:1});
+ j.poe('eu',19.4,12.1,90);j.poe('heitor',21.6,14.15,180,{senta:1});j.poe('samira',20.3,11.7,60);j.poe('iracema',15.2,.95,0,{senta:1});j.poe('otavio',9,.95,0,{senta:1});j.poe('caique',12.4,10.2,180);j.poe('jurandir',13,7.85,0,{senta:1});
  await j.titulo('Plantão 11','Cinco dias','Dia 1. Segunda-feira, dez da manhã.');
  await j.narra('O juiz leu o depoimento de Amaro, as etiquetas e o contrato do galpão. Decretou a prisão temporária de Heitor por cinco dias.');
  await j.fala('heitor','Isto é um engano. Eu alugo um galpão. Quem aluga casa responde pelo que o inquilino cozinha?');
@@ -4963,7 +4963,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('rua','noite','22:45',{seco:1});
- j.poe('eu',2.6,3.6,-60);j.poe('jurandir',3.8,3.8,-90);j.poe('artur',2,.35,0,{senta:1});j.poe('pmdan',.6,2,60);j.poe('silvio',3.4,1.4,-60);j.poe('fig1',-2.4,1.8,80);
+ j.poe('eu',2.6,3.6,-60);j.poe('jurandir',4.6,1.9,-90);j.poe('artur',2,.35,0,{senta:1});j.poe('pmdan',.6,2,60);j.poe('silvio',3.4,1.4,-60);j.poe('fig1',-2.4,1.8,80);
  await j.titulo('22:45','O carro que não parou','Segunda ocorrência');
  await j.narra('Música em três janelas diferentes. Na esquina, uma bicicleta torta e um senhor sentado no degrau, com a perna esticada e um saco de gelo. Está bem, e está bravo.');
  await j.fala('artur','O primeiro bateu em mim e foi embora! O segundo, coitado, freou, a roda escorregou e me empurrou de novo. Mas esse ficou. Esse chamou ajuda.');
@@ -4975,7 +4975,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','noite','00:15',{seco:1});
- j.poe('eu',21,3.35,180,{senta:1});j.poe('otto',21,1.1,0,{senta:1});j.poe('samira',22.25,2.2,-90,{senta:1});j.poe('otavio',19.75,2.2,90,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});j.poe('naira',16.9,11.1,0);j.poe('caique',12.4,10.2,180);
+ j.poe('eu',21,3.35,180,{senta:1});j.poe('otto',21,1.1,0,{senta:1});j.poe('samira',22.25,2.2,-90,{senta:1});j.poe('otavio',19.75,2.2,90,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});j.poe('naira',16.9,11.42,0);j.poe('caique',12.4,10.2,180);
  await j.titulo('00:15','O porta-malas','Sala de oitivas');
  await j.fala('otto','Eu saí porque ninguém é obrigado a se acusar. Está na Constituição. Não está, doutora?');
  await j.narra('Samira abre a boca, pensa e fecha. Olha para você, curiosa.');
@@ -4992,7 +4992,7 @@ async j=>{
 async j=>{
  const a=j.antes;
  await j.lugar('delegacia','noite','01:40',{seco:1});
- j.poe('eu',4.9,8,-90);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('naira',16.9,11.1,0);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('caique',6.85,12.7,90,{senta:1});j.poe('samira',14,2.9,130);
+ j.poe('eu',4.9,8,-90);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});j.poe('naira',16.9,11.42,0);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('caique',6.85,12.7,90,{senta:1});j.poe('samira',14,2.9,130);
  await j.titulo('01:40','Quem volta','Recepção');
  await j.narra('Noite de festa é assim: a porta não para. Só que, hoje, ninguém veio registrar nada.');
  j.poe('marina',2.5,8.1,90);
@@ -5183,7 +5183,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','noite','20:40');
- j.poe('eu',16.9,13.4,180);j.poe('naira',16.9,11.1,0);j.poe('livia',18.2,12.6,-110);j.poe('jurandir',15.4,12.8,110);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
+ j.poe('eu',16.9,13.4,180);j.poe('naira',16.9,11.42,0);j.poe('livia',17.45,13.9,-150);j.poe('jurandir',15.4,12.8,110);j.poe('otavio',9,.95,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
  await j.titulo('20:40','Papel no varal','Bancada de Naira');
  await j.narra('Naira estendeu um barbante. As folhas secam em fila, presas com pregadores. O cheiro é de chuva e cola velha.');
  await j.fala('naira','Esta aqui fala de uma lei que durou três meses. Já acabou. Jogo fora?');
@@ -5213,7 +5213,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','noite','23:50');
- j.poe('eu',9,6.4,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('livia',10.6,4.6,-140);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('caique',7.4,5,120);j.poe('iracema',12.2,4.6,-120);
+ j.poe('eu',9,6.4,180);j.poe('otavio',9,.95,0,{senta:1});j.poe('livia',10.6,5.1,-140);j.poe('jurandir',13,7.85,0,{senta:1});j.poe('caique',7.4,5,120);j.poe('iracema',12.2,5.1,-120);
  await j.titulo('23:50','Coisa pequena','As últimas quatro pastas');
  await j.narra('Sobraram quatro pastas finas. Na primeira, um homem levou um xampu de um mercado e foi absolvido.');
  await j.fala('jurandir','Absolvido? Mas ele levou. Está na câmera.');
@@ -5324,7 +5324,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','noite','22:00');
- j.poe('eu',16.9,13.2,180);j.poe('naira',16.9,11.1,0);j.poe('caique',15.4,12.8,110);j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
+ j.poe('eu',16.9,13.2,180);j.poe('naira',16.9,11.42,0);j.poe('caique',15.4,12.8,110);j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});j.poe('iracema',15.2,.95,0,{senta:1});
  await j.titulo('22:00','A gaveta de Naira','Bancada de Naira');
  await j.narra('Naira abre uma gaveta com chave. Dentro, três discos com etiquetas: domingo, segunda e terça.');
  await j.fala('naira','Eu faço cópia todo dia e guardo fora da rede. Riam de mim em março. Podem rir agora.');
@@ -5512,7 +5512,7 @@ async j=>{
 },
 async j=>{
  await j.lugar('delegacia','tarde','16:30');
- j.poe('eu',10.4,6.6,-40);j.poe('pmrui',12.2,6.4,-90);j.poe('iracema',11.4,4.6,0);j.poe('caique',9,8.4,30);j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
+ j.poe('eu',10.4,6.6,-40);j.poe('pmrui',12.2,6.4,-90);j.poe('iracema',11.4,5.1,0);j.poe('caique',9,8.4,30);j.poe('otavio',9,.95,0,{senta:1});j.poe('jurandir',13,7.85,0,{senta:1});
  await j.titulo('16:30','Cada um no seu lugar','Sala da equipe');
  await j.fala('pmrui','Eu fiquei na rua acalmando o povo. Vocês foram atrás do áudio. Está certo assim?');
  await j.q('p18q15',{ok:async()=>{await j.fala('pmrui','Rua comigo, investigação com vocês. Está escrito.');}});
@@ -6143,7 +6143,7 @@ async j=>{
 window.LUGARES={
 delegacia:{nome:'Delegacia',cor:'#0f4a54',m:[36,36,28,59],luz:'manha',eu:[4.6,8.6,-120],gente:[['otavio',9,.95,0,1],['iracema',15.2,.95,0,1],['jurandir',13,7.85,0,1],['naira',15.7,12.9,90],['caique',4.9,9.4,-90]]},
 loja:{nome:'Armarinho',cor:'#a8691c',m:[3,5,26,24],luz:'manha',eu:[5.5,7.2,180],gente:[['caique',3.4,6.4,120]]},
-rua:{nome:'Rua dos Sobrados',cor:'#7c2f42',m:[35,5,29,24],luz:'tarde',eu:[2.6,3.6,-60],gente:[['jurandir',4.6,3.9,-90],['fig1',-2.4,1.8,80]]},
+rua:{nome:'Rua dos Sobrados',cor:'#7c2f42',m:[35,5,29,24],luz:'tarde',eu:[2.6,3.6,-60],gente:[['jurandir',4.6,1.9,-110],['fig1',-2.4,1.8,80]]},
 praca:{nome:'Praça',cor:'#4b7a35',m:[3,36,28,27],luz:'tarde',eu:[2.4,3.6,-150],gente:[['caique',4.6,3.8,-120],['nestor',6,-.2,-90]]},
 feira:{nome:'Feira',cor:'#b5583f',m:[70,36,27,27],luz:'manha',eu:[-3.4,2.8,-160],gente:[['jurandir',-6.4,3,120],['gilson',2.6,1.9,180]]},
 farol:{nome:'Rua do Farol',cor:'#3d5566',m:[70,5,27,24],luz:'manha',eu:[5.6,3.2,-160],gente:[['naira',7.6,2.6,-110],['ivone',9.4,.75,0,1]]},
@@ -6216,7 +6216,7 @@ cena:async j=>{await j.lugar('delegacia','manha','10:05');j.poe('eu',5.4,7.4,60)
 pede:'Tem uma ambulância parada na esquina e uma moto no meio da rua. Preciso de alguém calmo aqui.',
 depois:'A senhora da ambulância voltou para casa. Mandou bolo. Já acabou.',
 fim:m=>m.a==='ok'&&m.b==='ok'?'A ambulância passou, e os dois fatos foram para o papel com os nomes certos.':'A ambulância passou. No papel, porém, um dos nomes saiu trocado e precisou de correção.',
-cena:async j=>{await j.lugar('rua','tarde','16:30');j.poe('eu',2.6,3.6,-60);j.poe('pmdan',.6,2.4,60);j.poe('silvio',3.4,1.4,-60);j.poe('beto',-2.4,1.8,80);j.poe('jurandir',4.8,3.9,-90);
+cena:async j=>{await j.lugar('rua','tarde','16:30');j.poe('eu',2.6,3.6,-60);j.poe('pmdan',.6,2.4,60);j.poe('silvio',3.4,1.4,-60);j.poe('beto',-2.4,1.8,80);j.poe('jurandir',4.6,1.9,-90);
  await j.fala('pmdan','Senhor Sílvio, a ambulância precisa passar. Tire a moto do meio da rua, por favor. É uma ordem.');
  await j.narra('Sílvio olha para a moto. Olha para a cabo. Cruza os braços e não sai do lugar.');
  await j.explora('Entenda o que houve',[{id:'s',npc:'silvio',rot:'Sílvio',faz:async()=>{await j.fala('silvio','Não falei nada. Não encostei em ninguém. Só não estou com vontade.');j.pista('Sílvio','Entendeu a ordem e não cumpriu. Sem ofensa e sem violência.');}},
@@ -6344,7 +6344,7 @@ cena:async j=>{await j.lugar('farol','manha','08:00');j.poe('eu',5.6,3.2,-160);j
 pede:'Hoje a rua vai andar de vela na mão até a prefeitura acender os postes. Disseram que a gente precisa de licença. Precisa?',
 depois:'Acenderam quatro postes. Faltam dois. Já guardei as velas para quinta-feira.',
 fim:m=>m.a==='ok'?'Trinta pessoas andaram de vela na mão. Ninguém pediu licença. Todo mundo foi avisado.':'A caminhada atrasou uma hora por causa de uma licença que não existe. As velas queimaram pela metade.',
-cena:async j=>{await j.lugar('rua','tarde','17:20');j.poe('eu',2.6,3.6,-60);j.poe('alzira',.6,2.4,60);j.poe('arnaldo',3.4,1.4,-60);j.poe('fig1',-2.4,1.8,80);j.poe('jurandir',4.8,3.9,-90);
+cena:async j=>{await j.lugar('rua','tarde','17:20');j.poe('eu',2.6,3.6,-60);j.poe('alzira',.6,2.4,60);j.poe('arnaldo',3.4,1.4,-60);j.poe('fig1',-2.4,1.8,80);j.poe('jurandir',4.6,1.9,-90);
  await j.fala('arnaldo','Eu trabalho com um vereador. Ele acha esta reunião muito inconveniente.');
  await j.explora('Leia o aviso e ouça Arnaldo',[{id:'j',npc:'jurandir',rot:'Jurandir',faz:async()=>{await j.fala('jurandir','Ela mandou aviso por escrito, com dia, hora e caminho. Não há outra reunião marcada aqui. E a coisa mais perigosa que vi foi uma vela.');j.pista('O aviso','Enviado antes, com dia, hora e caminho. Sem outra reunião no local.');}},
   {id:'a',npc:'arnaldo',rot:'Arnaldo',faz:async()=>{await j.fala('arnaldo','Se não der para proibir a caminhada, o vereador quer fechar a associação delas. De vez.');j.pista('Arnaldo','O vereador quer acabar com a associação.');}}]);
@@ -6598,7 +6598,7 @@ window.MOLDES={"m":{"cabeca_m":[4690,27696,0,28140,42212,70352],"camisa_m":[1196
 const T=THREE,V3=T.Vector3;
 if(T.ColorManagement){T.ColorManagement.enabled=true;T.ColorManagement.legacyMode=false;}
 let ESC=1,R,cv,cena,cam,W=1,H=1,nome='',hora='manha',leve=false,rapido=false,K=null,lab,aoChao=null,aoAlvo=null;
-const atores={},rot=[];let paredes=[],portais=[],emFoco=[],alvos=[],chuva=null,anel,luzes={},t0=0,quadros=0,lento=0;
+const atores={},rot=[];let paredes=[],divisas=[],portais=[],emFoco=[],alvos=[],chuva=null,anel,luzes={},t0=0,quadros=0,lento=0;
 const orb={az:.55,po:.86,d:17,c:new V3(12,0,8),alvo:{d:17,c:new V3(12,0,8),az:null,po:null},ox:0,oy:0,tox:0,toy:0,zz:1,tz:1};
 
 /* ---------- geometria junta: quase tudo vira uma malha só ---------- */
@@ -6632,7 +6632,7 @@ const mtx=(x,y,z,o={},w=1,h=1,d=1)=>new T.Matrix4().compose(new V3(x,y,z),new T.
 const caixa=new T.BoxGeometry(1,1,1);
 function construtor(){const L={liso:new Lote(),luz:new Lote(),vidro:new Lote(),fosco:new Lote(),espelho:new Lote()},sol=[];let M=new T.Matrix4(),alvoL=null,prof=0;
  const k={L,sol,extra:[],
- poe(g,c,m,o){const f=M.clone().multiply(m);(alvoL||(o.luz?L.luz:o.vidro?L.vidro:o.fosco?L.fosco:o.espelho?L.espelho:L.liso)).add(g,c,f);return f;},
+ poe(g,c,m,o){const f=M.clone().multiply(m);(alvoL&&alvoL.liso?alvoL[o.vidro?'vidro':o.fosco?'fosco':'liso']:alvoL||(o.luz?L.luz:o.vidro?L.vidro:o.fosco?L.fosco:o.espelho?L.espelho:L.liso)).add(g,c,f);return f;},
  solido(f,w,h,d){const a=[9e9,-9e9,9e9,-9e9];let y0=9e9,y1=-9e9;for(let i=0;i<8;i++){v.set((i&1?.5:-.5)*w,(i&2?.5:-.5)*h,(i&4?.5:-.5)*d).applyMatrix4(f);a[0]=Math.min(a[0],v.x);a[1]=Math.max(a[1],v.x);a[2]=Math.min(a[2],v.z);a[3]=Math.max(a[3],v.z);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y);}if(y0<1&&y1>.18)sol.push(a);},
  b(w,h,d,c,x=0,y=0,z=0,o={}){const f=k.poe(rbox(w,h,d,o.r??.035),c,mtx(x,y+h/2,z,o),o);if(!o.oco)k.solido(f,w,h,d);return k;},
  c(r,h,c,x=0,y=0,z=0,o={}){const f=k.poe(cil(o.r2??r,r,h,o.s||18),c,mtx(x,y+h/2,z,o),o);if(!o.oco)k.solido(f,r*2,h,r*2);return k;},
@@ -6728,7 +6728,7 @@ delegacia:{lim:[-3,-3,27,18],casa:[0,0,24,15],esc:.8,ini:{d:17,az:-Math.PI/2+.25
  // pátio
  MV.carro(k,2.6,2.05,0);[[5.6,.5],[5.6,1.1]].forEach(p=>k.c(.16,.5,'#d2703a',p[0],0,p[1],{r2:.03,oco:1,s:14}));k.q(1.4,1.9,.35,'#76838f',5.1,0,.28,{oco:1});
  // cartório
- MV.mesa(k,9,1.8,0,0,{luminaria:1});MV.cadeira(k,9,1,0);MV.cadeira(k,8.6,2.9,Math.PI);MV.estante(k,7,.4,0,1.9);[2.1,2.75].forEach(z=>MV.arquivo(k,12.1,z,-Math.PI/2));MV.arquivo(k,12.1,3.4,-Math.PI/2);MV.mural(k,6.12,3.2,Math.PI/2,1.3,0);
+ MV.mesa(k,9,1.8,0,0,{luminaria:1});MV.cadeira(k,9,1,0);MV.cadeira(k,8.6,2.9,Math.PI);MV.estante(k,7,.4,0,1.9);[2.1,2.75].forEach(z=>MV.arquivo(k,12.1,z,-Math.PI/2));MV.arquivo(k,12.1,3.4,-Math.PI/2);preso(k,6.12,3.2,()=>MV.mural(k,6.12,3.2,Math.PI/2,1.3,0));
  k.b(.9,.62,.5,'#74502f',11.6,0,.5,{r:.01});k.b(.52,.16,.36,'#29333b',11.6,.62,.5,{oco:1,r:.02});[-.12,.12].forEach(s=>{k.c(.09,.025,'#c9bda2',11.6+s,.78,.48,{oco:1});k.c(.034,.04,'#8a3f2b',11.6+s,.78,.48,{oco:1});});k.q(.05,.02,.04,'#ff6a4a',11.8,.78,.62,{luz:1,oco:1});
  [[6.55,1.5,6],[6.55,2.05,9],[6.6,2.5,4]].forEach(p=>{for(let i=0;i<p[2];i++)k.q(.34,.05,.26,i%3?'#d9c39a':'#c7a56b',p[0],i*.052,p[1],{oco:1,ry:(i%4-1.5)*.07});});
  // gabinete
@@ -6739,7 +6739,7 @@ delegacia:{lim:[-3,-3,27,18],casa:[0,0,24,15],esc:.8,ini:{d:17,az:-Math.PI/2+.25
  [0,1,2].forEach(i=>k.c(.01,1.2,'#2a3238',23.4+Math.cos(i*2.1)*.12,0,.7+Math.sin(i*2.1)*.12,{oco:1,s:6,rz:-Math.cos(i*2.1)*.2,rx:Math.sin(i*2.1)*.2}));k.b(.2,.12,.14,'#20272c',23.4,1.18,.7,{oco:1,ry:-.8,r:.02});k.e(.02,'#ff5a4a',23.31,1.27,.8,{luz:1});MV.planta(k,18.6,.6,1);k.b(.3,.13,.22,'#29333b',20.72,.62,2.05,{oco:1,r:.02});
  // equipe
  MV.mesa(k,9,8.7,0,0,{luminaria:1});MV.cadeira(k,9,7.9,0);MV.mesa(k,13,8.7,0,0,{caneca:'#c7a65a'});MV.cadeira(k,13,7.9,0);MV.planta(k,11,10.5,1.05);MV.canteiro(k,17.62,7.05,Math.PI/2,1);
- k.em(17.86,8.8,-Math.PI/2,()=>{k.q(2.5,1.35,.05,'#dfe3e6',0,.85,0,{oco:1});k.q(2.4,1.25,.055,'#fafbfb',0,.9,0,{oco:1});},0,1);[['#fbfbf8',8,1.4],['#f4e3a0',8.7,1.45],['#fbfbf8',9.4,1.35],['#c9e0ea',8.3,.95],['#f1c7bb',9.2,.92]].forEach(p=>{k.q(.012,.3,.36,p[0],17.82,p[2],p[1],{oco:1});k.e(.02,'#b03a3a',17.81,p[2]+.27,p[1]);});[[8.15,1.62,8.85,1.65],[8.85,1.65,9.55,1.5],[8.45,1.1,8.85,1.65],[9.35,1.1,8.85,1.65]].forEach(q=>{const dz=q[2]-q[0],dy=q[3]-q[1],L=Math.hypot(dz,dy);k.q(.008,.008,L,'#b03a3a',17.8,(q[1]+q[3])/2,(q[0]+q[2])/2,{oco:1,rx:-Math.atan2(dy,dz)});});
+ preso(k,17.86,8.8,()=>{k.em(17.86,8.8,-Math.PI/2,()=>{k.q(2.5,1.35,.05,'#dfe3e6',0,.85,0,{oco:1});k.q(2.4,1.25,.055,'#fafbfb',0,.9,0,{oco:1});},0,1);[['#fbfbf8',8,1.4],['#f4e3a0',8.7,1.45],['#fbfbf8',9.4,1.35],['#c9e0ea',8.3,.95],['#f1c7bb',9.2,.92]].forEach(p=>{k.q(.012,.3,.36,p[0],17.82,p[2],p[1],{oco:1});k.e(.02,'#b03a3a',17.81,p[2]+.27,p[1]);});[[8.15,1.62,8.85,1.65],[8.85,1.65,9.55,1.5],[8.45,1.1,8.85,1.65],[9.35,1.1,8.85,1.65]].forEach(q=>{const dz=q[2]-q[0],dy=q[3]-q[1],L=Math.hypot(dz,dy);k.q(.008,.008,L,'#b03a3a',17.8,(q[1]+q[3])/2,(q[0]+q[2])/2,{oco:1,rx:-Math.atan2(dy,dz)});});});
  MV.escaninho(k,14,10.72,Math.PI,4);MV.bebedouro(k,17.4,10.6,Math.PI);MV.lixeira(k,15.2,10.7);MV.arquivo(k,7.05,10.65,Math.PI);
  // entrevista
  MV.mesa(k,21,9,0,0,{semPc:1});MV.cadeira(k,21,9.8,Math.PI);MV.cadeira(k,21,8.1,0);MV.planta(k,23.5,10.5,1);MV.sofa(k,23.35,8.2,-Math.PI/2,'#6d7f92',1.5);
@@ -6756,7 +6756,7 @@ delegacia:{lim:[-3,-3,27,18],casa:[0,0,24,15],esc:.8,ini:{d:17,az:-Math.PI/2+.25
  [14.65,15.75,16.85].forEach(x=>{k.q(1.02,1.9,.42,'#7b8894',x,0,14.65);for(let i=0;i<4;i++)for(let j=0;j<2;j++){k.b(.45,.4,.02,'#aab6c0',x-.25+j*.5,.08+i*.45,14.43,{oco:1,r:.006});k.q(.12,.07,.01,'#fbfbf8',x-.25+j*.5,.32+i*.45,14.415,{oco:1});k.q(.07,.02,.025,'#39444d',x-.25+j*.5,.22+i*.45,14.415,{oco:1});}});
  pousa(k,16.9,12.1,1.4,.6);k.b(1.3,.05,.6,'#eef0f1',16.9,.66,12.1,{r:.01});[-.6,.6].forEach(u=>k.q(.05,.66,.54,'#343f49',16.9+u,0,12.1,{oco:1}));k.em(16.6,12.12,-.4,()=>{k.b(.2,.03,.24,'#29333b',0,.71,0,{oco:1,r:.01});k.b(.05,.3,.06,'#eef0f1',0,.74,-.07,{oco:1,rx:.12,r:.015});k.c(.032,.22,'#29333b',0,.87,.03,{oco:1,rx:.3});k.q(.13,.015,.11,'#20272c',0,.82,.04,{oco:1});},0,1);[17.2,17.34,17.46].forEach((x,i)=>k.b(.1,.12,.02,'#e6b93a',x,.71,12.2-i*.09,{oco:1,rx:-.3,r:.005}));
  // custódia: grade, banco e aviso de direitos
- for(let x=18.35;x<23.95;x+=.14){if(x>20.4&&x<21.6)continue;k.c(.014,2.3,'#4a5661',x,0,12.9,{s:8,oco:1});}[[18.1,20.4],[21.6,23.95]].forEach(p=>{const m=(p[0]+p[1])/2,L=p[1]-p[0];k.q(L,.05,.05,'#4a5661',m,0,12.9);k.q(L,2.3,.02,'#000',m,-9,12.9,{oco:1});});[.02,1.1,2.28].forEach(y=>[[18.1,20.4],[21.6,23.95]].forEach(p=>k.q(p[1]-p[0],.05,.05,'#3d4852',(p[0]+p[1])/2,y,12.9,{oco:1})));k.sol.push([18,20.4,12.85,12.95],[21.6,24,12.85,12.95]);
+ [[18.1,20.4],[21.6,23.95]].forEach(p=>gradil(k,p[0],p[1],12.9));k.sol.push([18,20.4,12.85,12.95],[21.6,24,12.85,12.95]);
  k.b(3,.08,.5,'#a9b4bd',22,.36,14.5,{r:.02});k.q(2.8,.36,.4,'#8b97a2',22,0,14.55);k.b(.16,.1,.14,'#20272c',18.3,2.2,11.4,{oco:1,r:.02});k.e(.02,'#ff5a4a',18.4,2.24,11.45,{luz:1});quadro(k,1.2,.8,23.9,1.65,12,cartaz('#1d3f63','Seus direitos',['Ficar em silêncio','Ter advogado','Avisar a família']),{ry:-Math.PI/2,px:220});
  // cartazes presos nos vidros
  [[7.3,4.44,0,0],[17.2,4.57,3,0],[19.4,4.57,0,0],[1.1,10.93,1,1],[4.9,10.93,2,1],[10.7,10.93,3,1],[18.07,9.9,1,2]].forEach(p=>{const c=cartazes[p[2]];quadro(k,.42,.62,p[0]+(p[3]===2?.0:0),1.72,p[1]+(p[3]===0&&p[1]<4.5?.13:0),cartaz(c[0],c[1],c[2]),{ry:p[3]===1?Math.PI:p[3]===2?Math.PI/2:0,px:260});});
@@ -6846,7 +6846,8 @@ CENAS.fachada={lim:[-9,2,9,9],casa:null,ini:{livre:1,d:12.5,az:.42,po:1.4,c:[-1.
 /* ---------- paredes, tetos e placas ---------- */
 const TETO=3.05,LETRA_F='"Saira Semi Condensed","Segoe UI",Roboto,sans-serif';
 /* divisória de vidro (padrão), parede cheia (cheia:1) ou fachada de vidro (fora) */
-function parede(k,x1,z1,x2,z2,o={}){const hz=z1===z2,len=hz?x2-x1:z2-z1,a=hz?x1:z1,alt=o.teto||TETO,vaos=(o.portas||[]).map(p=>[p[0]-p[1]/2,p[0]+p[1]/2]).sort((p,q)=>p[0]-q[0]),B='#e3e7ea',F=o.faixa||'#2b4257';
+/* divisória interna vira peça solta, para sumir inteira quando fica entre a câmera e quem conversa */
+function parede(k,x1,z1,x2,z2,o={}){if(!o.fora&&!o._){const l={liso:new Lote(),vidro:new Lote(),fosco:new Lote()},g=new T.Group();k.noLote(l,()=>parede(k,x1,z1,x2,z2,{...o,_:1}));g.add(l.liso.malha(MT.cen));['vidro','fosco'].forEach((n,i)=>{if(!l[n].p.length)return;const m=l[n].malha(MT[n]);m.castShadow=m.receiveShadow=false;m.renderOrder=3+i;g.add(m);});k.extra.push(g);const hz=z1===z2;divisas.push({g,hz,p:hz?z1:x1,a:hz?x1:z1,b:hz?x2:z2,cheia:!!o.cheia,kids:[]});return;}const hz=z1===z2,len=hz?x2-x1:z2-z1,a=hz?x1:z1,alt=o.teto||TETO,vaos=(o.portas||[]).map(p=>[p[0]-p[1]/2,p[0]+p[1]/2]).sort((p,q)=>p[0]-q[0]),B='#e3e7ea',F=o.faixa||'#2b4257';
  const seg=[];let p=a;vaos.forEach(q=>{if(q[0]>p+.05)seg.push([p,q[0]]);p=q[1];});if(p<a+len-.05)seg.push([p,a+len]);
  const g=(u,w,h,y,c,e,op={})=>k.q(hz?w:e,h,hz?e:w,c,hz?u:x1,y,hz?z1:u,op);
  g(a+len/2,len+.12,alt-2.46,2.46,o.cor||B,.13,{oco:1});g(a+len/2,len+.13,.05,2.43,o.fora?'#33424f':F,.16,{oco:1});
@@ -6856,6 +6857,11 @@ function parede(k,x1,z1,x2,z2,o={}){const hz=z1===z2,len=hz?x2-x1:z2-z1,a=hz?x1:
   g(m,L+.04,b,0,o.fora?'#4a5964':'#e6eaed',.1);g(m,L+.05,.09,0,'#4a5661',.125,{oco:1});g(m,L+.05,.045,b,F,.15,{oco:1});
   for(let i=0;i<=n;i++)g(s[0]+L*i/n,.055,2.44-b,b,po,.075,{oco:1});
   g(m,L,2.44-b,b,'#cfe4ec',.016,{oco:1,vidro:1});if(!o.fora){g(m,L,.17,1.3,F,.02,{oco:1,fosco:1});}else g(m,L,.045,1.15,po,.05,{oco:1});});}
+/* coisa pendurada numa divisória: some junto com ela */
+/* grade que some quando fica entre a lente e a conversa */
+function gradil(k,a,b,z){const l={liso:new Lote(),vidro:new Lote(),fosco:new Lote()},g=new T.Group(),m=(a+b)/2,L=b-a;k.noLote(l,()=>{for(let x=a+.12;x<b-.02;x+=.14)k.c(.014,2.3,'#4a5661',x,0,z,{s:8,oco:1});[0,.02,1.1,2.28].forEach(y=>k.q(L,.05,.05,'#3d4852',m,y,z,{oco:1}));});g.add(l.liso.malha(MT.cen));k.extra.push(g);divisas.push({g,hz:true,p:z,a,b,cheia:false,grade:true,kids:[]});}
+function preso(k,x,z,fn){const l={liso:new Lote(),vidro:new Lote(),fosco:new Lote()},ini=k.extra.length,g=new T.Group();k.noLote(l,fn);g.add(l.liso.malha(MT.cen));k.extra.splice(ini).forEach(m=>g.add(m));g.userData.em=[x,1.5,z];k.extra.push(g);}
+function penduraTudo(k){k.extra.forEach(m=>{const e=m.userData.em||(m.geometry&&m.geometry.type==='PlaneGeometry'&&Math.abs(m.rotation.x)<.1&&m.position.y>.9&&m.position.y<2.3?m.position.toArray():null);if(!e)return;const d=divisas.find(d=>Math.abs((d.hz?e[2]:e[0])-d.p)<.24&&(d.hz?e[0]:e[2])>d.a&&(d.hz?e[0]:e[2])<d.b);if(d)d.kids.push(m);});}
 /* forro com placas de luz; visto de cima é o telhado */
 function teto(k,x0,z0,x1,z1,o={}){const w=x1-x0,d=z1-z0,y=o.y||TETO,t=tela(512,512,(x,W)=>{x.fillStyle=o.cor||'#c9ced3';x.fillRect(0,0,W,W);grao(x,W,W,.12);pinta(x,1500,W,W,['#8f979f55','#ffffff44'],1.6);x.strokeStyle='#eef1f3';x.lineWidth=5;x.strokeRect(0,0,W,W);x.strokeStyle='#9aa3ab';x.lineWidth=1.5;x.strokeRect(3,3,W-6,W-6);},w/.75,d/.75),g=new T.PlaneGeometry(w,d);g.rotateX(Math.PI/2);const m=new T.Mesh(g,new T.MeshBasicMaterial({map:t,toneMapped:false,color:o.tom||'#d3d7db'}));m.position.set(x0+w/2,y,z0+d/2);m.userData.fora=1;k.extra.push(m);
  for(let x=x0+1.5;x<x1-.6;x+=2.25)for(let z=z0+1.1;z<z1-.4;z+=1.5)k.q(1.18,.012,.3,o.luz||'#ffffff',x,y-.014,z,{oco:1,luz:1});
@@ -6960,7 +6966,7 @@ function clima(q){hora=q;const n=semChuva&&q==='manha'?'sol':q,c=CEU[n],D=CENAS[
  luzes.h.color.set(l.l[0]);luzes.h.groundColor.set(l.l[1]);luzes.h.intensity=l.l[2];luzes.s.color.set(l.s[0]);luzes.s.intensity=l.s[1];luzes.p.forEach(p=>p.intensity=c.p);R&&(R.shadowMap.needsUpdate=true);}
 function solta(o){const fixo=new Set(Object.values(cache));o.traverse(x=>{if(x.isMesh||x.isLineSegments){if(!fixo.has(x.geometry))x.geometry.dispose();if(x.material.map&&!x.material.userData.fixo){x.material.map.dispose();x.material.dispose();}}});}
 function poeCena(n,q){if(q)hora=q;if(n===nome){clima(hora);return;}
- if(cena)solta(cena);Object.keys(atores).forEach(a=>delete atores[a]);limpaNomes();paredes=[];portais=[];emFoco=[];REFAZ.length=0;nome=n;sem=7;cena=new T.Scene();const D=CENAS[n];ESC=D.esc||1;K=construtor();D.faz(K);M.conta={liso:K.L.liso.i.length/3,folha:K.UV.folha?K.UV.folha.i.length/3:0,luz:K.L.luz.i.length/3,esp:K.L.espelho.i.length/3};
+ if(cena)solta(cena);Object.keys(atores).forEach(a=>delete atores[a]);limpaNomes();paredes=[];divisas=[];portais=[];emFoco=[];REFAZ.length=0;nome=n;sem=7;cena=new T.Scene();const D=CENAS[n];ESC=D.esc||1;K=construtor();D.faz(K);penduraTudo(K);M.conta={liso:K.L.liso.i.length/3,folha:K.UV.folha?K.UV.folha.i.length/3:0,luz:K.L.luz.i.length/3,esp:K.L.espelho.i.length/3};
  cena.add(reparte(K.L.liso.malha(MT.cen)));if(K.L.espelho.p.length)cena.add(K.L.espelho.malha(MT.espelho));const l=K.L.luz.malha(MT.luz);l.castShadow=l.receiveShadow=false;cena.add(l);['vidro','fosco'].forEach((v1,i)=>{if(!K.L[v1].p.length)return;const m=K.L[v1].malha(MT[v1]);m.castShadow=m.receiveShadow=false;m.renderOrder=3+i;cena.add(m);});
  for(const u in K.UV){const m=K.UV[u].malha(FOL[u]);m.castShadow=u==='folha';m.receiveShadow=u==='folha';if(u==='pe')m.renderOrder=1;cena.add(m);}K.extra.forEach(m=>cena.add(m));
  luzes.h=new T.HemisphereLight();luzes.s=new T.DirectionalLight();const c=D.casa||[D.lim[0]-3,D.lim[1]-4,D.lim[2]+3,D.lim[3]+4],cx=(c[0]+c[2])/2,cz=(c[1]+c[3])/2;luzes.s.position.set(cx-9,19,cz+12);luzes.s.target.position.set(cx,0,cz);const sc=luzes.s.shadow.camera,q2=Math.max(c[2]-c[0],c[3]-c[1])*.62+2;sc.left=sc.bottom=-q2;sc.right=sc.top=q2;sc.far=55;luzes.s.shadow.mapSize.set(2048,2048);luzes.s.shadow.bias=-.0006;luzes.s.shadow.normalBias=.03;luzes.s.shadow.radius=4;luzes.s.castShadow=!leve;cena.add(luzes.h,luzes.s,luzes.s.target);
@@ -7069,24 +7075,39 @@ function caminho(x0,z0,x1,z1){const a=livre(cel(x0,z0)),b=livre(cel(x1,z1)),W=N.
 
 /* ---------- câmera ---------- */
 let seg=null,giro=0,tg=0,ultG=-9;const POF=1.42;
-function foco(ids,d){const p=ids.map(i=>atores[i]).filter(Boolean);if(!p.length)return;seg=null;emFoco=p;const c=orb.alvo.c.set(0,0,0);p.forEach(a=>c.add(a.g.position));c.multiplyScalar(1/p.length);c.y=(p[0].senta?1.02:1.2)*ESC;if(d)c.y=.95*ESC;const re=W<H?1.12:1;orb.alvo.d=(d?d*.62*ESC:p.length>1?Math.max(3.1*ESC,p[0].g.position.distanceTo(p[p.length-1].g.position)*1.15+1.5*ESC):2.7*ESC)*re;orb.alvo.po=POF;if(!d)angulo(p,c);if(rapido)corta();}
+function foco(ids,d){const p=ids.map(i=>atores[i]).filter(Boolean);if(!p.length)return;
+ if(p.length>1&&(p[0].g.position.distanceTo(p[p.length-1].g.position)>(W<H?4.6:6)||divisas.some(w=>w.cheia&&separa(w,p[0].g.position,p[p.length-1].g.position))))p.length=1;/* longe demais ou com parede cheia no meio: só quem fala */
+ seg=null;emFoco=p;const c=orb.alvo.c.set(0,0,0);p.forEach(a=>c.add(a.g.position));c.multiplyScalar(1/p.length);c.y=(p[0].senta?1.02:1.2)*ESC;if(d)c.y=.95*ESC;const re=W<H?1.12:1;orb.alvo.d=(d?d*.62*ESC:p.length>1?Math.max(3.1*ESC,p[0].g.position.distanceTo(p[p.length-1].g.position)*1.15+1.5*ESC):2.7*ESC)*re;orb.alvo.po=POF;angulo(p,c,d);if(rapido)corta();}
 /* escolhe de que lado filmar a conversa: rosto de quem fala à vista, ninguém na frente. Só muda quando muda o grupo. */
 /* mapa grosso (cubos de 20 cm) do que fica na altura das pessoas; feito uma vez por cenário, sem as paredes, que já somem sozinhas */
-const EY0=.7,EY1=2.38,vox=(x,y,z)=>(Math.floor(x*5)+400)*1000+(Math.floor(z*5)+400)+Math.floor(y*5)*1e6;let estN=null,estG=null;
-function estorvos(){if(estN===cena)return estG;estN=cena;const g=estG=new Set(),fora=new Set();paredes.forEach(w=>{fora.add(w.A);fora.add(w.B);});portais.forEach(p=>fora.add(p.g));Object.values(atores).forEach(a=>fora.add(a.g));const A=new V3(),B=new V3(),C=new V3();cena.updateMatrixWorld();
+const EY0=.7,EY1=2.98,vox=(x,y,z)=>(Math.floor(x*5)+400)*1000+(Math.floor(z*5)+400)+Math.floor(y*5)*1e6;let estN=null,estG=null;
+function estorvos(){if(estN===cena)return estG;estN=cena;const g=estG=new Set(),fora=new Set();paredes.forEach(w=>{fora.add(w.A);fora.add(w.B);});portais.forEach(p=>fora.add(p.g));divisas.forEach(p=>fora.add(p.g));Object.values(atores).forEach(a=>fora.add(a.g));const A=new V3(),B=new V3(),C=new V3();cena.updateMatrixWorld();
  const anda1=o=>{if(fora.has(o)||o===anel||!o.visible)return;const G=o.geometry,l=N.l;if(o.isMesh&&!o.isSkinnedMesh&&G&&G.attributes.position&&!(o.material.transparent&&o.material.opacity<.6)){const P=G.attributes.position,I=G.index,N3=I?I.count:P.count;for(let i=0;i<N3;i+=3){const q=k=>I?I.getX(i+k):i+k;A.fromBufferAttribute(P,q(0)).applyMatrix4(o.matrixWorld);B.fromBufferAttribute(P,q(1)).applyMatrix4(o.matrixWorld);C.fromBufferAttribute(P,q(2)).applyMatrix4(o.matrixWorld);if(Math.max(A.y,B.y,C.y)<EY0||Math.min(A.y,B.y,C.y)>EY1||Math.max(A.x,B.x,C.x)<l[0]-3||Math.min(A.x,B.x,C.x)>l[2]+3||Math.max(A.z,B.z,C.z)<l[1]-3||Math.min(A.z,B.z,C.z)>l[3]+3)continue;
    const n=Math.min(60,Math.ceil(Math.max(A.distanceTo(B),A.distanceTo(C),B.distanceTo(C))/.17));for(let u=0;u<=n;u++)for(let w=0;w<=n-u;w++){const f=u/n,h=w/n,e=1-f-h,y=A.y*e+B.y*f+C.y*h;if(y>EY0&&y<EY1)g.add(vox(A.x*e+B.x*f+C.x*h,y,A.z*e+B.z*f+C.z*h));}}}
   o.children.forEach(anda1);};anda1(cena);return g;}
-function angulo(p,c){const k=nome+p.map(a=>a.id).sort().join()+Math.round(c.x)+','+Math.round(c.z);if(k===orb.par)return;orb.par=k;if(orb.antes==null)orb.antes=orb.az;const b0=CENAS[nome].ini.az,L=[],outros=Object.values(atores);
+function angulo(p,c,solto){const k=nome+p.map(a=>a.id).sort().join()+Math.round(c.x)+','+Math.round(c.z);if(k===orb.par)return;orb.par=k;if(orb.antes==null)orb.antes=orb.az;const b0=CENAS[nome].ini.az,L=[],outros=Object.values(atores);
  const bx=CENAS[nome].casa;for(let i=-24;i<=24;i++){const az=b0+i*.12,sx=Math.sin(az),cz=Math.cos(az);let n=Math.abs(volta1(az-orb.az))*.14;if(bx){const X=c.x+sx*orb.alvo.d,Z=c.z+cz*orb.alvo.d;n+=(Math.max(0,bx[0]+.3-X,X-bx[2]+.3)+Math.max(0,bx[1]+.3-Z,Z-bx[3]+.3))*.9;}
-  p.forEach((a,j)=>{const q=a.g.position,ol=Math.sin(a.gir)*sx+Math.cos(a.gir)*cz;n+=Math.max(0,.12-ol)*(j?1.6:2.2);
+  p.forEach((a,j)=>{const q=a.g.position,ol=Math.sin(a.gir)*sx+Math.cos(a.gir)*cz;n+=solto?Math.max(0,.12-ol)*.5:j?Math.max(0,.05-ol)*1.3:Math.max(0,.2-ol)*6;
    outros.forEach(o=>{if(o===a)return;const dx=o.g.position.x-q.x,dz=o.g.position.z-q.z,f=dx*sx+dz*cz,l=Math.abs(dx*cz-dz*sx);if(f>0&&f<3.2&&l<.75)n+=(.75-l)*(p.includes(o)?4.6:3.4);if(!p.includes(o)&&f>.9&&f<4&&l<2.2)n+=.3;});});L.push([n,az]);}
  /* placa, mural ou árvore na frente do rosto ou do peito conta contra; para quando nada pode ganhar do melhor */
- L.sort((a,b)=>a[0]-b[0]);const D=orb.alvo.d,s=Math.sin(POF),g=estorvos();let bom=L[0],mn=1e9;
- for(const x of L){if(x[0]>=mn)break;const ex=c.x+D*s*Math.sin(x[1]),ey=c.y+D*Math.cos(POF),ez=c.z+D*s*Math.cos(x[1]);let n=x[0];
+ L.sort((a,b)=>a[0]-b[0]);const D=orb.alvo.d,g=estorvos();let bom=L[0],mn=1e9;
+ for(const x of L){if(x[0]>=mn)break;ondeCam(PCAM,c,D,x[1],POF);const ex=PCAM.x,ey=PCAM.y,ez=PCAM.z;let n=x[0];
   p.forEach((a,j)=>{for(const [y,m] of a.senta?[[1.15,2.4],[.95,1]]:[[1.5,2.4],[1.1,1.4]]){let dx=ex-a.g.position.x,dy=ey-y*ESC,dz=ez-a.g.position.z;const l=Math.hypot(dx,dy,dz);dx/=l;dy/=l;dz/=l;for(let r=.45;r<l-.3;r+=.12){const Y=y*ESC+dy*r;if(Y>=EY1)break;if(g.has(vox(a.g.position.x+dx*r,Y,a.g.position.z+dz*r))){n+=m*(j?.8:1);break;}}}});
+  if(n<mn){n+=genteNaFrente(PCAM,p,outros)+naFrente(PCAM,c,g,p)*(W<H?8:9)+foraDaTela(PCAM,c,p);}
   if(n<mn){mn=n;bom=x;}}
  orb.alvo.az=orb.az+volta1(bom[1]-orb.az);}
+const PCAM=new V3();
+/* outra pessoa entre a lente e quem fala */
+function genteNaFrente(o,p,outros){let n=0;p.forEach((a,j)=>{const dx=a.g.position.x-o.x,dz=a.g.position.z-o.z,L=Math.hypot(dx,dz)||1;outros.forEach(b=>{if(b===a||b.senta&&!a.senta)return;const x=b.g.position.x-o.x,z=b.g.position.z-o.z,f=(x*dx+z*dz)/L,l=Math.abs(x*dz-z*dx)/L;if(f>.1&&f<L-.2&&l<.34)n+=(j?2.2:6)*(1-l/.6);});});return n;}
+/* gente na borda ou fora da tela conta contra o ângulo */
+function foraDaTela(o,c,p){const hx=c.x-o.x,hz=c.z-o.z,h=Math.hypot(hx,hz)||1,f=Math.tan((W<H?60:47)*Math.PI/360)*W/H;let n=0;p.forEach(a=>{const x=a.g.position.x-o.x,z=a.g.position.z-o.z,fr=(x*hx+z*hz)/h,la=Math.abs(x*hz-z*hx)/h;n+=fr<.6?4:Math.max(0,la/(fr*f)-.8)*9;});return n;}
+/* quanto da tela fica tapado por móvel, árvore ou divisória na metade do caminho até as pessoas (0 a 1) */
+function naFrente(o,c,g,p){const L=o.distanceTo(c),f=Math.tan((W<H?60:47)*Math.PI/360),as=W/H,dx=(c.x-o.x)/L,dy=(c.y-o.y)/L,dz=(c.z-o.z)/L,h=Math.hypot(dx,dz)||1,rx=-dz/h,rz=dx/h,m=L*.55;let n=0,k=0;
+ const dv=divisas.filter(d=>!cobre(d,p,o));
+ for(const u of [-.85,-.55,-.25,0,.25,.55,.85])for(const w of [-.3,.05,.45]){k++;let X=dx+rx*u*f*as,Y=dy+w*f,Z=dz+rz*u*f*as;const l=Math.hypot(X,Y,Z);X/=l;Y/=l;Z/=l;let b=false;
+  for(let r=.12;r<m&&!b;r+=.14){const y=o.y+Y*r;if(y>EY0&&y<EY1&&g.has(vox(o.x+X*r,y,o.z+Z*r)))b=true;}
+  if(!b)b=dv.some(d=>{const q=d.hz?Z:X;if(Math.abs(q)<1e-5)return false;const r=(d.p-(d.hz?o.z:o.x))/q;if(r<=0||r>m)return false;const e=(d.hz?o.x+X*r:o.z+Z*r),y=o.y+Y*r;return !d.grade&&e>d.a&&e<d.b&&(d.cheia||y<.95||y>2.4);});
+  if(b)n++;}return n/k;}
 const volta1=d=>Math.atan2(Math.sin(d),Math.cos(d));
 function livraAz(){orb.par=null;if(orb.antes!=null){if(orb.alvo.az!=null)orb.alvo.az=orb.az+volta1(orb.antes-orb.az);orb.antes=null;}}
 function segue(id,d){seg=id;emFoco=[];livraAz();if(atores[id]){orb.alvo.c.copy(atores[id].g.position);orb.alvo.c.y=1.12*ESC;}orb.alvo.po=1.3;orb.alvo.d=(d?d*.5:5.1)*ESC*(W<H?1.15:1);const e=atores[id];if(id==='eu'&&e)orb.alvo.az=orb.az+volta1(costas(e)-orb.az);}
@@ -7094,11 +7115,18 @@ function segue(id,d){seg=id;emFoco=[];livraAz();if(atores[id]){orb.alvo.c.copy(a
 function costas(e){const b=CENAS[nome].casa,a0=e.gir+Math.PI+.12;if(!b)return a0;const c=e.g.position,D=orb.alvo.d*.96;let bom=a0,mn=9;for(const i of [0,.3,-.3,.6,-.6,.9,-.9,1.25,-1.25,1.6,-1.6]){const X=c.x+Math.sin(a0+i)*D,Z=c.z+Math.cos(a0+i)*D,n=Math.abs(i)*.75+Math.max(0,b[0]+.28-X,X-b[2]+.28)+Math.max(0,b[1]+.28-Z,Z-b[3]+.28);if(n<mn){mn=n;bom=a0+i;}}return bom;}
 function corta(){if(orb.alvo.az!=null)orb.az=orb.alvo.az;if(orb.alvo.po!=null)orb.po=orb.alvo.po;orb.c.copy(orb.alvo.c);orb.d=orb.alvo.d;orb.ox=orb.tox;orb.oy=orb.toy;orb.zz=orb.tz;}
 function desloca(x,y,z=1){orb.tox=x;orb.toy=y;orb.tz=z;}
+/* lugar da câmera para um ângulo, sem atravessar as paredes de fora */
+function ondeCam(p,t,D,az,po){const s=Math.sin(po);p.set(t.x+D*s*Math.sin(az),t.y+D*Math.cos(po),t.z+D*s*Math.cos(az));{const b=CENAS[nome].casa;if(b){const m=.28,de=t.x>b[0]&&t.x<b[2]&&t.z>b[1]&&t.z<b[3];if(de){p.x=Math.max(b[0]+m,Math.min(b[2]-m,p.x));p.z=Math.max(b[1]+m,Math.min(b[3]-m,p.z));const h=Math.hypot(p.x-t.x,p.z-t.z),q=1.5*ESC;if(h<q)p.y+=(q-h)*.55;p.y=Math.min(TETO-.2,p.y);}else if(p.x>b[0]-m&&p.x<b[2]+m&&p.z>b[1]-m&&p.z<b[3]+m){const c=[[Math.abs(p.x-b[0]+m),0,b[0]-m],[Math.abs(b[2]+m-p.x),0,b[2]+m],[Math.abs(p.z-b[1]+m),1,b[1]-m],[Math.abs(b[3]+m-p.z),1,b[3]+m]].filter(q=>[t.x<b[0],t.x>b[2],t.z<b[1],t.z>b[3]][q[1]*2+(q[2]>b[q[1]]?1:0)]).sort((a,b)=>a[0]-b[0])[0];if(c)p[c[1]?'z':'x']=c[2];}}}return p;}
 function camera(dt){const k=1-Math.exp(-dt*3.6);if(seg&&atores[seg]){orb.alvo.c.copy(atores[seg].g.position);orb.alvo.c.y=1.12*ESC;if(seg==='eu'&&rot.livre&&atores.eu.vel>.3&&t0-ultG>1.2){const d=volta1(atores.eu.gir+Math.PI-orb.az);orb.alvo.az=null;orb.az+=Math.sin(d)*Math.min(1,atores.eu.vel)*dt*1.25;}}orb.c.lerp(orb.alvo.c,k);orb.d+=(orb.alvo.d-orb.d)*k;orb.ox+=(orb.tox-orb.ox)*k;orb.oy+=(orb.toy-orb.oy)*k;orb.zz+=(orb.tz-orb.zz)*k;const D=orb.d*orb.zz;if(orb.alvo.po!=null){orb.po+=(orb.alvo.po-orb.po)*k;}if(orb.alvo.az!=null)orb.az+=(orb.alvo.az-orb.az)*k*.8;
- if(giro){tg+=dt;orb.az=CENAS[nome].ini.az+Math.sin(tg*.16)*giro*.7;}const s=Math.sin(orb.po);cam.position.set(orb.c.x+D*s*Math.sin(orb.az),orb.c.y+D*Math.cos(orb.po),orb.c.z+D*s*Math.cos(orb.az));{const b=CENAS[nome].casa;if(b){const m=.28,p=cam.position,t=orb.c,de=t.x>b[0]&&t.x<b[2]&&t.z>b[1]&&t.z<b[3];if(de){p.x=Math.max(b[0]+m,Math.min(b[2]-m,p.x));p.z=Math.max(b[1]+m,Math.min(b[3]-m,p.z));const h=Math.hypot(p.x-t.x,p.z-t.z),q=1.5*ESC;if(h<q)p.y+=(q-h)*.55;p.y=Math.min(TETO-.2,p.y);}else if(p.x>b[0]-m&&p.x<b[2]+m&&p.z>b[1]-m&&p.z<b[3]+m){const c=[[Math.abs(p.x-b[0]+m),0,b[0]-m],[Math.abs(b[2]+m-p.x),0,b[2]+m],[Math.abs(p.z-b[1]+m),1,b[1]-m],[Math.abs(b[3]+m-p.z),1,b[3]+m]].filter(q=>[t.x<b[0],t.x>b[2],t.z<b[1],t.z>b[3]][q[1]*2+(q[2]>b[q[1]]?1:0)]).sort((a,b)=>a[0]-b[0])[0];if(c)p[c[1]?'z':'x']=c[2];}}}
+ if(giro){tg+=dt;orb.az=CENAS[nome].ini.az+Math.sin(tg*.16)*giro*.7;}ondeCam(cam.position,orb.c,D,orb.az,orb.po);
  cam.lookAt(orb.c);cam.setViewOffset(W,H,orb.ox*W,orb.oy*H,W,H);
  paredes.forEach(p=>{const f=p.n.x*(cam.position.x-p.m.x)+p.n.z*(cam.position.z-p.m.z)>0;p.A.visible=!f;p.B.visible=f;});
- {const q=emFoco.length?emFoco:rot.livre&&atores.eu?[atores.eu]:[];portais.forEach(p=>{p.g.visible=!q.length||!tapa(p,q);});}}
+ {const q=emFoco.length?emFoco:rot.livre&&atores.eu?[atores.eu]:[];divisas.forEach(d=>{const v=d.g.visible=!cobre(d,q);d.kids.forEach(m=>m.visible=v);});portais.forEach(p=>{p.g.visible=!q.length||!tapa(p,q)&&!divisas.some(d=>!d.g.visible&&(d.hz?Math.abs(d.p-p.c.z)<.1&&p.c.x>d.a&&p.c.x<d.b:Math.abs(d.p-p.c.x)<.1&&p.c.z>d.a&&p.c.z<d.b));});}}
+function separa(d,A,B){const p=d.hz?A.z:A.x,q=d.hz?B.z:B.x;if((p-d.p)*(q-d.p)>=0)return false;const u=(d.p-p)/(q-p),e=d.hz?A.x+(B.x-A.x)*u:A.z+(B.z-A.z)*u;return e>d.a&&e<d.b;}
+/* a divisória some se estiver colada na lente ou, numa conversa, entre a câmera e as pessoas (com folga para os lados) */
+function cobre(d,q,o=cam.position){const op=d.hz?o.z:o.x,oa=d.hz?o.x:o.z,l=Math.abs(op-d.p),f=Math.max(0,d.a-oa,oa-d.b);if(Math.hypot(l,f)<(emFoco.length?.75:.3))return true;if(!emFoco.length)return false;
+ if(d.grade){let mx=0,n=0,X=0,Z=0;q.forEach(a=>{X+=a.g.position.x;Z+=a.g.position.z;n++;});mx=Math.hypot(X/n-o.x,Z/n-o.z);if(Math.hypot(l,f)<mx)return true;}
+ return q.some(a=>{const g=a.g.position,ap=d.hz?g.z:g.x,aa=d.hz?g.x:g.z;if((op-d.p)*(ap-d.p)>=0)return false;const u=(d.p-op)/(ap-op),x=oa+(aa-oa)*u,w=.35+u*1.5;return x>d.a-w&&x<d.b+w;});}
 /* a porta com a placa da sala some enquanto estiver entre a câmera e quem conversa ou anda */
 function tapa(p,q0){const o=cam.position,b=p.b;if(q0===emFoco&&o.distanceTo(p.c)<o.distanceTo(orb.c)*.72)return true;
  return q0.some(a=>[.2,.8,1.5].some(y=>{const q=a.g.position;let t0=0,t1=.97;for(const [s,e,l,h] of [[o.x,q.x,b[0]-.3,b[1]+.3],[o.y,y,0,2.75],[o.z,q.z,b[2]-.3,b[3]+.3]]){const d=e-s;if(Math.abs(d)<1e-6){if(s<l||s>h)return false;continue;}const u=(l-s)/d,w=(h-s)/d;t0=Math.max(t0,Math.min(u,w));t1=Math.min(t1,Math.max(u,w));}return t0<t1;}));}
@@ -7174,7 +7202,7 @@ function retrato(ap,fundo='#2c4a52',n=208,fem=false,corpo=0){const s=new T.Scene
 const M=window.MUNDO={para(b){parado=b;},SALAS,reage,ehF:id=>FORMA.includes(id),giro(a){giro=a;tg=0;},inicia(c,l,o={}){cv=c;lab=l;rapido=!!o.rapido;R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.06;if(document.fonts&&document.fonts.load)Promise.all([500,600,700].map(p=>document.fonts.load(p+' 40px "Saira Semi Condensed"','Aç'))).then(()=>REFAZ.forEach(f=>f()));R.physicallyCorrectLights=false;R.shadowMap.type=T.PCFSoftShadowMap;cam=new T.PerspectiveCamera(47,1,.12,190);modoLeve(!!o.leve);gestos();addEventListener('resize',mede);new ResizeObserver(mede).observe(cv);requestAnimationFrame(laco);},
  cena:poeCena,seco,clima,poe,tira,segura,anda,vira,humor,foto,volta,ouve,foco,segue,corta,desloca,gira,olha:p=>{orb.po=orb.alvo.po=p<1?1.3:1.4;},zoom,marca,retrato,modoLeve,desenha:(dt=.016)=>{mede();desenha(dt);},corta2:()=>{corta();},
  fala(id){for(const k in atores)atores[k].fala=k===id;},livre(b){rot.livre=b;document.body.classList.toggle('anda',!!b);if(!b)dirv.x=dirv.y=0;},dir(x,y){dirv.x=x;dirv.y=y;},perto(){const e=atores.eu;if(!e)return null;let m=1.7,b=null;alvos.forEach(a=>{const p=posAlvo(a),d=Math.hypot(p.x-e.g.position.x,p.z-e.g.position.z);if(d<m){m=d;b=a;}});return b;},usa(){const b=M.perto();if(b&&aoAlvo)aoAlvo(b.id);return !!b;},anel(x,z){anel.position.set(x,.025,z);anel.visible=true;anel.userData.v=1.2;},aoTocarChao(f){aoChao=f;},aoTocarAlvo(f){aoAlvo=f;},
- get nome(){return nome;},SUB,frente(id){const a=atores[id];if(a)orb.alvo.az=orb.az=a.gir+.22;},atores,onde:id=>atores[id]&&atores[id].g.position,CAB:Object.keys(CAB),alcanca(x,z){const a=atores.eu.g.position,p=caminho(a.x,a.z,x,z).pop();return p?Math.hypot(p[0]-x,p[1]-z):Math.hypot(a.x-x,a.z-z);},set rapido(b){rapido=b;},info:()=>({calls:R.info.render.calls,tri:R.info.render.triangles,leve})};
+ get nome(){return nome;},SUB,frente(id){const a=atores[id];if(a)orb.alvo.az=orb.az=a.gir+.22;},atores,onde:id=>atores[id]&&atores[id].g.position,CAB:Object.keys(CAB),alcanca(x,z){const a=atores.eu.g.position,p=caminho(a.x,a.z,x,z).pop();return p?Math.hypot(p[0]-x,p[1]-z):Math.hypot(a.x-x,a.z-z);},set rapido(b){rapido=b;},interno:()=>({divisas,N,R,cam,cena,orb,portais,paredes,K,T,emFoco,ESC}),info:()=>({calls:R.info.render.calls,tri:R.info.render.triangles,leve})};
 })();
 
 </script>
@@ -7581,7 +7609,7 @@ W3.aoLento=()=>{if(D.pref.leve)return;D.pref.leve=true;W3.modoLeve(true);grava()
 MIDIA.base=()=>{aplica();$$('.estac [data-e]',TL).forEach(b=>b.setAttribute('aria-checked',!MIDIA.ativa&&D.pref.radio===b.dataset.e));};aplica();{let v=null;try{v=sessionStorage.getItem('p24volta');sessionStorage.removeItem('p24volta');}catch(e){}if(v!==null&&D.slots[+v]){S=ajeita(D.slots[+v]);S.ap=limpaAp(S.ap);entrou=true;telaPlantoes();}else telaInicio();}
 /* Aplicativo: só pelo site. No arquivo baixado, não há o que instalar. */
 /* versão nova: com internet, compara com versao.txt; o aviso só aparece nas telas de início, nunca no meio de uma cena */
-const VERSAO='25/12/2026 20:10 2ff29075';let nova='';
+const VERSAO='25/12/2026 23:13 f7724e1b';let nova='';
 async function veVersao(){if(!/^https?:$/.test(location.protocol)||!navigator.onLine)return;try{const r=await fetch('versao.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(/^\d\d\/\d\d\/\d{4} \d\d:\d\d [0-9a-f]{8}$/.test(v)&&v!==VERSAO){nova=v;mostraNova();}}catch(e){}}
 function mostraNova(){if(!nova||run||PV||$('#nova24')||TL.hidden||!$('.slots,.capa,#doca:not([hidden])'))return;const d=document.createElement('div');d.id='nova24';d.innerHTML='<span><b>Chegou uma versão nova do jogo</b>Seu progresso continua salvo.</span><button type="button" class="ok">Atualizar</button>';document.body.append(d);
  $('button',d).onclick=async e=>{const b=e.target;b.disabled=true;b.textContent='Baixando…';try{const r=await fetch('plantao-24h.html',{cache:'reload'});if(!r.ok)throw 0;await r.blob();location.reload();}catch(x){b.disabled=false;b.textContent='Tentar de novo';}};}
