@@ -9,5 +9,7 @@ Jogo de estudo em 3D para Agente da PC-PE. Jogue em https://letslytherin.github.
 - Sala de Estudos: `fonte/jogo/estudo.js` abre o app PC-PE Estudo, que mora no mesmo endereço, e mostra o plano do dia, os materiais e onde cada assunto aparece no jogo. Nada do app é copiado para cá.
 - Assunto de cada pergunta: `fonte/jogo/capitulos.js`. Para conferir: `node fonte/confere_capitulos.js`.
 - Para testar o jogo junto com o app: `python -X utf8 fonte/previa.py` e abrir a porta 8802.
+- Matérias e trilha: `fonte/jogo/temas.js` pergunta o que estudar hoje, monta o roteiro do dia e desenha a trilha em três degraus. A aula e a bateria rodam no app, e o progresso é um só. `parecidos.js` tem os termos do “Qual é qual?”.
+- Missões de uma matéria só: `fonte/jogo/missoes3.js`, com as perguntas em `questoes27.js`.
 - As questões deste repositório são criadas para treino, não são de prova real. O jogo aceita um arquivo particular de questões reais, que não fica aqui.
 - Este repositório é público: nunca colocar aqui enunciado de prova real nem dado pessoal.

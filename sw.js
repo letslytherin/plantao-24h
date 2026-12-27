@@ -1,5 +1,5 @@
 /* Guarda o jogo para abrir sem internet. Com internet, busca sempre a versão nova. Só mexe nos caches deste jogo: o endereço é dividido com outros. */
-const PRE='plantao24h-',CACHE=PRE+'1',PG='plantao-24h.html',CORE=[PG,'manifest.webmanifest','icon-192.png','icon-512.png'];
+const PRE='plantao24h-',CACHE=PRE+'2',PG='plantao-24h.html',CORE=[PG,'manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(PRE)&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
