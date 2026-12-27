@@ -21,7 +21,7 @@ MT.gente.onBeforeCompile=q=>{q.vertexShader='attribute float pano;varying float 
 const gau=(x,c,l)=>Math.exp(-(((x-c)/l)**2)),arco=(R,r,a)=>cache['a'+[R,r,a]]||(cache['a'+[R,r,a]]=new T.TorusGeometry(R,r,6,14,a).rotateZ(Math.PI/2-a/2)),esp=cache.ep=new T.SphereGeometry(1,12,9);
 const fioG=(k,pts,r)=>cache['f'+k]||(cache['f'+k]=new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new V3(...p))),12,r,6));
 const OS=['raiz','corpo','tronco','cabeca','bE','cE','bD','cD','pE','jE','pD','jD','olhos','boca'],PAI=[-1,0,1,2,2,4,2,6,1,8,1,10,3,3];
-function boneco(a0,fem){const a=veste({...PADRAO,...a0});fem=!!(fem||a.fem);const s=fem?'f':'m',L=a.larg,bar=(a.barriga||1)-1,an=MO.a[s],O=MO.o,ox=O.OMB[s],KH=O.KH;
+function boneco(a0,fem){if(a0.modelo==='nova'&&NV.ok)return novo(a0);const a=veste({...PADRAO,...a0});fem=!!(fem||a.fem);const s=fem?'f':'m',L=a.larg,bar=(a.barriga||1)-1,an=MO.a[s],O=MO.o,ox=O.OMB[s],KH=O.KH;
  const lx=x=>x+Math.sign(x)*Math.min(Math.abs(x),.17)*(L-1),HC=O.CAB,hz=n=>HC[2]+an[n]*KH[2];
  const rep=[[0,0,0],[0,0,0],[0,.945,0],[0,1.488,-.008],[lx(-ox),O.OY,-.004],[0,-O.COT,0],[lx(ox),O.OY,-.004],[0,-O.COT,0],[lx(-.083),.90,0],[0,-.438,0],[lx(.083),.90,0],[0,-.438,0],[0,HC[1]+.003,hz('olho')],[0,HC[1]-.0675,hz('boca')]];
  const bs=OS.map((n,i)=>{const b=new T.Bone(),r=rep[i],p=PAI[i];b.name=n;if(p<0||[4,6,8,10].includes(p))b.position.set(...r);else b.position.set(r[0]-(rep[p]?rep[p][0]:0),r[1]-(p===1&&i>=8?0:rep[p][1]),r[2]-rep[p][2]);return b;});PAI.forEach((p,i)=>p>=0&&bs[p].add(bs[i]));bs[4].rotation.z=-O.AB;bs[6].rotation.z=O.AB;
@@ -70,12 +70,12 @@ function boneco(a0,fem){const a=veste({...PADRAO,...a0});fem=!!(fem||a.fem);cons
 function poe(id,ap,x,z,gr=0,o={}){let a=atores[id];if(!a){a=atores[id]=boneco(ap||(window.ELENCO[id]||{}).ap||{},FORMA.includes(id));a.id=id;cena.add(a.g);}a.rota&&a.fim&&a.fim();a.rota=null;a.g.position.set(x,0,z);a.gir=gr*Math.PI/180;a.g.rotation.y=a.gir;a.senta=!!o.senta;a.rotina=o.rotina||null;a.ronda=o.ronda||null;a.lento=!!o.ronda;a.ri=o.ri||0;a.prox=o.ronda?.2:4+rnd()*8;return a;}
 /* aparelho na mão direita: 'fone' vai ao ouvido, 'ht' vai à frente da boca */
 const POSE={fone:{bD:[-1.5,-2.3,-.12],cx:.05},ht:{bD:[-.95,-2.05,-.62],cx:.12}};
-function segura(id,t){const a=atores[id];if(!a)return;if(a.apar){a.bD.dobra.remove(a.apar);a.apar.traverse(o=>o.isMesh&&(o.geometry.dispose(),o.material.dispose()));a.apar=null;}a.tel=t||null;if(!t)return;
+function segura(id,t){const a=atores[id];if(!a)return;if(a.apar){(a.nova?a.apar.parent:a.apar).removeFromParent();a.apar.traverse(o=>o.isMesh&&(o.geometry.dispose(),o.material.dispose()));a.apar=null;}a.tel=t||null;if(!t)return;
  const g=new T.Group(),p=(w,h,d,c,x,y,z,e)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshLambertMaterial({color:c,emissive:e||'#000000'}));m.position.set(x,y,z);g.add(m);};
  if(t==='fone'){p(.05,.2,.036,'#1d2a33',0,0,0);p(.062,.05,.056,'#1d2a33',-.02,.085,0);p(.062,.05,.056,'#1d2a33',-.02,-.085,0);}
  else{p(.062,.13,.04,'#20282e',0,0,0);p(.012,.11,.012,'#0e1316',.02,.115,0);p(.044,.03,.006,'#8fe0b0',0,.03,.022,'#2f7a50');p(.044,.045,.006,'#39454d',0,-.03,.022);}
- g.position.set(...(t==='fone'?[-.03,-.33,0]:[0,-.33,.05]));g.rotation.set(...(t==='fone'?[.25,0,0]:[2.6,0,0]));a.bD.dobra.add(g);a.apar=g;}
-function tira(id){const a=atores[id];if(!a)return;a.fim&&a.fim();cena.remove(a.g);a.g.traverse(o=>o.isMesh&&o.geometry.dispose());delete atores[id];const b=document.getElementById('hum-'+id);b&&b.remove();}
+ g.position.set(...(t==='fone'?[-.03,-.33,0]:[0,-.33,.05]));g.rotation.set(...(t==='fone'?[.25,0,0]:[2.6,0,0]));if(a.nova)a.nova.pega(g,t);else a.bD.dobra.add(g);a.apar=g;}
+function tira(id){const a=atores[id];if(!a)return;a.fim&&a.fim();cena.remove(a.g);if(a.nova)a.nova.fora();else a.g.traverse(o=>o.isMesh&&o.geometry.dispose());delete atores[id];const b=document.getElementById('hum-'+id);b&&b.remove();}
 function anda(id,x,z,exato){const a=atores[id];if(!a)return Promise.resolve();a.fim&&a.fim();a.senta=false;if(rapido){const c=caminho(a.g.position.x,a.g.position.z,x,z).pop();if(c)a.g.position.set(c[0],0,c[1]);return Promise.resolve();}
  a.rota=caminho(a.g.position.x,a.g.position.z,x,z);if(exato)a.rota.push([x,z]);return new Promise(r=>{let feito=false;a.fim=()=>{if(feito)return;feito=true;a.fim=null;clearTimeout(tm);r();};const tm=setTimeout(()=>{const u=a.rota&&a.rota[a.rota.length-1];if(u)a.g.position.set(u[0],0,u[1]);a.rota=null;a.fim&&a.fim();},a.lento?30000:12000);if(!a.rota.length)a.fim();});}
 function vira(id,o){const a=atores[id],b=atores[o];if(a&&b&&a!==b&&!a.senta)a.gir=Math.atan2(b.g.position.x-a.g.position.x,b.g.position.z-a.g.position.z);}
